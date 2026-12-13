@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v14";
+var BUILD = "v14.2";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -15,12 +15,12 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="JV F 52 Florida">
+<meta name="apple-mobile-web-app-title" content="FJV 52 Florida">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<title>JV F 52 Florida — Private</title>
+<title>FJV 52 Florida — Private</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
@@ -126,12 +126,14 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .mbar.up i{bottom:50%}
   .mbar.dn i{top:50%}
   .mbar.now i{opacity:1;box-shadow:0 0 6px rgba(255,255,255,.55)}
-  /* v14: soccer field REVERTED to the original horizontal Coach Pro
-     stadium (stadium-wide.jpg, 2:1) — the v12/v13 vertical miniature is
-     retired for soccer. Same geometry module, Coach's VP_BOX below. */
-  .vp-wrap .pitch.stad{height:auto;aspect-ratio:2/1;border:none;border-radius:12px;
+  /* v14.2: soccer surface HELD at the v13 state by Rodrigo's order (the
+     soccer image is still being decided) — vertical miniature field,
+     stadium-jv.png (800x940) with the FORÇA JOVEM emblem, exactly as v13
+     shipped. Same geometry module, v13 VP_BOX below. The horizontal
+     stadium-wide revert from v14 is NOT in this build. */
+  .vp-wrap .pitch.stad{height:auto;aspect-ratio:800/940;border:none;border-radius:0;
     margin-left:-18px;margin-right:-18px;
-    background:#0B0D0B url("stadium-wide.jpg") 50% 40%/109% 109% no-repeat;
+    background:#0B0D0B url("stadium-jv.png") 50% 50%/100% 100% no-repeat;
     box-shadow:inset 0 0 0 1px var(--line)}
   .stad .pkeep{z-index:5;width:30px;height:7px}
   /* v14 all-sport surfaces: Rodrigo's arena photos, same 2:1 frame and
@@ -172,6 +174,10 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .scorebug .sb-dot.off{display:none}
   .scorebug .sb-clock{color:#ff4655;font-weight:800}
   .scorebug .sb-clock.plain{color:#fff;font-weight:700}
+  /* v14.2: on the SOCCER surface the bug sits TOP-LEFT, exactly as v13
+     shipped (over the stands, never over play); the arena surfaces keep
+     the v14 top-center bug. */
+  .pitch.stad .scorebug{left:10px;transform:none}
   .sheet.open{transform:translateY(0)}
   .sheet-bg.open{display:block}
   .sheet h3{font-size:19px;line-height:1.35;margin-bottom:6px;padding-right:44px}
@@ -356,7 +362,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   }
   @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}.tab{font-size:14px;padding:10px 13px;min-height:44px}.refresh{padding:12px 14px;font-size:15px}}
   /* v13.1 skin: v12 design language restored (system sans, white active
-     states, silver dock) — JV F 52 Florida name + Familia USA logos kept.
+     states, silver dock) — FJV 52 Florida name + Familia USA logos kept.
      News header logo sizing (kept from the rebrand, neutral styling). */
   #panel-news .newshead .newslogo{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
   /* v13.1 mobile fit: the Brazil TV channel grid could not shrink below
@@ -418,8 +424,8 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <button type="button" class="themebtn" id="themeBtn" aria-label="Theme"></button>
 </div>
 <header>
-  <img class="applogo" src="logo-usa.png" alt="JV F 52 Florida">
-  <h1 class="appname">JV F 52 Florida <span class="priv">— Private</span></h1>
+  <img class="applogo" src="logo-usa.png" alt="FJV 52 Florida">
+  <h1 class="appname">FJV 52 Florida <span class="priv">— Private</span></h1>
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
 </div>
@@ -494,7 +500,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v14</p>
+<p class="verstamp" id="verStamp">v14.2</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -580,7 +586,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v14";
+var BUILD = "v14.2";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -622,7 +628,7 @@ en: {
   braveNote1: "Opening from the Home Screen icon does not use Brave — for no pop-ups, always open the page inside the Brave app.",
   braveNote2: "The watch site's first tap can open one ad tab before any blocker reacts — close it and tap again; the second tap goes clean.",
   braveMini: "No pop-ups: get Brave",
-  hsCardTitle: "Put JV F 52 Florida on your Home Screen",
+  hsCardTitle: "Put FJV 52 Florida on your Home Screen",
   hsCardStep1: "Tap Share or the ⋮ menu", hsCardStep2: "Tap 'Add to Home Screen'", hsCardStep3: "Tap Add",
   hsCardNote: "Then open the app from that button and tap your game — the watch doors open in Brave for you, no pop-ups.",
   hsBtn: "📲 Add me to your Home Screen", hsTitle: "Add to Home Screen",
@@ -651,11 +657,11 @@ en: {
   gs3t: "Come back here and tap ENABLE FREE PUSH", gs3: "Open Alerts (the 🔔 My Teams alerts button) and tap the big ENABLE FREE PUSH button.",
   gs4t: "Tap “Allow”", gs4: "When the iPhone asks about notifications, tap “Allow”.",
   gs5t: "Pick your teams and your alerts", gs5: "Star your teams, then choose what you want to hear:",
-  gsDenied: "Tapped “Don't Allow” before? Open iPhone Settings → Notifications → JV F 52 Florida → turn Allow Notifications ON, then come back and tap ENABLE.",
+  gsDenied: "Tapped “Don't Allow” before? Open iPhone Settings → Notifications → FJV 52 Florida → turn Allow Notifications ON, then come back and tap ENABLE.",
   followedHead: "YOUR FOLLOWED TEAMS",
   alertsNoneFollowed: "No teams followed yet. Tap “Pick your teams” and star the teams you care about — their games are the ones that alert you.",
   pickTeamsBtn: "⭐ Pick your teams & alerts", howAlerts: "How to turn on alerts →",
-  testAlertTitle: "JV F 52 Florida · Test alert", testAlertBody: "Test alert — your alerts are working. 🔔",
+  testAlertTitle: "FJV 52 Florida · Test alert", testAlertBody: "Test alert — your alerts are working. 🔔",
   testSending: "Sending test…", testSent: "Test sent — check your locked screen.",
   testNoDevice: "No device received it — turn push ON first, then test again.",
   testFailed: "Test could not be sent — check your connection.", testLocal: "Test shown on this device.",
@@ -701,7 +707,7 @@ es: {
   braveNote1: "Abrir desde el icono de la pantalla de inicio no usa Brave — para no tener ventanas emergentes, abre siempre la página dentro de la app Brave.",
   braveNote2: "El primer toque en el sitio puede abrir una pestaña de anuncio antes de que el bloqueador reaccione — ciérrala y toca de nuevo; el segundo toque entra limpio.",
   braveMini: "Sin ventanas emergentes: descarga Brave",
-  hsCardTitle: "Pon JV F 52 Florida en tu pantalla de inicio",
+  hsCardTitle: "Pon FJV 52 Florida en tu pantalla de inicio",
   hsCardStep1: "Toca Compartir o el menú ⋮", hsCardStep2: "Toca «Agregar a pantalla de inicio»", hsCardStep3: "Toca Agregar",
   hsCardNote: "Después abre la app desde ese botón y toca tu juego — las puertas se abren en Brave por ti, sin ventanas emergentes.",
   hsBtn: "📲 Agrégame a tu pantalla de inicio", hsTitle: "Agregar a la pantalla de inicio",
@@ -730,11 +736,11 @@ es: {
   gs3t: "Vuelve aquí y toca ACTIVAR PUSH GRATIS", gs3: "Abre Alertas (el botón 🔔 Alertas de mis equipos) y toca el botón grande ACTIVAR PUSH GRATIS.",
   gs4t: "Toca «Permitir»", gs4: "Cuando el iPhone pregunte por las notificaciones, toca «Permitir».",
   gs5t: "Elige tus equipos y tus alertas", gs5: "Marca tus equipos con la estrella y elige qué quieres saber:",
-  gsDenied: "¿Tocaste «No permitir» antes? Abre Ajustes del iPhone → Notificaciones → JV F 52 Florida → activa Permitir notificaciones, y vuelve a tocar ACTIVAR.",
+  gsDenied: "¿Tocaste «No permitir» antes? Abre Ajustes del iPhone → Notificaciones → FJV 52 Florida → activa Permitir notificaciones, y vuelve a tocar ACTIVAR.",
   followedHead: "TUS EQUIPOS SEGUIDOS",
   alertsNoneFollowed: "Aún no sigues equipos. Toca «Elige tus equipos» y marca con la estrella los que te importan — sus partidos son los que te avisan.",
   pickTeamsBtn: "⭐ Elige tus equipos y alertas", howAlerts: "Cómo activar las alertas →",
-  testAlertTitle: "JV F 52 Florida · Alerta de prueba", testAlertBody: "Alerta de prueba — tus alertas funcionan. 🔔",
+  testAlertTitle: "FJV 52 Florida · Alerta de prueba", testAlertBody: "Alerta de prueba — tus alertas funcionan. 🔔",
   testSending: "Enviando prueba…", testSent: "Prueba enviada — revisa tu pantalla bloqueada.",
   testNoDevice: "Ningún dispositivo la recibió — activa el push primero y prueba de nuevo.",
   testFailed: "No se pudo enviar la prueba — revisa tu conexión.", testLocal: "Prueba mostrada en este dispositivo.",
@@ -780,7 +786,7 @@ pt: {
   braveNote1: "Abrir pelo ícone da tela inicial não usa o Brave — para não ter pop-ups, abra sempre a página dentro do app Brave.",
   braveNote2: "O primeiro toque no site pode abrir uma aba de anúncio antes de o bloqueador reagir — feche e toque de novo; o segundo toque entra limpo.",
   braveMini: "Sem pop-ups: baixe o Brave",
-  hsCardTitle: "Coloque o JV F 52 Florida na sua tela inicial",
+  hsCardTitle: "Coloque o FJV 52 Florida na sua tela inicial",
   hsCardStep1: "Toque em Compartilhar ou no menu ⋮", hsCardStep2: "Toque em 'Adicionar à Tela Inicial'", hsCardStep3: "Toque em Adicionar",
   hsCardNote: "Depois abra o app por esse botão e toque no seu jogo — as portas abrem no Brave para você, sem pop-ups.",
   hsBtn: "📲 Me adicione à sua tela inicial", hsTitle: "Adicionar à tela inicial",
@@ -809,11 +815,11 @@ pt: {
   gs3t: "Volte aqui e toque em ATIVAR PUSH GRÁTIS", gs3: "Abra Alertas (o botão 🔔 Alertas dos meus times) e toque no botão grande ATIVAR PUSH GRÁTIS.",
   gs4t: "Toque em “Permitir”", gs4: "Quando o iPhone perguntar sobre notificações, toque em “Permitir”.",
   gs5t: "Escolha seus times e seus alertas", gs5: "Marque seus times com a estrela e escolha o que quer saber:",
-  gsDenied: "Tocou em “Não permitir” antes? Abra Ajustes do iPhone → Notificações → JV F 52 Florida → ative Permitir Notificações, e volte para tocar em ATIVAR.",
+  gsDenied: "Tocou em “Não permitir” antes? Abra Ajustes do iPhone → Notificações → FJV 52 Florida → ative Permitir Notificações, e volte para tocar em ATIVAR.",
   followedHead: "SEUS TIMES SEGUIDOS",
   alertsNoneFollowed: "Você ainda não segue times. Toque em “Escolha seus times” e marque com a estrela os que importam — são os jogos deles que te avisam.",
   pickTeamsBtn: "⭐ Escolha seus times e alertas", howAlerts: "Como ativar os alertas →",
-  testAlertTitle: "JV F 52 Florida · Alerta de teste", testAlertBody: "Alerta de teste — seus alertas estão funcionando. 🔔",
+  testAlertTitle: "FJV 52 Florida · Alerta de teste", testAlertBody: "Alerta de teste — seus alertas estão funcionando. 🔔",
   testSending: "Enviando teste…", testSent: "Teste enviado — veja sua tela bloqueada.",
   testNoDevice: "Nenhum aparelho recebeu — ative o push primeiro e teste de novo.",
   testFailed: "Não foi possível enviar o teste — verifique sua conexão.", testLocal: "Teste mostrado neste aparelho.",
@@ -1213,7 +1219,7 @@ document.addEventListener("click", function(ev){
 /* ---------- live stadium field (soccer detail) ---------- — TRANSPLANTED FROM COACH PRO (see CSS note) */
 const VP_RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const _vpState = {};
-const VP_BOX = {tlx:23.65, trx:76.62, blx:20.93, brx:79.07, ty:33.27, by:76.15}
+const VP_BOX = {tlx:33.63, trx:66.38, blx:33.63, brx:66.38, ty:33.40, by:77.23}
 function vpMap(x,y){
   const along=x/100, across=y/100;
   const cy=VP_BOX.by+(VP_BOX.ty-VP_BOX.by)*along;
@@ -1457,6 +1463,11 @@ function isSportGame(g){
 }
 function setupSoccerField(g){
   var e = fieldEls();
+  /* v14.2: the pitch element is shared with the arena surfaces — always
+     restore the soccer surface's own class (the v13 invariant: the soccer
+     pitch is .pitch.stad, vertical stadium-jv field). */
+  var pitchEl = document.getElementById("sheetPitch");
+  if (pitchEl) pitchEl.className = "pitch stad";
   fieldGame = g;
   e.outer.style.display = "";
   renderScorebug(g);
