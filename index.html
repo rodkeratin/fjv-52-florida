@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v14.9";
+var BUILD = "v15.0";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -110,6 +110,21 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .pkeep.on{opacity:1}
   .pcardmk{position:absolute;width:10px;height:14px;border-radius:2px;background:#FFC400;transform:translate(-50%,-140%) rotate(-10deg);opacity:0;transition:opacity .3s;z-index:4;box-shadow:0 1px 4px rgba(0,0,0,.5)}
   .pcardmk.on{opacity:1}
+  /* v15.0 Globo-style tracker dynamics (Rodrigo's reference video, locked
+     2026-12-13): ONE thin white trajectory line tracing the ball's most
+     recent segment (previous spot -> current spot), a soft shading on the
+     ATTACKING half, and a pulse ring on the player of the play. The line
+     is a ball-path line, NOT a dot trail. */
+  .traj{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .traj-line{stroke:rgba(255,255,255,.92);stroke-width:2;stroke-linecap:round;opacity:0}
+  .traj-shade{fill:rgba(0,0,0,.20);opacity:0;transition:opacity .6s ease}
+  .traj-shade.on{opacity:1}
+  .pitch.a-ufc .traj{display:none}
+  .halfshade{position:absolute;z-index:1;pointer-events:none;background:rgba(0,0,0,.19);opacity:0;transition:opacity .6s ease}
+  .halfshade.on{opacity:1}
+  .pping{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border:2.5px solid rgba(255,255,255,.95);border-radius:50%;z-index:4;opacity:0;pointer-events:none}
+  .pping.go{animation:ppingA 1.05s ease-out 2}
+  @keyframes ppingA{0%{opacity:.95;transform:scale(.45)}70%{opacity:.35}100%{opacity:0;transform:scale(1.55)}}
   .pflash{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(30,158,74,.5),transparent 75%);opacity:0;pointer-events:none;z-index:3}
   .pflash.on{animation:vpflash 1.1s ease}
   @keyframes vpflash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
@@ -128,16 +143,20 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .mbar.up i{bottom:50%}
   .mbar.dn i{top:50%}
   .mbar.now i{opacity:1;box-shadow:0 0 6px rgba(255,255,255,.55)}
-  /* v14.2: soccer surface HELD at the v13 state by Rodrigo's order (the
-     soccer image is still being decided) — vertical miniature field,
-     stadium-jv.png (800x940) with the FORÇA JOVEM emblem, exactly as v13
-     shipped. Same geometry module, v13 VP_BOX below. The horizontal
-     stadium-wide revert from v14 is NOT in this build. */
-  .vp-wrap .pitch.stad{height:auto;aspect-ratio:800/940;border:none;border-radius:0;
+  /* v15.0: soccer surface = the PHOTOREAL São Januário miniature laid out
+     HORIZONTAL (Rodrigo's decision 2026-12-13: "this one but horizontal" —
+     the flat stadium-jv cartoon is rejected and gone). stadium-wide-jv.jpg
+     (1920x1280, 3:2): striped pitch with goals left/right, red cross of
+     Christ centered on the top long stand, VASCO in tall white letters
+     along the bottom long stand, roof ring + floodlights + benches.
+     Geometry: horizontal VP_BOX below, measured on the art. */
+  .vp-wrap .pitch.stad{height:auto;aspect-ratio:3/2;border:none;border-radius:0;
     margin-left:-18px;margin-right:-18px;
-    background:#0B0D0B url("stadium-jv.png") 50% 50%/100% 100% no-repeat;
+    background:#0B0D0B url("stadium-wide-jv.jpg") 50% 50%/100% 100% no-repeat;
     box-shadow:inset 0 0 0 1px var(--line)}
-  .stad .pkeep{z-index:5;width:30px;height:7px}
+  /* horizontal goals (left/right): the keeper bar stands VERTICAL in front
+     of the goal — the base .pkeep skin (7x30) already is vertical. */
+  .stad .pkeep{z-index:5}
   /* v14 all-sport surfaces: Rodrigo's arena photos, same 2:1 frame and
      sheet treatment as the soccer stadium. Marker skins per sport. */
   .vp-wrap .pitch.arena{height:auto;aspect-ratio:2/1;border:none;border-radius:12px;
@@ -163,6 +182,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
     .vp-wrap .pball,.pchip{transition:none!important}
     .pflash.on{animation:none}
     .brief-h .bdot{animation:none}
+    .pping.go{animation:none}
   }
   @media(max-width:640px){
     .vp-wrap .pitch.stad{margin-left:-12px;margin-right:-12px}
@@ -176,10 +196,11 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .scorebug .sb-dot.off{display:none}
   .scorebug .sb-clock{color:#ff4655;font-weight:800}
   .scorebug .sb-clock.plain{color:#fff;font-weight:700}
-  /* v14.2: on the SOCCER surface the bug sits TOP-LEFT, exactly as v13
-     shipped (over the stands, never over play); the arena surfaces keep
-     the v14 top-center bug. */
-  .pitch.stad .scorebug{left:10px;transform:none}
+  /* v15.0: on the SOCCER surface the bug is TOP-CENTER like a real TV
+     broadcast (Rodrigo: "add the score board like the real game") — it
+     straddles the pitch's top edge (measured at 27.03% of the art), the
+     way the bug in his screenshot sits on the field's top edge. */
+  .pitch.stad .scorebug{top:calc(27.03% - 14px)}
   .sheet.open{transform:translateY(0)}
   .sheet-bg.open{display:block}
   .sheet h3{font-size:19px;line-height:1.35;margin-bottom:6px;padding-right:44px}
@@ -528,7 +549,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v14.9</p>
+<p class="verstamp" id="verStamp">v15.0</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -595,12 +616,15 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
       <div class="vpill"><span class="vpill-in"><span class="vdot"></span><span class="vpill-t"></span></span></div>
       <div class="pitch stad" id="sheetPitch">
         <div class="scorebug" id="scoreBug"><span class="sb-dot"></span><span class="sb-main"></span><span class="sb-clock"></span></div>
+        <svg class="traj" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="traj-shade" points=""/><line class="traj-line" x1="0" y1="0" x2="0" y2="0" vector-effect="non-scaling-stroke"/></svg>
+        <div class="halfshade"></div>
+        <div class="pping"></div>
         <div class="pflash"></div>
         <div class="pchip"><span class="pchip-n"></span><span class="pchip-av"></span></div>
         <div class="pkeep"></div><div class="pcardmk"></div>
         <div class="pmark" id="octMark"></div>
         <div class="pbase" id="base1"></div><div class="pbase" id="base2"></div><div class="pbase" id="base3"></div>
-        <div class="pball" id="sheetBall" style="left:50.1%;top:54.7%"></div></div>
+        <div class="pball" id="sheetBall" style="left:48%;top:51.8%"></div></div>
       <div class="brief"><div class="brief-h"><span class="bdot"></span><span class="brief-h-t"></span></div><div class="brief-t"></div></div>
       <div class="atkrow"><span class="atk-t atk-h"></span><span class="atkLbl"></span><span class="atk-t atk-a"></span></div>
       <div class="momtitle" style="display:none"></div>
@@ -614,7 +638,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v14.9";
+var BUILD = "v15.0";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -673,7 +697,18 @@ en: {
   briefLoading: "Loading the live match…",
   evGoal: "Goal", evPenalty: "Penalty goal", evRedCard: "Red card", evOwnGoal: "Own goal",
   atBat: "At bat", outsWord: "out", roundWord: "Round", winsWord: "wins", briefNoneGame: "No plays yet — the surface wakes up with the first play.",
-  alertsTitle: "Alerts · Your Followed Teams", pushHead: "FREE PUSH NOTIFICATIONS · $0",
+  briefCorner: "{t} have a corner — the ball is swung into the box.",
+  briefSave: "Big save — {t} keep it out!",
+  briefFoul: "Free kick to {t}.",
+  briefPenalty: "PENALTY for {t}!",
+  briefGoal: "GOAL for {t}! The score is {s}.",
+  briefGoalP: "GOAL! {p} scores for {t} — {s}.",
+  briefKickoff: "Kickoff — {h} vs {a} is under way.",
+  briefHalfTime: "Half time — {s}.",
+  briefFullTime: "Full time — {s}.",
+  briefAttack: "{t} are on the attack.",
+  briefLive: "Live now — {h} vs {a}.",
+    alertsTitle: "Alerts · Your Followed Teams", pushHead: "FREE PUSH NOTIFICATIONS · $0",
   pushIntro: "The same free Web Push system — Apple and Google charge nothing to send. Turn it on once per device and your teams' alerts land on your locked screen.",
   enablePush: "ENABLE FREE PUSH", sendTest: "SEND TEST ALERT",
   pushStatusOn: "PUSH: ON FOR THIS DEVICE · FREE", pushStatusOff: "PUSH: OFF — tap ENABLE FREE PUSH",
@@ -752,7 +787,18 @@ es: {
   briefLoading: "Cargando el partido en vivo…",
   evGoal: "Gol", evPenalty: "Gol de penal", evRedCard: "Tarjeta roja", evOwnGoal: "Gol en contra",
   atBat: "Al bate", outsWord: "out", roundWord: "Round", winsWord: "gana", briefNoneGame: "Aún no hay jugadas — la superficie despierta con la primera jugada.",
-  alertsTitle: "Alertas · Tus equipos seguidos", pushHead: "NOTIFICACIONES PUSH GRATIS · $0",
+  briefCorner: "Tiro de esquina para {t} — el balón va al área.",
+  briefSave: "¡Atajada — {t} la mantiene fuera!",
+  briefFoul: "Tiro libre para {t}.",
+  briefPenalty: "¡PENAL para {t}!",
+  briefGoal: "¡GOL de {t}! El marcador es {s}.",
+  briefGoalP: "¡GOL! {p} anota para {t} — {s}.",
+  briefKickoff: "Saque inicial — {h} vs {a} en juego.",
+  briefHalfTime: "Medio tiempo — {s}.",
+  briefFullTime: "Final del partido — {s}.",
+  briefAttack: "{t} está atacando.",
+  briefLive: "En vivo — {h} vs {a}.",
+    alertsTitle: "Alertas · Tus equipos seguidos", pushHead: "NOTIFICACIONES PUSH GRATIS · $0",
   pushIntro: "El mismo sistema Web Push gratuito — Apple y Google no cobran nada por enviar. Actívalo una vez por dispositivo y las alertas de tus equipos llegan a tu pantalla bloqueada.",
   enablePush: "ACTIVAR PUSH GRATIS", sendTest: "ENVIAR ALERTA DE PRUEBA",
   pushStatusOn: "PUSH: ACTIVADO EN ESTE DISPOSITIVO · GRATIS", pushStatusOff: "PUSH: desactivado — toca ACTIVAR PUSH GRATIS",
@@ -831,7 +877,18 @@ pt: {
   briefLoading: "Carregando o jogo ao vivo…",
   evGoal: "Gol", evPenalty: "Gol de pênalti", evRedCard: "Cartão vermelho", evOwnGoal: "Gol contra",
   atBat: "Rebatendo", outsWord: "out", roundWord: "Round", winsWord: "vence", briefNoneGame: "Sem jogadas ainda — a superfície acorda com a primeira jogada.",
-  alertsTitle: "Alertas · Seus times seguidos", pushHead: "NOTIFICAÇÕES PUSH GRÁTIS · $0",
+  briefCorner: "Escanteio para {t} — a bola vai para a área.",
+  briefSave: "Defesaça — {t} mantém o placar!",
+  briefFoul: "Falta para {t}.",
+  briefPenalty: "PÊNALTI para {t}!",
+  briefGoal: "GOL do {t}! O placar é {s}.",
+  briefGoalP: "GOL! {p} marca para {t} — {s}.",
+  briefKickoff: "Saída de bola — {h} x {a} em andamento.",
+  briefHalfTime: "Intervalo — {s}.",
+  briefFullTime: "Fim de jogo — {s}.",
+  briefAttack: "{t} está no ataque.",
+  briefLive: "Ao vivo — {h} x {a}.",
+    alertsTitle: "Alertas · Seus times seguidos", pushHead: "NOTIFICAÇÕES PUSH GRÁTIS · $0",
   pushIntro: "O mesmo sistema Web Push gratuito — Apple e Google não cobram nada para enviar. Ative uma vez por aparelho e os alertas dos seus times chegam na tela bloqueada.",
   enablePush: "ATIVAR PUSH GRÁTIS", sendTest: "ENVIAR ALERTA DE TESTE",
   pushStatusOn: "PUSH: ATIVADO NESTE APARELHO · GRÁTIS", pushStatusOff: "PUSH: desativado — toque em ATIVAR PUSH GRÁTIS",
@@ -1248,13 +1305,71 @@ document.addEventListener("click", function(ev){
 /* ---------- live stadium field (soccer detail) ---------- — TRANSPLANTED FROM COACH PRO (see CSS note) */
 const VP_RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const _vpState = {};
-const VP_BOX = {tlx:33.63, trx:66.38, blx:33.63, brx:66.38, ty:33.40, by:77.23}
+/* v15.0 HORIZONTAL geometry: pitch line rectangle measured on
+   stadium-wide-jv.jpg (1920x1280): left line x=327px (17.03%), right line
+   x=1516px (78.96%), top line y=346px (27.03%), bottom line y=980px
+   (76.56%). Logical scene coords are unchanged from the Coach module:
+   x = along the pitch (0 = home-goal end, 100 = the end home attacks;
+   away scenes mirror via X() in vpSteps), y = across (0..100 touchline
+   to touchline). On screen, home now attacks the RIGHT goal, away the
+   LEFT — the original Coach Pro horizontal direction. */
+const VP_BOX = {lx:17.03, rx:78.96, ty:27.03, by:76.56}
 function vpMap(x,y){
-  const along=x/100, across=y/100;
-  const cy=VP_BOX.by+(VP_BOX.ty-VP_BOX.by)*along;
-  const lx=VP_BOX.blx+(VP_BOX.tlx-VP_BOX.blx)*along;
-  const rx=VP_BOX.brx+(VP_BOX.trx-VP_BOX.brx)*along;
-  return {x:lx+(rx-lx)*across, y:cy};
+  return {x:VP_BOX.lx+(VP_BOX.rx-VP_BOX.lx)*(x/100),
+          y:VP_BOX.ty+(VP_BOX.by-VP_BOX.ty)*(y/100)};
+}
+/* ---------- v15.0 tracker helpers (Globo-style, per Rodrigo's video) ----
+   Motion is TEXT-DRIVEN: the ball moves in straight segments from the
+   previous play's spot to the current play's spot, a single thin white
+   line traces that latest segment and fades, the attacking half is
+   shaded, and a pulse ring marks the player of the play. Between plays
+   the ball HOLDS with the last player — it never wanders on its own. */
+var spLinePrev = null;
+function trajEls(){
+  var p = document.getElementById("sheetPitch"); if (!p) return {};
+  return { line: p.querySelector(".traj-line"), shade: p.querySelector(".traj-shade"),
+           ping: p.querySelector(".pping"), hs: p.querySelector(".halfshade") };
+}
+function trajDraw(x1, y1, x2, y2){
+  var t = trajEls(); if (!t.line) return;
+  if (Math.abs(x2 - x1) < 0.6 && Math.abs(y2 - y1) < 0.6) return;
+  t.line.setAttribute("x1", x1.toFixed(2)); t.line.setAttribute("y1", y1.toFixed(2));
+  t.line.setAttribute("x2", x2.toFixed(2)); t.line.setAttribute("y2", y2.toFixed(2));
+  t.line.style.transition = "none"; t.line.style.opacity = "0.92";
+  requestAnimationFrame(function(){
+    if (!t.line) return;
+    t.line.style.transition = "opacity 3.5s ease"; t.line.style.opacity = "0.22";
+  });
+}
+function trajPing(x, y){
+  var t = trajEls(); if (!t.ping || VP_RM) return;
+  t.ping.style.left = x + "%"; t.ping.style.top = y + "%";
+  t.ping.classList.remove("go"); void t.ping.offsetWidth; t.ping.classList.add("go");
+}
+function trajReset(){
+  var t = trajEls();
+  if (t.line) { t.line.style.transition = "none"; t.line.style.opacity = "0"; }
+  if (t.shade) t.shade.classList.remove("on");
+  if (t.hs) t.hs.classList.remove("on");
+  spLinePrev = null;
+}
+function soccerShade(side){
+  var t = trajEls(); if (!t.hs) return;
+  if (!side) { t.hs.classList.remove("on"); return; }
+  var L = VP_BOX.lx, R = VP_BOX.rx, M = (L + R) / 2;
+  t.hs.style.top = VP_BOX.ty + "%"; t.hs.style.height = (VP_BOX.by - VP_BOX.ty) + "%";
+  if (side === "h") { t.hs.style.left = M + "%"; t.hs.style.width = (R - M) + "%"; }
+  else { t.hs.style.left = L + "%"; t.hs.style.width = (M - L) + "%"; }
+  t.hs.classList.add("on");
+}
+function spShade(box, side){
+  var t = trajEls(); if (!t.shade) return;
+  if (!box || !side) { t.shade.classList.remove("on"); return; }
+  var lo = side === "h" ? 50 : 0, hi = side === "h" ? 100 : 50;
+  var pts = [spMap(box, lo, 0), spMap(box, hi, 0), spMap(box, hi, 100), spMap(box, lo, 100)]
+    .map(function(p){ return p.x.toFixed(2) + "," + p.y.toFixed(2); }).join(" ");
+  t.shade.setAttribute("points", pts);
+  t.shade.classList.add("on");
 }
 function vpClampStep(x,y,stp){
   const out=stp&&stp.out, pin=stp&&stp.pin;
@@ -1333,6 +1448,7 @@ function vpSetScene(wrap,g,sc,carrier){
   const gH=wrap.querySelector('.glowH'), gA=wrap.querySelector('.glowA');
   if(gH) gH.style.opacity=sc.side==='h'?.85:.06;
   if(gA) gA.style.opacity=sc.side==='a'?.85:.06;
+  soccerShade(sc.side||'');
   const chip=wrap.querySelector('.pchip');
   if(chip){
     const car=carrier!==undefined?carrier:vpCarrier(g,sc);
@@ -1355,6 +1471,8 @@ function vpMove(wrap,st,x,y,dur,stp){
   ball.style.transitionDuration=(dur/1000)+'s,'+(dur/1000)+'s';
   ball.style.transform='translate(-50%,-50%) rotate('+st.rot+'deg)';
   const m=vpMap(x,y);
+  if(st.px!=null&&st.py!=null) trajDraw(st.px,st.py,m.x,m.y);
+  st.px=m.x; st.py=m.y;
   ball.style.left=m.x+'%'; ball.style.top=m.y+'%';
   const chip=wrap.querySelector('.pchip');
   if(chip&&chip.classList.contains('on')) chip.style.transitionDuration=(dur/1000)+'s,'+(dur/1000)+'s';
@@ -1386,7 +1504,7 @@ function vpStatic(wrap,g,sc){
   if(ball){ ball.style.transitionDuration='0s,0s'; ball.style.left=m.x+'%'; ball.style.top=m.y+'%'; }
   const chip=wrap.querySelector('.pchip');
   if(chip&&chip.classList.contains('on')){ chip.style.transitionDuration='0s,0s'; vpChipPos(wrap,c.x,c.y); }
-  st.x=c.x; st.y=c.y;
+  st.x=c.x; st.y=c.y; st.px=m.x; st.py=m.y;
 }
 function scInitials(n){ if(!n) return '\u2013'; const w=(''+n).replace(/[^A-Za-z\u00C0-\u00FF0-9 ]/g,'').split(/\s+/).filter(Boolean); if(w.length>=2) return (w[0][0]+w[1][0]).toUpperCase(); return (''+n).slice(0,2).toUpperCase(); }
 
@@ -1439,13 +1557,18 @@ function stopField(){
   fieldGame = null;
   fieldPrev = null;
 }
-function fieldDrift(fg, sc){
-  var e = fieldEls(); if (!e.wrap) return;
-  var step = function(){
-    if (!fieldGame || !_vpState[fg.key]) return;
-    vpRunSteps(e.wrap, fg, sc, function(){ fieldTimer = setTimeout(step, 800); });
-  };
-  step();
+/* v15.0: ONE segment to the possessing team's anchor (attacking third,
+   ball with that team), then the ball HOLDS there until the feed brings
+   a new play — the Globo tracker dynamic from Rodrigo's video. */
+function soccerAnchor(e, fg, side, team, opp, carrier, st){
+  var sc = { type: "attack", side: side || "", team: team || "", opp: opp || "" };
+  vpSetScene(e.wrap, fg, sc, carrier);
+  st.anchored = true;
+  if (!side || VP_RM) return;
+  var tx = side !== "a" ? 64 : 36, ty = 46;
+  vpMove(e.wrap, st, tx, ty, 1300, null);
+  var m = vpMap(tx, ty);
+  trajPing(m.x, m.y);
 }
 /* v12 scorebug: painted from the scoreboard data the page already holds
    (abbreviations, scores, displayClock/status) — no extra fetch. Painted in
@@ -1494,10 +1617,11 @@ function setupSoccerField(g){
   var e = fieldEls();
   /* v14.2: the pitch element is shared with the arena surfaces — always
      restore the soccer surface's own class (the v13 invariant: the soccer
-     pitch is .pitch.stad, vertical stadium-jv field). */
+     pitch is .pitch.stad, horizontal stadium-wide-jv field). */
   var pitchEl = document.getElementById("sheetPitch");
   if (pitchEl) pitchEl.className = "pitch stad";
   fieldGame = g;
+  trajReset();
   e.outer.style.display = "";
   renderScorebug(g);
   e.briefH.textContent = T("liveBrief");
@@ -1549,7 +1673,8 @@ function loadFieldSummary(g){
         var sc = { type: "attack", side: "", team: "", opp: "" };
         vpSetScene(e.wrap, fg, sc);
         e.briefT.textContent = T("briefNone");
-        if (!VP_RM) fieldDrift(fg, sc); else vpStatic(e.wrap, fg, sc);
+        if (VP_RM) vpStatic(e.wrap, fg, sc);
+        /* no summary, no invented motion: the ball holds at center */
       } else e.briefT.textContent = scoreLine(g) || T("final");
     });
 }
@@ -1605,40 +1730,64 @@ function renderField(g, d){
   var atkTeam = atkSide === "h" ? fg.home : (atkSide === "a" ? fg.away : "");
   var defTeam = atkSide === "h" ? fg.away : (atkSide === "a" ? fg.home : "");
   var sc = { type: "attack", side: atkSide || "", team: atkTeam, opp: defTeam };
-  /* one-shot goal scene: only when the score / event list changed between polls */
-  var freshGoal = false;
-  if (g.state === "in" && fieldPrev && fieldPrev.id === g.id && last && lastAthlete && !last.redCard &&
+  /* one-shot event scenes: only when the event list actually changed
+     between polls — a goal, a penalty or a red card plays ONCE, then the
+     ball holds with that player (v15.0 text-driven rule). */
+  var freshGoal = false, freshEvent = false;
+  if (g.state === "in" && fieldPrev && fieldPrev.id === g.id && last && lastAthlete &&
       (details.length > fieldPrev.n || fg.score !== fieldPrev.score)) {
     var gs = lastInfo && lastInfo.ha === "away" ? "a" : "h";
-    sc = { type: "goal", side: gs, team: gs === "h" ? fg.home : fg.away, opp: gs === "h" ? fg.away : fg.home,
-           player: lastAthlete.displayName || "" };
-    freshGoal = true;
+    var gt = gs === "h" ? fg.home : fg.away, go2 = gs === "h" ? fg.away : fg.home;
+    if (last.scoringPlay || last.ownGoal) {
+      sc = { type: "goal", side: gs, team: gt, opp: go2, player: lastAthlete.displayName || "" };
+      freshGoal = true;
+    } else if (last.penaltyKick) {
+      sc = { type: "penalty", side: gs, team: gt, opp: go2, player: lastAthlete.displayName || "" };
+      freshEvent = true;
+    } else if (last.redCard) {
+      sc = { type: "foul", side: gs, team: gt, opp: go2, player: lastAthlete.displayName || "" };
+      freshEvent = true;
+    }
   }
-  fieldPrev = { id: g.id, n: details.length, score: fg.score };
-  /* chip carrier: last event athlete (via vpCarrier inside vpSetScene);
-     if no event yet, the possessing team's name rides the chip */
+  /* chip carrier: the last event athlete while his team holds the ball;
+     when possession sits with the other team (or no event exists yet),
+     the possessing team's name rides the chip — never an invented name */
+  var lastSide = lastInfo && lastInfo.ha ? (lastInfo.ha === "away" ? "a" : "h") : "";
   var carrier = undefined;
-  if (!lastAthlete && g.state === "in" && atkSide) carrier = { name: atkTeam, side: atkSide };
+  if (g.state === "in" && atkSide && (!lastAthlete || lastSide !== atkSide)) carrier = { name: atkTeam, side: atkSide };
+  /* the ball's spot PERSISTS between polls of the same game — segments
+     are drawn from where the last play left it, never a teleport home */
+  var prevSt = (fieldPrev && fieldPrev.id === g.id) ? _vpState[fg.key] : null;
   stopFieldVp();
-  _vpState[fg.key] = { x: 50, y: 50, hist: [], timer: null };
+  var cm0 = vpMap(50, 50);
+  _vpState[fg.key] = prevSt || { x: 50, y: 50, hist: [], timer: null, px: cm0.x, py: cm0.y };
+  var stNow = _vpState[fg.key];
   e.pill.style.visibility = "";
   if (g.state === "in") {
     if (VP_RM) { vpStatic(e.wrap, fg, sc); if (carrier) vpSetScene(e.wrap, fg, sc, carrier); }
-    else if (freshGoal) {
+    else if (freshGoal || freshEvent) {
       vpSetScene(e.wrap, fg, sc, carrier);
       vpRunSteps(e.wrap, fg, sc, function(){
-        if (!fieldGame || !_vpState[fg.key]) return;
-        var fb = { type: "attack", side: atkSide || "", team: atkTeam, opp: defTeam };
-        vpSetScene(e.wrap, fg, fb, carrier);
-        fieldTimer = setTimeout(function(){ fieldDrift(fg, fb); }, 600);
+        if (!fieldGame || _vpState[fg.key] !== stNow) return;
+        if (sc.type === "goal") {
+          /* natural reset: kickoff at center, then hold with possession */
+          vpRunSteps(e.wrap, fg, { type: "kickoff", side: "", team: "", opp: "" }, function(){
+            if (!fieldGame || _vpState[fg.key] !== stNow) return;
+            soccerAnchor(e, fg, atkSide, atkTeam, defTeam, carrier, stNow);
+          });
+        }
+        /* penalty / red card: the ball stays at the play's spot */
       });
+    } else if (!stNow.anchored || (fieldPrev && fieldPrev.atkSide !== (atkSide || ""))) {
+      soccerAnchor(e, fg, atkSide, atkTeam, defTeam, carrier, stNow);
     } else {
+      /* nothing new in the feed: refresh texts/chip only — ball holds */
       vpSetScene(e.wrap, fg, sc, carrier);
-      fieldDrift(fg, sc);
     }
   } else {
     vpStatic(e.wrap, fg, { type: "fulltime", side: "", team: "", opp: "" });
   }
+  fieldPrev = { id: g.id, n: details.length, score: fg.score, atkSide: atkSide || "" };
   /* LIVE BRIEF: the real last event from the feed (Coach brief box, ESPN text) */
   if (last && lastAthlete) {
     var word = last.redCard ? T("evRedCard") : (last.penaltyKick ? T("evPenalty") : (last.ownGoal ? T("evOwnGoal") : T("evGoal")));
@@ -1682,7 +1831,7 @@ var SP_BOX = {
   nhl: { tlx: 21.4, trx: 78.6, blx: 18.2, brx: 83.4, ty: 35.3, by: 68.2 }
 };
 var MLB_PTS = { home: [50.0, 72.4], mound: [50.0, 56.9], b1: [64.1, 55.4], b2: [50.0, 44.1], b3: [37.2, 55.5],
-                r1: [66.6, 53.2], r2: [50.0, 41.6], r3: [34.6, 53.2], batter: [46.2, 70.2] };
+                r1: [66.6, 53.2], r2: [50.0, 41.6], r3: [34.6, 53.2], batter: [46.2, 70.2], of: [57.5, 26.5] };
 var SPORT_PATH = { nba: "basketball/nba", nfl: "football/nfl", baseball: "baseball/mlb", hockey: "hockey/nhl" };
 var SPORT_CLASS = { nba: "nba", nfl: "nfl", baseball: "mlb", hockey: "nhl", ufc: "ufc" };
 var spTimer = null, spPrev = null, spPos = { x: 50, y: 50 };
@@ -1712,6 +1861,11 @@ function spPlace(g, x, y, dur, raw){
     if (g.sport === "ufc") mk.classList.add("on");
     mk.style.transitionDuration = (dur / 1000) + "s," + (dur / 1000) + "s";
     mk.style.left = m.x + "%"; mk.style.top = m.y + "%";
+  }
+  /* v15.0: the trajectory line traces the ball's latest segment */
+  if (g.sport !== "ufc") {
+    if (spLinePrev && dur > 0) trajDraw(spLinePrev.x, spLinePrev.y, m.x, m.y);
+    spLinePrev = { x: m.x, y: m.y };
   }
   var chip = e.wrap.querySelector(".pchip");
   if (chip && chip.classList.contains("on")) {
@@ -1744,16 +1898,10 @@ function spRun(g, steps, done){
   };
   next();
 }
-function spDrift(g, side){
-  if (VP_RM) return;
-  var R = side !== "a";
-  var X = function(x){ return R ? x : 100 - x; };
-  var steps = [
-    { x: X(58), y: 56, d: 1600 }, { x: X(72), y: 44, d: 1700 }, { x: X(64), y: 60, d: 1600 },
-    { x: X(80), y: 50, d: 1700 }, { x: X(56), y: 50, d: 1900 }
-  ];
-  spRun(g, steps, function(){ spTimer = setTimeout(function(){ spDrift(g, side); }, 700); });
-}
+/* v15.0: the old free-wandering drift is GONE. Per Rodrigo's Globo
+   reference, motion is text-driven only: a new play moves the ball in
+   one segment to that play's spot (line drawn, chip on the player),
+   then the ball HOLDS with him until the feed brings the next play. */
 function spScoreSteps(g, side){
   var R = side !== "a";
   var X = function(x){ return R ? x : 100 - x; };
@@ -1827,6 +1975,7 @@ function renderSportBug(g){
 function setupSportField(g){
   var e = fieldEls(); if (!e.wrap) return;
   fieldGame = g;
+  trajReset();
   e.outer.style.display = "";
   var pitch = document.getElementById("sheetPitch");
   pitch.className = "pitch arena a-" + SPORT_CLASS[g.sport];
@@ -1880,18 +2029,35 @@ function applySportScene(g, scene){
   var lbl = e.wrap.querySelector(".atkLbl");
   if (lbl) lbl.textContent = scene.side ? ((scene.side === "h" ? (g.rows[0] || {}).name : (g.rows[1] || {}).name) || "") + " " + T("attacking") : "";
   if (scene.chip) spSetChip(g, scene.chip.name, scene.chip.photo, scene.chip.color);
-  var fresh = !!(g.state === "in" && spPrev && spPrev.id === g.id && scene.playKey && spPrev.playKey && scene.playKey !== spPrev.playKey);
-  spPrev = { id: g.id, playKey: scene.playKey || null };
+  var sameGame = !!(spPrev && spPrev.id === g.id);
+  var fresh = !!(g.state === "in" && sameGame && scene.playKey && spPrev.playKey && scene.playKey !== spPrev.playKey);
+  var sideFlip = !!(sameGame && (scene.side || "") !== (spPrev.side || ""));
+  var wasAnchored = !!(sameGame && spPrev.anchored);
+  spPrev = { id: g.id, playKey: scene.playKey || null, side: scene.side || "", anchored: wasAnchored };
   if (spTimer) { clearTimeout(spTimer); spTimer = null; }
   if (VP_RM) { spPlace(g, scene.parkX != null ? scene.parkX : 50, scene.parkY != null ? scene.parkY : 50, 0, scene.raw); return; }
   if (g.state === "in") {
+    spShade(SP_BOX[SPORT_CLASS[g.sport]], scene.side || "");
     if (fresh && scene.scoreSteps) {
-      spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spDrift(g, scene.side || ""); });
-    } else if (scene.anchor) {
-      spPlace(g, scene.anchor[0], scene.anchor[1], 800, scene.raw);
-      spTimer = setTimeout(function(){ spDrift(g, scene.side || ""); }, 900);
-    } else spDrift(g, scene.side || "");
+      /* scoring play: the run ends IN the hoop/goal, then a natural
+         reset to center — and the ball holds there for the next play */
+      var fl = e.wrap.querySelector(".pflash");
+      if (fl) { fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on"); }
+      spRun(g, scene.scoreSteps, null);
+      spPrev.anchored = true;
+    } else if (scene.anchor && (fresh || sideFlip || !wasAnchored)) {
+      /* the current play's real spot: one segment, line, pulse, hold */
+      spPlace(g, scene.anchor[0], scene.anchor[1], 900, scene.raw);
+      if (spLinePrev) trajPing(spLinePrev.x, spLinePrev.y);
+      spPrev.anchored = true;
+    } else if (!wasAnchored) {
+      spPlace(g, scene.side === "a" ? 30 : 70, 50, 900, scene.raw);
+      spPrev.anchored = true;
+    }
+    /* otherwise: nothing new in the feed — the ball holds with the
+       player of the last play */
   } else if (g.state === "post") {
+    spShade(SP_BOX[SPORT_CLASS[g.sport]], "");
     if (scene.scoreSteps) spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spPlace(g, 50, 50, 900, scene.raw); });
     else spPlace(g, 50, 50, 0, scene.raw);
   }
@@ -1919,7 +2085,11 @@ function sideOfTeam(maps, teamId){
   return info ? (info.ha === "away" ? "a" : "h") : "";
 }
 function nflScorerName(text){
-  var m = /^([A-Z][a-zA-Z.'-]+(?: [A-Z][a-zA-Z.'-]+)+)/.exec(text || "");
+  /* play texts may open with a formation tag — "(Shotgun) J.Herbert
+     pass..." — strip it, then take the leading player name, in either
+     "Josh Allen" or "J.Herbert" form */
+  var t = String(text || "").replace(/^\([^)]*\)\s*/, "");
+  var m = /^([A-Z]\.[A-Za-z.'-]+|[A-Z][a-zA-Z.'-]+(?: [A-Z][a-zA-Z.'-]+)+)/.exec(t);
   return m ? m[1] : "";
 }
 function nflScene(d, g, maps){
@@ -1951,8 +2121,22 @@ function nflScene(d, g, maps){
              playKey: playKey, scoreSteps: scoreSteps, anchor: anchor,
              momH: boxStat(d, maps, "home", "possessionTime"), momA: boxStat(d, maps, "away", "possessionTime") };
   }
-  return { side: possSide, pillTxt: pillTxt, briefTxt: briefTxt || T("briefNoneGame"), chip: chip,
-           playKey: null, scoreSteps: null, anchor: anchor,
+  /* v15.0: no score on this drive yet — the ball sits at the real line
+     of scrimmage (the drive anchor above) with the player of the last
+     play named on the chip, and each new drive play (new playKey)
+     moves it one segment down the field */
+  var drvChip = chip, drvKey = null;
+  if (drv) {
+    var dplays = drv.plays || [];
+    var dlp = dplays.length ? dplays[dplays.length - 1] : null;
+    if (dlp) {
+      drvKey = "nfl:drv:" + (dlp.id || dlp.text || "");
+      var dnm = nflScorerName(dlp.text);
+      if (dnm) drvChip = { name: dnm, photo: null };
+    }
+  }
+  return { side: possSide, pillTxt: pillTxt, briefTxt: briefTxt || T("briefNoneGame"), chip: drvChip,
+           playKey: drvKey, scoreSteps: null, anchor: anchor,
            momH: boxStat(d, maps, "home", "possessionTime"), momA: boxStat(d, maps, "away", "possessionTime") };
 }
 function nbaAthleteMap(d){
@@ -1967,38 +2151,109 @@ function nbaAthleteMap(d){
   });
   return map;
 }
+/* ESPN NBA play coordinates (verified on real summary data): the shot
+   spot on a 50-wide grid — x = lateral feet (0..50, basket at x=25),
+   y = feet up-court from the attacked basket's baseline (basket at
+   y~0). Sentinel values (|v| > 1000) mean "no location" (free throws,
+   subs) — those fall back to the play-type spot, never invented. */
+function nbaPlayAnchor(p, side){
+  var c = p.coordinate;
+  if (c && Math.abs(c.x) < 1000 && Math.abs(c.y) < 1000) {
+    var along = side === "a" ? (c.y / 94) * 100 : 100 - (c.y / 94) * 100;
+    var across = (c.x / 50) * 100;
+    return [Math.max(3, Math.min(97, along)), Math.max(4, Math.min(96, across))];
+  }
+  if (p.type && /Free Throw/.test(p.type.text || "")) return [side === "a" ? 16 : 84, 50];
+  return [side === "a" ? 24 : 76, 50];
+}
 function nbaScene(d, g, maps){
-  var plays = (d.plays || []).filter(function(p){ return p.scoringPlay; });
-  var last = plays.length ? plays[plays.length - 1] : null;
-  if (!last) return { side: "", pillTxt: "", briefTxt: T("briefNoneGame"), chip: null, playKey: null, scoreSteps: null, anchor: null,
-                     momH: boxStat(d, maps, "home", "fieldGoalsMade-fieldGoalsAttempted"), momA: boxStat(d, maps, "away", "fieldGoalsMade-fieldGoalsAttempted") };
-  var side = sideOfTeam(maps, (last.team || {}).id);
+  var momH = boxStat(d, maps, "home", "fieldGoalsMade-fieldGoalsAttempted"),
+      momA = boxStat(d, maps, "away", "fieldGoalsMade-fieldGoalsAttempted");
   var amap = nbaAthleteMap(d);
+  var all = d.plays || [];
+  /* v15.0: the man with the ball = the athlete of the LAST play the feed
+     records (shot, rebound, foul...), exactly like the Globo tracker.
+     The ball sits at that play's real spot; a make runs it into the
+     hoop and resets to center. */
+  var lp = null;
+  for (var i = all.length - 1; i >= 0; i--) {
+    var pt = (all[i].participants || [])[0];
+    if (pt && pt.athlete && amap[String(pt.athlete.id || "")]) { lp = all[i]; break; }
+  }
+  if (lp) {
+    var side = sideOfTeam(maps, (lp.team || {}).id);
+    var ath = amap[String(lp.participants[0].athlete.id || "")];
+    var chip = ath && ath.name ? { name: ath.name, photo: ath.photo } : null;
+    var tinfo = maps.byId[String((lp.team || {}).id || "")] || {};
+    var anchor = nbaPlayAnchor(lp, side);
+    var steps = null;
+    if (lp.scoringPlay) {
+      var HX = side === "a" ? 3 : 97;
+      steps = [ { x: anchor[0], y: anchor[1], d: 750 },
+                { x: HX, y: 50, d: 420, hold: 950 },
+                { x: 50, y: 50, d: 950 } ];
+    }
+    return { side: side, pillTxt: (tinfo.abbr || "") + (lp.type && lp.type.text ? " · " + lp.type.text : ""),
+             briefTxt: lp.text || T("briefNoneGame"), chip: chip,
+             playKey: "nba:" + (lp.id || lp.text || ""), scoreSteps: steps,
+             anchor: lp.scoringPlay ? null : anchor, momH: momH, momA: momA };
+  }
+  var plays = all.filter(function(p){ return p.scoringPlay; });
+  var last = plays.length ? plays[plays.length - 1] : null;
+  if (!last) return { side: "", pillTxt: "", briefTxt: T("briefNoneGame"), chip: null, playKey: null, scoreSteps: null, anchor: null, momH: momH, momA: momA };
+  var side2 = sideOfTeam(maps, (last.team || {}).id);
   var part = (last.participants || [])[0] || {};
-  var ath = amap[String((part.athlete || {}).id || "")] || null;
-  var chip = ath && ath.name ? { name: ath.name, photo: ath.photo } : null;
-  var tinfo = maps.byId[String((last.team || {}).id || "")] || {};
-  return { side: side, pillTxt: (tinfo.abbr || "") + (last.type && last.type.text ? " · " + last.type.text : ""),
-           briefTxt: last.text || T("briefNoneGame"), chip: chip,
-           playKey: "nba:" + (last.id || last.text || ""), scoreSteps: spScoreSteps(g, side || "h"),
-           anchor: [side === "a" ? 24 : 76, 50],
-           momH: boxStat(d, maps, "home", "fieldGoalsMade-fieldGoalsAttempted"), momA: boxStat(d, maps, "away", "fieldGoalsMade-fieldGoalsAttempted") };
+  var ath2 = amap[String((part.athlete || {}).id || "")] || null;
+  var chip2 = ath2 && ath2.name ? { name: ath2.name, photo: ath2.photo } : null;
+  var tinfo2 = maps.byId[String((last.team || {}).id || "")] || {};
+  return { side: side2, pillTxt: (tinfo2.abbr || "") + (last.type && last.type.text ? " · " + last.type.text : ""),
+           briefTxt: last.text || T("briefNoneGame"), chip: chip2,
+           playKey: "nba:" + (last.id || last.text || ""), scoreSteps: spScoreSteps(g, side2 || "h"),
+           anchor: [side2 === "a" ? 24 : 76, 50], momH: momH, momA: momA };
 }
 function nhlScene(d, g, maps){
-  var goals = (d.plays || []).filter(function(p){ return p.type && p.type.text === "Goal"; });
+  var momH = boxStat(d, maps, "home", "shotsTotal"), momA = boxStat(d, maps, "away", "shotsTotal");
+  var all = d.plays || [];
+  /* v15.0: the puck sits with the player of the LAST recorded play, at
+     the play's REAL rink coordinates — ESPN's summary carries them
+     (x: -100..100 ft from center ice, y: -42.5..42.5). If the feed's
+     orientation puts the shot at the wrong end for our scene
+     convention (home attacks the +x end), the point is rotated 180°
+     so the puck is always at the end that team is attacking. */
+  var lp = null;
+  for (var i = all.length - 1; i >= 0; i--) {
+    var pt = (all[i].participants || [])[0];
+    if (pt && pt.athlete && pt.athlete.displayName) { lp = all[i]; break; }
+  }
+  if (lp) {
+    var side = sideOfTeam(maps, (lp.team || {}).id);
+    var ath = lp.participants[0].athlete;
+    var chip = { name: ath.displayName, photo: (ath.headshot && ath.headshot.href) || null };
+    var tinfo = maps.byId[String((lp.team || {}).id || "")] || {};
+    var anchor = null, c = lp.coordinate;
+    if (c && typeof c.x === "number" && typeof c.y === "number" && Math.abs(c.x) <= 100 && Math.abs(c.y) <= 43) {
+      var along = (c.x + 100) / 2, across = (c.y + 42.5) / 85 * 100;
+      if ((side === "h" && c.x < 0) || (side === "a" && c.x > 0)) { along = 100 - along; across = 100 - across; }
+      anchor = [Math.max(3, Math.min(97, along)), Math.max(4, Math.min(96, across))];
+    }
+    var isGoal = !!(lp.type && lp.type.text === "Goal");
+    return { side: side, pillTxt: ((lp.type && lp.type.text) || "") + (tinfo.abbr ? " · " + tinfo.abbr : ""),
+             briefTxt: lp.text || T("briefNoneGame"), chip: chip,
+             playKey: "nhl:" + (lp.id || lp.text || ""), scoreSteps: (isGoal && !anchor) ? spScoreSteps(g, side || "h") : null,
+             anchor: anchor, momH: momH, momA: momA };
+  }
+  var goals = all.filter(function(p){ return p.type && p.type.text === "Goal"; });
   var last = goals.length ? goals[goals.length - 1] : null;
-  if (!last) return { side: "", pillTxt: "", briefTxt: T("briefNoneGame"), chip: null, playKey: null, scoreSteps: null, anchor: null,
-                      momH: boxStat(d, maps, "home", "shotsTotal"), momA: boxStat(d, maps, "away", "shotsTotal") };
-  var side = sideOfTeam(maps, (last.team || {}).id);
+  if (!last) return { side: "", pillTxt: "", briefTxt: T("briefNoneGame"), chip: null, playKey: null, scoreSteps: null, anchor: null, momH: momH, momA: momA };
+  var side2 = sideOfTeam(maps, (last.team || {}).id);
   var part = (last.participants || [])[0] || {};
-  var ath = part.athlete || {};
-  var chip = ath.displayName ? { name: ath.displayName, photo: (ath.headshot && ath.headshot.href) || null } : null;
-  var tinfo = maps.byId[String((last.team || {}).id || "")] || {};
-  return { side: side, pillTxt: T("evGoal") + (tinfo.abbr ? " · " + tinfo.abbr : ""),
-           briefTxt: last.text || (T("evGoal") + " · " + (ath.displayName || "")), chip: chip,
-           playKey: "nhl:" + (last.id || last.text || ""), scoreSteps: spScoreSteps(g, side || "h"),
-           anchor: [side === "a" ? 24 : 76, 50],
-           momH: boxStat(d, maps, "home", "shotsTotal"), momA: boxStat(d, maps, "away", "shotsTotal") };
+  var ath2 = part.athlete || {};
+  var chip2 = ath2.displayName ? { name: ath2.displayName, photo: (ath2.headshot && ath2.headshot.href) || null } : null;
+  var tinfo2 = maps.byId[String((last.team || {}).id || "")] || {};
+  return { side: side2, pillTxt: T("evGoal") + (tinfo2.abbr ? " · " + tinfo2.abbr : ""),
+           briefTxt: last.text || (T("evGoal") + " · " + (ath2.displayName || "")), chip: chip2,
+           playKey: "nhl:" + (last.id || last.text || ""), scoreSteps: spScoreSteps(g, side2 || "h"),
+           anchor: [side2 === "a" ? 24 : 76, 50], momH: momH, momA: momA };
 }
 function mlbAthleteMap(d){
   var map = {};
@@ -2006,6 +2261,16 @@ function mlbAthleteMap(d){
     (r.roster || []).forEach(function(p){
       var at = p.athlete || {};
       if (at.id) map[String(at.id)] = at.displayName || "";
+    });
+  });
+  /* the summary's roster list is partial (relievers missing) — the
+     boxscore player list is fuller; merge it in (v15.0) */
+  ((d.boxscore && d.boxscore.players) || []).forEach(function(tp){
+    (tp.statistics || []).forEach(function(st){
+      (st.athletes || []).forEach(function(a){
+        var at = a.athlete || {};
+        if (at.id && !map[String(at.id)]) map[String(at.id)] = at.displayName || "";
+      });
     });
   });
   return map;
@@ -2032,27 +2297,52 @@ function renderMlb(g, d, maps){
     });
   }
   e.momTitle.style.display = "none"; e.momStrip.style.display = "none";
+  spShade(null, "");
   var batter = nameOf(partOf(lastPlay, "batter"));
-  var chipName = "";
-  if (lastScoring) chipName = nameOf(partOf(lastScoring, "batter"));
-  if (chipName) spSetChip(g, chipName, null, null);
-  var fresh = !!(g.state === "in" && spPrev && spPrev.id === g.id && lastScoring && spPrev.playKey !== "mlb:" + (lastScoring.id || lastScoring.text || ""));
-  spPrev = { id: g.id, playKey: lastScoring ? "mlb:" + (lastScoring.id || lastScoring.text || "") : null };
+  var pitcher = nameOf(partOf(lastPlay, "pitcher"));
+  /* v15.0 text-driven motion: the ball lives on the MOUND with the
+     pitcher (his name on the chip). Each NEW play moves it once: a
+     pitch = mound -> plate -> mound; a ball in play = mound -> plate
+     -> where the play resolves (outfield on a fly/liner/hit, first
+     base on a grounder); a score = ... -> home, then back to the
+     mound. Between plays the ball holds on the mound. No loop. */
+  var lastAny = plays.length ? plays[plays.length - 1] : null;
+  var playKey = lastAny ? "mlb:" + (lastAny.id || (plays.length + ":" + (lastAny.text || ""))) : null;
+  var fresh = !!(g.state === "in" && spPrev && spPrev.id === g.id && playKey && spPrev.playKey && playKey !== spPrev.playKey);
+  spPrev = { id: g.id, playKey: playKey, side: "", anchored: true };
   if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+  var isPitch = !!(lastAny && /^Pitch\b/.test(lastAny.text || ""));
+  var chipName = "";
+  if (lastScoring && lastAny === lastScoring) chipName = nameOf(partOf(lastScoring, "batter"));
+  else if (isPitch) chipName = pitcher;
+  else if (batter && lastAny && (lastAny.participants || []).length) chipName = batter;
+  if (chipName) spSetChip(g, chipName, null, null);
   if (g.state === "in") {
     setPillBrief(e, batter ? T("atBat") + ": " + surnameOf(batter) : "", lastScoring ? lastScoring.text : T("briefNoneGame"));
     var lbl = e.wrap.querySelector(".atkLbl"); if (lbl) lbl.textContent = "";
-    var loop = function(){
-      if (!fieldGame || fieldGame !== g) return;
-      var steps = [ { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 500, raw: 1 },
-                    { x: MLB_PTS.batter[0], y: MLB_PTS.batter[1], d: 650, raw: 1 },
-                    { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 800, raw: 1 } ];
-      if (fresh) steps = [ { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 400, raw: 1 },
-                           { x: MLB_PTS.home[0], y: MLB_PTS.home[1], d: 600, raw: 1, hold: 700 },
-                           { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 800, raw: 1 } ];
-      spRun(g, steps, function(){ spTimer = setTimeout(loop, 1000); });
-    };
-    if (VP_RM) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1); else loop();
+    if (VP_RM) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
+    else if (fresh && lastAny) {
+      var M = MLB_PTS.mound, B = MLB_PTS.batter, H = MLB_PTS.home, F = MLB_PTS.b1, OF = MLB_PTS.of;
+      var txt = lastAny.text || "";
+      var steps;
+      if (lastScoring && lastAny === lastScoring) {
+        steps = [ { x: M[0], y: M[1], d: 400, raw: 1 }, { x: B[0], y: B[1], d: 450, raw: 1 },
+                  { x: H[0], y: H[1], d: 600, raw: 1, hold: 800 }, { x: M[0], y: M[1], d: 850, raw: 1 } ];
+      } else if (isPitch || /struck out|called out/i.test(txt)) {
+        steps = [ { x: B[0], y: B[1], d: 480, raw: 1 }, { x: M[0], y: M[1], d: 620, raw: 1 } ];
+      } else if (/singled|doubled|tripled|homered|flied|lined|popped|foul tip/i.test(txt)) {
+        steps = [ { x: B[0], y: B[1], d: 450, raw: 1 }, { x: OF[0], y: OF[1], d: 800, raw: 1, hold: 350 },
+                  { x: M[0], y: M[1], d: 900, raw: 1 } ];
+      } else {
+        steps = [ { x: B[0], y: B[1], d: 450, raw: 1 }, { x: F[0], y: F[1], d: 650, raw: 1, hold: 350 },
+                  { x: M[0], y: M[1], d: 850, raw: 1 } ];
+      }
+      spRun(g, steps, null);
+      if (spLinePrev) trajPing(spLinePrev.x, spLinePrev.y);
+    } else if (!VP_RM) {
+      /* not fresh: the ball parks on the mound with the pitcher */
+      spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
+    }
   } else {
     setPillBrief(e, "", lastScoring ? lastScoring.text : ((scoreLine(g) || "") + " · " + T("final")));
     if (VP_RM || !lastScoring) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
@@ -2107,15 +2397,10 @@ function paintUfc(g){
     bug.classList.add("on");
     setPillBrief(e, (featured.period ? T("roundWord") + " " + featured.period : T("live")) + (featured.clock ? " · " + featured.clock : ""), n0 + " vs " + n1);
     spSetChip(g, null);
+    /* v15.0: no play-by-play feed exists for a fight, so the marker
+       HOLDS at center while the bout is live — no invented wandering.
+       It moves only for the result (winner's corner, below). */
     spPlace(g, 50, 49, 0, 1);
-    if (!VP_RM) {
-      var drift = function(){
-        if (!fieldGame || fieldGame !== g) return;
-        spRun(g, [ { x: 44, y: 44, d: 1500, raw: 1 }, { x: 56, y: 42, d: 1600, raw: 1 }, { x: 50, y: 55, d: 1500, raw: 1 }, { x: 58, y: 50, d: 1600, raw: 1 }, { x: 46, y: 52, d: 1700, raw: 1 } ],
-          function(){ spTimer = setTimeout(drift, 700); });
-      };
-      drift();
-    }
   } else {
     main.textContent = s0 + " v " + s1;
     var when = g.date ? g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) : "";
