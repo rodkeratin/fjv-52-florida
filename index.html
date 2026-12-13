@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v14.8";
+var BUILD = "v14.9";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -25,7 +25,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#5c5c5c;--card:#6c6c6c;--card2:#787878;--line:#8c8c8c;--text:#f7f7f7;--muted:#e1e1e1;--red:#e30613;--radius:14px}
   html{-webkit-text-size-adjust:100%;max-width:100%}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 14px calc(106px + env(safe-area-inset-bottom,0px));max-width:860px;margin:0 auto;width:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 14px calc(106px + env(safe-area-inset-bottom,0px));max-width:860px;margin:0 auto;width:100%}
   img{max-width:100%}
   header{display:flex;align-items:center;gap:10px;padding:18px 2px 6px}
   .cross{position:relative;width:22px;height:22px;flex:0 0 22px}
@@ -36,7 +36,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   h1 span{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:0}
   .sub{color:var(--muted);font-size:13px;margin:2px 2px 12px;line-height:1.5}
   .langbar{display:flex;gap:8px;padding:12px 2px 0;width:100%}
-  .lang{flex:1 1 0;min-width:0;text-align:center;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 6px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.5px}
+  .lang{flex:1 1 0;min-width:0;text-align:center;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 6px;border-radius:999px;cursor:pointer;min-height:44px;letter-spacing:.5px}
   .lang.active{background:#fff;color:#000;border-color:#fff}
   .refresh{margin-left:auto;flex:0 0 auto;appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:800;padding:12px 18px;border-radius:999px;cursor:pointer;min-height:48px;letter-spacing:.3px}
   .refresh:disabled{opacity:.55;cursor:default}
@@ -218,6 +218,11 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:860px;margin:0 auto;height:calc(86px + env(safe-area-inset-bottom,0px));background:rgba(92,92,92,.97);border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-evenly;padding-top:8px}
   .dockbtn{flex:0 0 auto;width:70px;height:70px;border-radius:50%;border:2px solid #777;appearance:none;cursor:pointer;background:radial-gradient(circle at 34% 28%,#ffffff,#d7d7d7 42%,#9a9a9a 76%,#747474);color:#111;font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
   .dockbtn .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+  /* v14.9 (Rodrigo): the NEWS dock circle reads VASCO / NEWS on two stacked
+     lines; slightly smaller type so ES NOTICIAS / PT NOTÍCIAS stay inside
+     the 70px circle. */
+  #newsBtn{font-size:9.5px}
+  #newsBtn span{display:block;line-height:1.2}
   .dockbtn.ball{overflow:hidden;border-color:#888}
   .dockbtn.ball img{width:100%;height:100%;object-fit:cover;display:block}
   .dockbtn.active{border-color:#fff;box-shadow:0 0 0 2px #5c5c5c,0 0 0 4.5px #fff}
@@ -243,7 +248,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .alertsbtn:disabled{opacity:.6;cursor:default}
   .alertsnote{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 2px 0}
   /* ===== BRAVE STEP CARD + HOME SCREEN + MY TEAMS ===== */
-  .brave{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--radius);padding:14px 54px 14px 14px;margin-top:12px}
+  .brave{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--radius);padding:14px 54px 14px 14px;margin-top:calc(12px + env(safe-area-inset-top,0px))}
   .brave[hidden]{display:none}
   .brave h3{font-size:16.5px;line-height:1.3;margin-bottom:8px}
   .brave-steps{counter-reset:bstep}
@@ -295,10 +300,16 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   [data-theme="light"] .meta b{color:#b91c1c}
   [data-theme="light"] .brave-mini a{color:#b91c1c}
   h2{color:var(--text)}
-  /* ================= v12: STICKY HEADER ================= */
-  .topbar{position:sticky;top:0;z-index:26;background:var(--bg);margin:0 -14px;padding:0 14px 2px}
+  /* ================= v12: STICKY HEADER =================
+     v14.9 hardening (Rodrigo 2026-12-13): the safe-area inset moves from
+     body padding (which scrolls away) INTO the sticky topbar itself, so the
+     pinned header always clears the iPhone notch / status bar — at rest and
+     while stuck. Body top padding is now 0; the pre-header .brave cards
+     carry the inset in their own margin-top instead. A bottom border +
+     soft shadow keep scrolled content reading cleanly as it passes under. */
+  .topbar{position:sticky;top:0;z-index:26;background:var(--bg);margin:0 -14px;padding:env(safe-area-inset-top,0px) 14px 2px;border-bottom:1px solid var(--line);box-shadow:0 6px 14px rgba(0,0,0,.15)}
   .tabs{top:var(--topH,0px)}
-  .themebtn{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.3px;white-space:nowrap}
+  .themebtn{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px;letter-spacing:.3px;white-space:nowrap}
   /* ================= v12: VASCO NEWS entry points + version stamp ================= */
   .vnews-btn{display:block;width:100%;margin:12px 0 2px}
   .vnews-link{display:inline-block;color:#ff7a82;font-size:13.5px;font-weight:800;letter-spacing:.4px;margin-top:7px;cursor:pointer;text-transform:uppercase}
@@ -517,12 +528,12 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v14.8</p>
+<p class="verstamp" id="verStamp">v14.9</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
   <button type="button" class="dockbtn" id="liveBtn"><span class="dot"></span><span>LIVE</span></button>
-  <button type="button" class="dockbtn" id="newsBtn"><span id="newsBtnLabel">NEWS</span></button>
+  <button type="button" class="dockbtn" id="newsBtn"><span>VASCO</span><span id="newsBtnLabel">NEWS</span></button>
 </nav>
 
 <div class="xsheet-bg" id="xBg"></div>
@@ -603,7 +614,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v14.8";
+var BUILD = "v14.9";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
