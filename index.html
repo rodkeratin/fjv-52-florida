@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v12";
+var BUILD = "v13";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -15,12 +15,15 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CP LIVE GAME">
+<meta name="apple-mobile-web-app-title" content="JV F 52 Florida">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<title>COACH PRO GAME — Private</title>
+<title>JV F 52 Florida — Private</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
@@ -128,7 +131,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .mbar.now i{opacity:1;box-shadow:0 0 6px rgba(255,255,255,.55)}
   .vp-wrap .pitch.stad{height:auto;aspect-ratio:800/940;border:none;border-radius:0;
     margin-left:-18px;margin-right:-18px;
-    background:#0B0D0B url("stadium-v12.png") 50% 50%/100% 100% no-repeat;
+    background:#0B0D0B url("stadium-jv.png") 50% 50%/100% 100% no-repeat;
     box-shadow:inset 0 0 0 1px var(--line)}
   .stad .pkeep{z-index:5;width:30px;height:7px}
   @media(prefers-reduced-motion:reduce){
@@ -331,6 +334,30 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   #panel-news .ncard-top{flex-wrap:wrap}
   }
   @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}.tab{font-size:14px;padding:10px 13px;min-height:44px}.refresh{padding:12px 14px;font-size:15px}}
+  /* ================= REBRAND — JV F 52 Florida =================
+     Skin only; every v12 function untouched. Black + white base, his
+     cross red stays the accent (--red), star gold (--gold) sparingly:
+     active states, the dock ring, dividers. Headings and labels in
+     Archivo Black — the heavy rounded sans of the FAMÍLIA USA badge
+     lettering — with Arial Black local fallback if Google Fonts is
+     unreachable. */
+  :root{--gold:#E3B93E}
+  [data-theme="light"]{--gold:#B8912A}
+  .appname{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;font-size:22px;letter-spacing:.4px;text-transform:none}
+  h2{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;font-size:19px;letter-spacing:.5px;text-transform:uppercase}
+  .sheet h3{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;font-size:21px;letter-spacing:.3px}
+  #panel-news .newshead .newstitle{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.05em}
+  #panel-news .newshead .newslogo{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+  .tab,.chip,.lang,.themebtn,.watch,.actbtn,.alertsbtn,.vnews-link,.tsec{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.5px}
+  .dockbtn{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.8px;background:var(--card2);color:var(--text);border-color:#3d3d3d}
+  [data-theme="light"] .dockbtn{background:#ffffff;color:#131313;border-color:#c9c9c4}
+  .tab.active,.chip.active,.lang.active{background:var(--gold);border-color:var(--gold);color:#141414}
+  [data-theme="light"] .tab.active,[data-theme="light"] .chip.active,[data-theme="light"] .lang.active{background:var(--gold);border-color:var(--gold);color:#141414}
+  .dockbtn.ball{border-color:var(--gold)}
+  .dockbtn.active{border-color:var(--gold);box-shadow:0 0 0 2px #0a0a0a,0 0 0 4.5px var(--gold)}
+  [data-theme="light"] .dockbtn.active{box-shadow:0 0 0 2px #f4f4f1,0 0 0 4.5px var(--gold)}
+  footer{border-top:1px solid var(--gold)}
+  .vascobadge{border:2px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -365,8 +392,8 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <button type="button" class="themebtn" id="themeBtn" aria-label="Theme"></button>
 </div>
 <header>
-  <img class="applogo" src="icon-512.png" alt="COACH PRO GAME">
-  <h1 class="appname">COACH PRO GAME <span class="priv">— Private</span></h1>
+  <img class="applogo" src="logo-usa.png" alt="JV F 52 Florida">
+  <h1 class="appname">JV F 52 Florida <span class="priv">— Private</span></h1>
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
 </div>
@@ -395,9 +422,9 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <section id="panel-baseball" hidden><h2 id="h-baseball">Baseball — Today</h2><div id="list-baseball"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-hockey" hidden><h2 id="h-hockey">Hockey — Today</h2><div id="list-hockey"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-live" hidden><h2 id="h-live">Live Now</h2><div id="list-live"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
-  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="vasco-familia.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><button type="button" class="actbtn vnews-btn" id="vascoNewsBtn"></button><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><p class="alertsnote" id="vascoAlertsNote"></p></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="logo-usa.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><button type="button" class="actbtn vnews-btn" id="vascoNewsBtn"></button><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><p class="alertsnote" id="vascoAlertsNote"></p></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-news" hidden>
-<div class="newshead"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
+<div class="newshead"><img class="newslogo" src="logo-usa.png" alt=""><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
   <div class="newssec" data-i18n="watchLive" style="margin-top:2px">Watch Live</div>
   <div class="watchdoors">
     <a class="watchdoor" href="https://futemax.diamonds" target="_blank" rel="noopener"><span class="wd-play">▶</span><span><span class="wd-name">FuteMAX</span><span class="wd-sub" data-i18n="watchInBrowser">Watch in the browser</span></span></a>
@@ -441,11 +468,11 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v12</p>
+<p class="verstamp" id="verStamp">v13</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
-  <button type="button" class="dockbtn ball" id="vascoBtn" aria-label="Vasco da Gama"><img src="icon-ball-only-512.png" alt=""></button>
+  <button type="button" class="dockbtn ball" id="vascoBtn" aria-label="Vasco da Gama"><img src="logo-usa.png" alt=""></button>
   <button type="button" class="dockbtn" id="liveBtn"><span class="dot"></span><span>LIVE</span></button>
 </nav>
 
@@ -502,7 +529,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v12";
+var BUILD = "v13";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -544,7 +571,7 @@ en: {
   braveNote1: "Opening from the Home Screen icon does not use Brave — for no pop-ups, always open the page inside the Brave app.",
   braveNote2: "The watch site's first tap can open one ad tab before any blocker reacts — close it and tap again; the second tap goes clean.",
   braveMini: "No pop-ups: get Brave",
-  hsCardTitle: "Put CP LIVE GAME on your Home Screen",
+  hsCardTitle: "Put JV F 52 Florida on your Home Screen",
   hsCardStep1: "Tap Share or the ⋮ menu", hsCardStep2: "Tap 'Add to Home Screen'", hsCardStep3: "Tap Add",
   hsCardNote: "Then open the app from that button and tap your game — the watch doors open in Brave for you, no pop-ups.",
   hsBtn: "📲 Add me to your Home Screen", hsTitle: "Add to Home Screen",
@@ -602,7 +629,7 @@ es: {
   braveNote1: "Abrir desde el icono de la pantalla de inicio no usa Brave — para no tener ventanas emergentes, abre siempre la página dentro de la app Brave.",
   braveNote2: "El primer toque en el sitio puede abrir una pestaña de anuncio antes de que el bloqueador reaccione — ciérrala y toca de nuevo; el segundo toque entra limpio.",
   braveMini: "Sin ventanas emergentes: descarga Brave",
-  hsCardTitle: "Pon CP LIVE GAME en tu pantalla de inicio",
+  hsCardTitle: "Pon JV F 52 Florida en tu pantalla de inicio",
   hsCardStep1: "Toca Compartir o el menú ⋮", hsCardStep2: "Toca «Agregar a pantalla de inicio»", hsCardStep3: "Toca Agregar",
   hsCardNote: "Después abre la app desde ese botón y toca tu juego — las puertas se abren en Brave por ti, sin ventanas emergentes.",
   hsBtn: "📲 Agrégame a tu pantalla de inicio", hsTitle: "Agregar a la pantalla de inicio",
@@ -660,7 +687,7 @@ pt: {
   braveNote1: "Abrir pelo ícone da tela inicial não usa o Brave — para não ter pop-ups, abra sempre a página dentro do app Brave.",
   braveNote2: "O primeiro toque no site pode abrir uma aba de anúncio antes de o bloqueador reagir — feche e toque de novo; o segundo toque entra limpo.",
   braveMini: "Sem pop-ups: baixe o Brave",
-  hsCardTitle: "Coloque o CP LIVE GAME na sua tela inicial",
+  hsCardTitle: "Coloque o JV F 52 Florida na sua tela inicial",
   hsCardStep1: "Toque em Compartilhar ou no menu ⋮", hsCardStep2: "Toque em 'Adicionar à Tela Inicial'", hsCardStep3: "Toque em Adicionar",
   hsCardNote: "Depois abra o app por esse botão e toque no seu jogo — as portas abrem no Brave para você, sem pop-ups.",
   hsBtn: "📲 Me adicione à sua tela inicial", hsTitle: "Adicionar à tela inicial",
@@ -1528,8 +1555,8 @@ function applyLanguage(){
   if (typeof renderNews === "function") renderNews();
   var n18 = document.querySelectorAll("#panel-news [data-i18n]");
   for (var ni = 0; ni < n18.length; ni++) n18[ni].textContent = T(n18[ni].getAttribute("data-i18n"));
-  var vnb = document.getElementById("vascoNewsBtn"); if (vnb) vnb.textContent = "\u271A " + T("vascoNews");
-  var vnl = document.getElementById("vascoNewsLink"); if (vnl) vnl.textContent = "\u271A " + T("vascoNews");
+  var vnb = document.getElementById("vascoNewsBtn"); if (vnb) vnb.textContent = T("vascoNews");
+  var vnl = document.getElementById("vascoNewsLink"); if (vnl) vnl.textContent = T("vascoNews");
   if (typeof applyThemeLabel === "function") applyThemeLabel();
   stickTop();
   if (typeof renderPushBtn === "function") renderPushBtn();
