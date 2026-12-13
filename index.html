@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v15.0";
+var BUILD = "v15.1";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -143,6 +143,59 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .mbar.up i{bottom:50%}
   .mbar.dn i{top:50%}
   .mbar.now i{opacity:1;box-shadow:0 0 6px rgba(255,255,255,.55)}
+  /* v15.1 Globo-style MATCH TIMELINE (soccer sheet, under the field):
+     goals / cards / substitutions from the feed's keyEvents, ordered by
+     minute — home events left of the minute column, away events right,
+     like Globo's match page. */
+  .tl{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 10px 6px}
+  .tl-title{font-size:.56rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:center}
+  .tl-head{display:grid;grid-template-columns:1fr 46px 1fr;margin-top:6px;font-size:.68rem;font-weight:800;letter-spacing:.05em;color:var(--ink-2)}
+  .tl-head .tl-th{text-align:right;padding-right:5px}
+  .tl-head .tl-ta{text-align:left;padding-left:5px}
+  .tl-row{display:grid;grid-template-columns:1fr 46px 1fr;align-items:start;padding:5px 0;border-top:1px solid var(--line)}
+  .tl-min{text-align:center;font-size:.68rem;font-weight:800;color:var(--ink-2);padding-top:1px;white-space:nowrap}
+  .tl-ev{font-size:.76rem;line-height:1.35;color:var(--ink);min-width:0;overflow-wrap:break-word}
+  .tl-ev.h{text-align:right;padding-right:5px}
+  .tl-ev.a{text-align:left;padding-left:5px}
+  .tl-ev .tl-name{font-weight:700}
+  .tl-ev .tl-sub2{display:block;font-size:.68rem;color:var(--ink-3)}
+  .tl-card{display:inline-block;width:9px;height:12px;border-radius:2px;vertical-align:-1px;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .tl-card.y{background:#FFC400}
+  .tl-card.r{background:#E30613}
+  .tl-ball{display:inline-block;width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid #141414;vertical-align:-1px}
+  .tl-ev.h .tl-card,.tl-ev.h .tl-ball{margin-left:5px}
+  .tl-ev.a .tl-card,.tl-ev.a .tl-ball{margin-right:5px}
+  .tl-in{color:#2E9E4F;font-weight:800}
+  .tl-out{color:#E0483E;font-weight:800}
+  /* v15.1 Globo-style LINEUPS (escalação): two columns, crest + abbr on
+     top; each player: name (bold) with ball/card markers, number +
+     position below in muted text; subbed IN gets a green up arrow and a
+     full-strength name, subbed OUT a red down arrow and a faded name —
+     exactly Rodrigo's Globo screenshot. */
+  .lu{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 10px 6px}
+  .lu-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:8px}
+  .lu-head{display:flex;align-items:center;gap:7px;margin-bottom:4px;min-height:26px}
+  .lu-abbr{font-size:.95rem;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+  .lu-crest{width:26px;height:26px;object-fit:contain;flex:none}
+  .lu-p{display:flex;gap:5px;padding:5px 0;border-top:1px solid var(--line);align-items:flex-start}
+  .lu-gut{flex:0 0 27px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+  .lu-arw{font-weight:800;font-size:.82rem}
+  .lu-arw.in{color:#2E9E4F}
+  .lu-arw.out{color:#E0483E}
+  .lu-amin{font-size:.56rem;color:var(--ink-3);font-weight:700;white-space:nowrap}
+  .lu-main{min-width:0}
+  .lu-nm{font-size:.78rem;font-weight:700;color:var(--ink);overflow-wrap:break-word}
+  .lu-nm.faded{color:var(--ink-3);font-weight:400}
+  .lu-nm .tl-ball,.lu-nm .tl-card{margin-left:5px}
+  .lu-meta{display:block;font-size:.66rem;color:var(--ink-3);margin-top:1px}
+  /* v15.1 THIS COMPETITION strip: the same league's other matches today,
+     from the scoreboard the page already loaded — no extra fetch. */
+  .cp{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:9px 10px 6px}
+  .cp-row{display:flex;align-items:center;gap:7px;padding:5px 0;border-top:1px solid var(--line);font-size:.75rem;color:var(--ink)}
+  .cp-row .cp-t{flex:1;min-width:0;overflow-wrap:break-word}
+  .cp-row .cp-t.r{text-align:right}
+  .cp-row .cp-s{font-weight:800;white-space:nowrap}
+  .cp-row .cp-w{flex:0 0 64px;text-align:right;font-size:.64rem;color:var(--ink-3);white-space:nowrap}
   /* v15.0: soccer surface = the PHOTOREAL São Januário miniature laid out
      HORIZONTAL (Rodrigo's decision 2026-12-13: "this one but horizontal" —
      the flat stadium-jv cartoon is rejected and gone). stadium-wide-jv.jpg
@@ -178,11 +231,30 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .pmark.on{display:block}
   .pbase{position:absolute;width:13px;height:13px;border-radius:50%;background:#FFB020;border:2px solid #141414;z-index:4;display:none;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.5)}
   .pbase.on{display:block}
+  /* v15.1 LIVING SCENE: between plays the ball stays anchored to the REAL
+     player/spot (v15.0 honesty rule unchanged — no invented plays), but the
+     carrier breathes: micro-motion via the standalone `translate` property,
+     which composes with the ball's transform (centering + roll rotation) and
+     never touches left/top, so travel transitions are unaffected. Toggled by
+     setBreathe() only while a LIVE sheet is open; off for pre/finished. */
+  .pitch.stad .pball.breathe{animation:breathSoc 6.5s ease-in-out infinite}
+  .pitch.a-nba .pball.breathe{animation:breathNba .95s ease-in-out infinite}
+  .pitch.a-nhl .pball.breathe{animation:breathNhl 4.8s ease-in-out infinite}
+  .pitch.a-nfl .pball.breathe{animation:breathNfl 5.5s ease-in-out infinite}
+  .pitch.a-mlb .pball.breathe{animation:breathMlb 4.2s ease-in-out infinite}
+  .pbase.on{animation:baseLead 3.8s ease-in-out infinite}
+  @keyframes breathSoc{0%{translate:0 0}25%{translate:4px 2px}50%{translate:1px -3px}75%{translate:-4px -1px}100%{translate:0 0}}
+  @keyframes breathNba{0%,100%{translate:0 0}25%{translate:0 4px}50%{translate:0 0}75%{translate:0 4px}}
+  @keyframes breathNhl{0%{translate:0 0}33%{translate:3px -2px}66%{translate:-3px 1px}100%{translate:0 0}}
+  @keyframes breathNfl{0%,100%{translate:0 0}50%{translate:2px 1px}}
+  @keyframes breathMlb{0%,100%{translate:0 0}50%{translate:-2px 0}}
+  @keyframes baseLead{0%,100%{translate:0 0}50%{translate:2px -1px}}
   @media(prefers-reduced-motion:reduce){
     .vp-wrap .pball,.pchip{transition:none!important}
     .pflash.on{animation:none}
     .brief-h .bdot{animation:none}
     .pping.go{animation:none}
+    .pball.breathe,.pbase.on{animation:none!important}
   }
   @media(max-width:640px){
     .vp-wrap .pitch.stad{margin-left:-12px;margin-right:-12px}
@@ -549,7 +621,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v15.0</p>
+<p class="verstamp" id="verStamp">v15.1</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -629,6 +701,19 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
       <div class="atkrow"><span class="atk-t atk-h"></span><span class="atkLbl"></span><span class="atk-t atk-a"></span></div>
       <div class="momtitle" style="display:none"></div>
       <div class="momstrip" style="display:none"></div>
+      <div class="tl" id="sheetTimeline" style="display:none">
+        <div class="tl-title" id="tlTitle"></div>
+        <div class="tl-head"><span class="tl-th" id="tlHome"></span><span></span><span class="tl-ta" id="tlAway"></span></div>
+        <div id="tlRows"></div>
+      </div>
+      <div class="lu" id="sheetLineup" style="display:none">
+        <div class="tl-title" id="luTitle"></div>
+        <div class="lu-cols" id="luCols"></div>
+      </div>
+      <div class="cp" id="sheetComp" style="display:none">
+        <div class="tl-title" id="cpTitle"></div>
+        <div id="cpRows"></div>
+      </div>
     </div>
   </div>
   <a class="watch max" id="watchMax" href="https://futemax.diamonds" target="_blank" rel="noopener">Watch on FuteMAX</a>
@@ -638,7 +723,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v15.0";
+var BUILD = "v15.1";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -729,7 +814,7 @@ en: {
   testNoDevice: "No device received it — turn push ON first, then test again.",
   testFailed: "Test could not be sent — check your connection.", testLocal: "Test shown on this device.",
   possWord: "Possession",
-  momentumWord: "Momentum", evFullTime: "Full time", live: "Live", evCorner: "Corner", evSave: "Saved by the keeper", evFoul: "Foul", evKickoff: "Kick-off"
+  momentumWord: "Momentum", tlTitle: "Match Timeline", tlAssist: "Assist", luTitle: "Lineups", compTitle: "This Competition", evFullTime: "Full time", live: "Live", evCorner: "Corner", evSave: "Saved by the keeper", evFoul: "Foul", evKickoff: "Kick-off"
 },
 es: {
   sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
@@ -819,7 +904,7 @@ es: {
   testNoDevice: "Ningún dispositivo la recibió — activa el push primero y prueba de nuevo.",
   testFailed: "No se pudo enviar la prueba — revisa tu conexión.", testLocal: "Prueba mostrada en este dispositivo.",
   possWord: "Posesión",
-  momentumWord: "Momentum", evFullTime: "Fin del partido", live: "En vivo", evCorner: "Tiro de esquina", evSave: "Atajada del portero", evFoul: "Falta", evKickoff: "Saque inicial"
+  momentumWord: "Momentum", tlTitle: "Eventos del partido", tlAssist: "Asistencia", luTitle: "Alineaciones", compTitle: "Esta competición", evFullTime: "Fin del partido", live: "En vivo", evCorner: "Tiro de esquina", evSave: "Atajada del portero", evFoul: "Falta", evKickoff: "Saque inicial"
 },
 pt: {
   sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
@@ -909,7 +994,7 @@ pt: {
   testNoDevice: "Nenhum aparelho recebeu — ative o push primeiro e teste de novo.",
   testFailed: "Não foi possível enviar o teste — verifique sua conexão.", testLocal: "Teste mostrado neste aparelho.",
   possWord: "Posse de bola",
-  momentumWord: "Momentum", evFullTime: "Fim de jogo", live: "Ao vivo", evCorner: "Escanteio", evSave: "Defesa do goleiro", evFoul: "Falta", evKickoff: "Início de jogo"
+  momentumWord: "Momentum", tlTitle: "Lances da partida", tlAssist: "Assistência", luTitle: "Escalação", compTitle: "Esta competição", evFullTime: "Fim de jogo", live: "Ao vivo", evCorner: "Escanteio", evSave: "Defesa do goleiro", evFoul: "Falta", evKickoff: "Início de jogo"
 }
 };
 var LOCALES = { en: "en-US", es: "es-ES", pt: "pt-BR" };
@@ -1330,15 +1415,25 @@ function trajEls(){
   return { line: p.querySelector(".traj-line"), shade: p.querySelector(".traj-shade"),
            ping: p.querySelector(".pping"), hs: p.querySelector(".halfshade") };
 }
-function trajDraw(x1, y1, x2, y2){
+function trajDraw(x1, y1, x2, y2, durMs){
   var t = trajEls(); if (!t.line) return;
   if (Math.abs(x2 - x1) < 0.6 && Math.abs(y2 - y1) < 0.6) return;
-  t.line.setAttribute("x1", x1.toFixed(2)); t.line.setAttribute("y1", y1.toFixed(2));
-  t.line.setAttribute("x2", x2.toFixed(2)); t.line.setAttribute("y2", y2.toFixed(2));
-  t.line.style.transition = "none"; t.line.style.opacity = "0.92";
+  var L = t.line;
+  L.setAttribute("x1", x1.toFixed(2)); L.setAttribute("y1", y1.toFixed(2));
+  L.setAttribute("x2", x2.toFixed(2)); L.setAttribute("y2", y2.toFixed(2));
+  /* v15.1: the line DRAWS ALONG with the ball — stroke-dashoffset animates
+     from full length to 0 over the same duration as the ball's travel,
+     then the completed line fades as before. */
+  var len = 0; try { len = L.getTotalLength(); } catch (e) {}
+  var d = Math.max(250, Math.min(1600, durMs || 1000));
+  L.style.transition = "none";
+  if (len > 0) { L.style.strokeDasharray = len.toFixed(1); L.style.strokeDashoffset = len.toFixed(1); }
+  L.style.opacity = "0.92";
   requestAnimationFrame(function(){
-    if (!t.line) return;
-    t.line.style.transition = "opacity 3.5s ease"; t.line.style.opacity = "0.22";
+    if (!L) return;
+    L.style.transition = "stroke-dashoffset " + (d / 1000) + "s ease, opacity 3.5s ease " + (d / 1000) + "s";
+    L.style.strokeDashoffset = "0";
+    L.style.opacity = "0.22";
   });
 }
 function trajPing(x, y){
@@ -1348,10 +1443,18 @@ function trajPing(x, y){
 }
 function trajReset(){
   var t = trajEls();
-  if (t.line) { t.line.style.transition = "none"; t.line.style.opacity = "0"; }
+  if (t.line) { t.line.style.transition = "none"; t.line.style.opacity = "0"; t.line.style.strokeDasharray = "none"; t.line.style.strokeDashoffset = "0"; }
   if (t.shade) t.shade.classList.remove("on");
   if (t.hs) t.hs.classList.remove("on");
   spLinePrev = null;
+}
+/* v15.1: living-scene toggle — the ball carrier's micro-motion runs only
+   while a LIVE match sheet is open (see the .breathe CSS). Reduced-motion
+   users never get it (VP_RM gate here + the media query kills it in CSS). */
+function setBreathe(on){
+  var b = document.getElementById("sheetBall");
+  if (!b) return;
+  if (on && !VP_RM) b.classList.add("breathe"); else b.classList.remove("breathe");
 }
 function soccerShade(side){
   var t = trajEls(); if (!t.hs) return;
@@ -1471,7 +1574,7 @@ function vpMove(wrap,st,x,y,dur,stp){
   ball.style.transitionDuration=(dur/1000)+'s,'+(dur/1000)+'s';
   ball.style.transform='translate(-50%,-50%) rotate('+st.rot+'deg)';
   const m=vpMap(x,y);
-  if(st.px!=null&&st.py!=null) trajDraw(st.px,st.py,m.x,m.y);
+  if(st.px!=null&&st.py!=null) trajDraw(st.px,st.py,m.x,m.y,dur);
   st.px=m.x; st.py=m.y;
   ball.style.left=m.x+'%'; ball.style.top=m.y+'%';
   const chip=wrap.querySelector('.pchip');
@@ -1518,6 +1621,10 @@ function scInitials(n){ if(!n) return '\u2013'; const w=(''+n).replace(/[^A-Za-z
    changes between polls while the sheet is open — the same rule Coach
    Pro's real mode uses. No invented events, no invented names. */
 var fieldGame = null, fieldRefresh = null, fieldToken = 0, fieldTimer = null, fieldPrev = null;
+/* v15.1: while a LIVE match sheet is open, that game's feed re-polls every
+   12s (was 60s — the ball sat frozen between polls and the scene looked
+   dead). The home list keeps its own slower cadence. */
+var SHEET_POLL_MS = 12000;
 function isSoccerGame(g){
   return !!(g && g.leagueSlug && SOCCER_LEAGUES.indexOf(g.leagueSlug) >= 0 && g.rows && g.rows.length === 2);
 }
@@ -1550,6 +1657,13 @@ function stopFieldVp(){
   });
 }
 function stopField(){
+  setBreathe(false);
+  var tlEl = document.getElementById("sheetTimeline");
+  if (tlEl) tlEl.style.display = "none";
+  var luEl = document.getElementById("sheetLineup");
+  if (luEl) luEl.style.display = "none";
+  var cpEl = document.getElementById("sheetComp");
+  if (cpEl) cpEl.style.display = "none";
   stopFieldVp();
   if (typeof spStop === "function") spStop();
   if (fieldRefresh) { clearInterval(fieldRefresh); fieldRefresh = null; }
@@ -1573,7 +1687,7 @@ function soccerAnchor(e, fg, side, team, opp, carrier, st){
 /* v12 scorebug: painted from the scoreboard data the page already holds
    (abbreviations, scores, displayClock/status) — no extra fetch. Painted in
    setupField for every soccer state and refreshed by renderField whenever
-   the summary updates the sheet (and on the 60s cycle through it). */
+   the summary updates the sheet (and on the 12s sheet cycle through it). */
 function renderScorebug(g){
   var bug = document.getElementById("scoreBug");
   if (!bug) return;
@@ -1624,6 +1738,7 @@ function setupSoccerField(g){
   trajReset();
   e.outer.style.display = "";
   renderScorebug(g);
+  renderComp(g);
   e.briefH.textContent = T("liveBrief");
   e.atkH.textContent = initialsOf(g.rows[0]);
   e.atkA.textContent = initialsOf(g.rows[1]);
@@ -1633,6 +1748,7 @@ function setupSoccerField(g){
              ha: initialsOf(g.rows[0]), aa: initialsOf(g.rows[1]),
              hc: "#5B8DB8", ac: "#B84A5B", score: scoreLine(g) || "", scorers: [] };
   if (g.state === "pre") {
+    setBreathe(false);
     vpStatic(e.wrap, fg, { type: "kickoff", side: "", team: "", opp: "" });
     e.pill.style.visibility = "hidden";
     var when = g.date ? (g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) + " · " + kickoffText(g)) : metaText(g);
@@ -1648,13 +1764,14 @@ function setupSoccerField(g){
               hc: "#5B8DB8", ac: "#B84A5B", score: scoreLine(g) || "", scorers: [] };
   _vpState[fg0.key] = { x: 50, y: 50, hist: [], timer: null };
   e.pill.style.visibility = "";
-  if (g.state === "post") vpStatic(e.wrap, fg0, { type: "fulltime", side: "", team: "", opp: "" });
+  if (g.state === "post") { setBreathe(false); vpStatic(e.wrap, fg0, { type: "fulltime", side: "", team: "", opp: "" }); }
   else vpStatic(e.wrap, fg0, { type: "attack", side: "", team: "", opp: "" });
   loadFieldSummary(g);
   if (g.state === "in") {
+    setBreathe(true);
     fieldRefresh = setInterval(function(){
       if (fieldGame === g && sheet.classList.contains("open")) loadFieldSummary(g);
-    }, 60000);
+    }, SHEET_POLL_MS);
   }
 }
 function loadFieldSummary(g){
@@ -1665,6 +1782,7 @@ function loadFieldSummary(g){
       if (token !== fieldToken || fieldGame !== g) return;
       var e = fieldEls();
       if (g.state === "in") {
+        setBreathe(true);
         e.briefT.textContent = T("briefNone");
         var fg = { key: "watch-" + g.id, home: g.rows[0].name || "", away: g.rows[1].name || "",
                    ha: initialsOf(g.rows[0]), aa: initialsOf(g.rows[1]),
@@ -1764,6 +1882,7 @@ function renderField(g, d){
   var stNow = _vpState[fg.key];
   e.pill.style.visibility = "";
   if (g.state === "in") {
+    setBreathe(true);
     if (VP_RM) { vpStatic(e.wrap, fg, sc); if (carrier) vpSetScene(e.wrap, fg, sc, carrier); }
     else if (freshGoal || freshEvent) {
       vpSetScene(e.wrap, fg, sc, carrier);
@@ -1785,6 +1904,7 @@ function renderField(g, d){
       vpSetScene(e.wrap, fg, sc, carrier);
     }
   } else {
+    setBreathe(false);
     vpStatic(e.wrap, fg, { type: "fulltime", side: "", team: "", opp: "" });
   }
   fieldPrev = { id: g.id, n: details.length, score: fg.score, atkSide: atkSide || "" };
@@ -1815,6 +1935,192 @@ function renderField(g, d){
     e.momTitle.style.display = "none";
     e.momStrip.style.display = "none";
   }
+  renderTimeline(g, d, byId, fg, details);
+  renderLineup(g, d, details);
+}
+
+/* ---------- v15.1 Globo-style MATCH TIMELINE (soccer sheet) ----------
+   Goals (scorer + assist), yellow/red cards and substitutions (IN/OUT),
+   ordered by minute, home events left of the minute column and away
+   events right — Globo's match-page readability. Source: the summary's
+   keyEvents (typed events with clocks and participants — verified on
+   real ESPN data: substitution participants are [IN, OUT], goal
+   participants are [scorer, assist]). Fallback: the competition details
+   (goals + red cards only — that feed carries no yellows or subs).
+   Nothing is invented: a type the feed doesn't carry simply doesn't
+   appear. */
+function tlEvents(d, byId, details){
+  var evs = [];
+  function names(x){
+    return (x.participants || []).map(function(p){ return (p.athlete && p.athlete.displayName) || ""; });
+  }
+  function add(kind, x, ns, flags){
+    var info = byId[String((x.team && x.team.id) || "")] || {};
+    evs.push({ kind: kind, side: info.ha === "away" ? "a" : "h",
+      min: (x.clock && x.clock.displayValue) || "", val: (x.clock && x.clock.value) || 0,
+      p1: ns[0] || "", p2: ns[1] || "", pen: !!(flags && flags.pen), og: !!(flags && flags.og) });
+  }
+  var ke = (d.keyEvents || []).filter(function(x){ return x && x.type; });
+  if (ke.length) {
+    ke.forEach(function(x){
+      var tt = (x.type && x.type.type) || "";
+      if (x.scoringPlay) add("goal", x, names(x), { pen: /penalty/.test(tt), og: tt === "own-goal" });
+      else if (tt === "substitution") add("sub", x, names(x));
+      else if (/red-card/.test(tt)) add("red", x, names(x));
+      else if (tt === "yellow-card") add("yellow", x, names(x));
+    });
+  } else {
+    (details || []).forEach(function(x){
+      if (x.scoringPlay) add("goal", x, names(x), { pen: !!x.penaltyKick, og: !!x.ownGoal });
+      else if (x.redCard) add("red", x, names(x));
+    });
+  }
+  evs.sort(function(a, b){ return a.val - b.val; });
+  return evs.filter(function(e){ return e.p1; });
+}
+function renderTimeline(g, d, byId, fg, details){
+  var box = document.getElementById("sheetTimeline");
+  if (!box) return;
+  var evs = tlEvents(d, byId, details);
+  if (!evs.length) { box.style.display = "none"; return; }
+  document.getElementById("tlTitle").textContent = T("tlTitle");
+  document.getElementById("tlHome").textContent = fg.ha || "";
+  document.getElementById("tlAway").textContent = fg.aa || "";
+  var html = "";
+  evs.forEach(function(e){
+    var inner = "";
+    if (e.kind === "goal") {
+      var tags = [];
+      if (e.og) tags.push(T("evOwnGoal"));
+      else if (e.pen) tags.push(T("evPenalty"));
+      if (e.p2) tags.push(T("tlAssist") + ": " + newsEsc(e.p2));
+      var ball = '<span class="tl-ball"></span>';
+      var nm = '<span class="tl-name">' + newsEsc(e.p1) + "</span>";
+      inner = (e.side === "h" ? nm + ball : ball + nm) +
+        (tags.length ? '<span class="tl-sub2">' + tags.join(" · ") + "</span>" : "");
+    } else if (e.kind === "yellow" || e.kind === "red") {
+      var card = '<span class="tl-card ' + (e.kind === "yellow" ? "y" : "r") + '"></span>';
+      var nm2 = '<span class="tl-name">' + newsEsc(e.p1) + "</span>";
+      inner = e.side === "h" ? nm2 + card : card + nm2;
+    } else if (e.kind === "sub") {
+      var inL = '<span class="tl-in">&#8593;</span> <span class="tl-name">' + newsEsc(e.p1) + "</span>";
+      var outL = e.p2 ? '<span class="tl-sub2"><span class="tl-out">&#8595;</span> ' + newsEsc(e.p2) + "</span>" : "";
+      inner = inL + outL;
+    }
+    var cell = '<div class="tl-ev ' + e.side + '">' + inner + "</div>";
+    var min = '<div class="tl-min">' + newsEsc(e.min) + "</div>";
+    html += '<div class="tl-row">' + (e.side === "h" ? cell + min + "<div></div>" : "<div></div>" + min + cell) + "</div>";
+  });
+  document.getElementById("tlRows").innerHTML = html;
+  box.style.display = "";
+}
+/* ---------- v15.1 Globo-style LINEUPS (escalação) ----------
+   Two columns (home | away), crest + abbreviation on top. Every player
+   who played: starters in formation order, each used substitute slotted
+   right after the man he replaced. Name bold (FADED when subbed out),
+   ball markers for goals, a card square for bookings, green up arrow
+   for subbed IN / red down arrow for subbed OUT with the minute when
+   the feed gives it, and number + position in muted text below — the
+   layout of Rodrigo's Globo screenshot. All from the summary's rosters
+   + keyEvents; unused bench players are not listed (Globo lists only
+   players who entered). If keyEvents is absent, goals/red cards fall
+   back to details and subs show from the roster flags without minutes. */
+function renderLineup(g, d, details){
+  var box = document.getElementById("sheetLineup");
+  if (!box) return;
+  var rosters = (d.rosters || []).filter(function(r){ return r && (r.roster || []).length; });
+  if (!rosters.length) { box.style.display = "none"; return; }
+  var goals = {}, cards = {}, inMin = {}, outMin = {}, pair = {};
+  function pid(p){ return String((p && p.athlete && p.athlete.id) || ""); }
+  var ke = (d.keyEvents || []).filter(function(x){ return x && x.type; });
+  if (ke.length) {
+    ke.forEach(function(x){
+      var tt = (x.type && x.type.type) || "";
+      var ps = x.participants || [];
+      if (x.scoringPlay && ps[0]) { var g0 = pid(ps[0]); if (g0) goals[g0] = (goals[g0] || 0) + 1; }
+      else if (tt === "substitution" && ps.length) {
+        var iId = pid(ps[0]), oId = pid(ps[1] || null);
+        var mv = (x.clock && x.clock.displayValue) || "";
+        if (iId) inMin[iId] = mv;
+        if (oId) { outMin[oId] = mv; if (iId) pair[oId] = iId; }
+      }
+      else if (/red-card/.test(tt) && ps[0]) { var rc = pid(ps[0]); if (rc) cards[rc] = "r"; }
+      else if (tt === "yellow-card" && ps[0]) { var yc = pid(ps[0]); if (yc && cards[yc] !== "r") cards[yc] = "y"; }
+    });
+  } else {
+    (details || []).forEach(function(x){
+      var ps = x.participants || [];
+      if (x.scoringPlay && ps[0]) { var g1 = pid(ps[0]); if (g1) goals[g1] = (goals[g1] || 0) + 1; }
+      else if (x.redCard && ps[0]) { var r1 = pid(ps[0]); if (r1) cards[r1] = "r"; }
+    });
+  }
+  function colHtml(r){
+    var team = r.team || {};
+    var crest = (team.logos && team.logos[0] && team.logos[0].href) || "";
+    var h = '<div class="lu-col"><div class="lu-head"><span class="lu-abbr">' + newsEsc(team.abbreviation || "") + "</span>" +
+      (crest ? '<img class="lu-crest" alt="" src="' + newsEsc(crest) + '" onerror="this.style.display=\'none\'">' : "") + "</div>";
+    var roster = (r.roster || []).slice();
+    var starters = roster.filter(function(p){ return p.starter; });
+    starters.sort(function(a, b){ return (parseInt(a.formationPlace, 10) || 99) - (parseInt(b.formationPlace, 10) || 99); });
+    var ins = {};
+    roster.forEach(function(p){ if (p.subbedIn) ins[String((p.athlete || {}).id || "")] = p; });
+    var used = {}, list = [];
+    starters.forEach(function(p){
+      list.push(p);
+      var oid = String((p.athlete || {}).id || "");
+      if (pair[oid] && ins[pair[oid]]) { list.push(ins[pair[oid]]); used[pair[oid]] = 1; }
+    });
+    Object.keys(ins).forEach(function(id){ if (!used[id]) list.push(ins[id]); });
+    list.forEach(function(p){
+      var at = p.athlete || {}, id = String(at.id || "");
+      var isOut = !!p.subbedOut, isIn = !!p.subbedIn;
+      var arw = "", amin = "";
+      if (isOut) { arw = '<span class="lu-arw out">&#8595;</span>'; amin = outMin[id] || ""; }
+      else if (isIn) { arw = '<span class="lu-arw in">&#8593;</span>'; amin = inMin[id] || ""; }
+      var marks = "";
+      var gc = goals[id] || 0;
+      for (var i = 0; i < Math.min(gc, 3); i++) marks += '<span class="tl-ball"></span>';
+      if (gc > 3) marks += " &times;" + gc;
+      if (cards[id]) marks += '<span class="tl-card ' + cards[id] + '"></span>';
+      var meta = [];
+      if (p.jersey) meta.push(newsEsc(String(p.jersey)));
+      if (p.position && p.position.abbreviation) meta.push(newsEsc(p.position.abbreviation));
+      h += '<div class="lu-p"><span class="lu-gut">' + arw + (amin ? '<span class="lu-amin">' + newsEsc(amin) + "</span>" : "") + '</span>' +
+        '<span class="lu-main"><span class="lu-nm' + (isOut ? " faded" : "") + '">' + newsEsc(at.displayName || "") + marks + "</span>" +
+        (meta.length ? '<span class="lu-meta">' + meta.join(" · ") + "</span>" : "") + "</span></div>";
+    });
+    return h + "</div>";
+  }
+  var sorted = rosters.slice().sort(function(a, b){ return (a.homeAway === "home" ? 0 : 1) - (b.homeAway === "home" ? 0 : 1); });
+  document.getElementById("luTitle").textContent = T("luTitle");
+  document.getElementById("luCols").innerHTML = sorted.map(colHtml).join("");
+  box.style.display = "";
+}
+/* ---------- v15.1 THIS COMPETITION strip ----------
+   The same league's other matches from today's scoreboard — data the
+   page already fetched into cache.soccer (no new request, no new
+   plumbing). Hidden when this is the league's only match today. */
+function renderComp(g){
+  var box = document.getElementById("sheetComp");
+  if (!box) return;
+  var games = (typeof cache !== "undefined" && cache.soccer && cache.soccer.games) || [];
+  var others = games.filter(function(x){ return x && x.id !== g.id && x.leagueSlug === g.leagueSlug && x.rows && x.rows.length === 2; });
+  if (!others.length) { box.style.display = "none"; return; }
+  others.sort(function(a, b){ return (a.date ? a.date.getTime() : 0) - (b.date ? b.date.getTime() : 0); });
+  document.getElementById("cpTitle").textContent = g.league || T("compTitle");
+  var html = "";
+  others.slice(0, 10).forEach(function(x){
+    var h = x.rows[0] || {}, a = x.rows[1] || {};
+    var mid, when;
+    if (x.state === "pre") { mid = "v"; when = kickoffText(x); }
+    else {
+      mid = (h.score != null ? h.score : "") + " \u2013 " + (a.score != null ? a.score : "");
+      when = x.state === "post" ? (x.shortDetail || "FT") : (x.displayClock || x.detail || "");
+    }
+    html += '<div class="cp-row"><span class="cp-t r">' + newsEsc(h.abbr || h.name || "") + '</span><span class="cp-s">' + newsEsc(mid) + '</span><span class="cp-t">' + newsEsc(a.abbr || a.name || "") + '</span><span class="cp-w">' + newsEsc(when) + "</span></div>";
+  });
+  document.getElementById("cpRows").innerHTML = html;
+  box.style.display = "";
 }
 
 /* ---------- v14 ALL-SPORT LIVE SURFACES ----------
@@ -1864,7 +2170,7 @@ function spPlace(g, x, y, dur, raw){
   }
   /* v15.0: the trajectory line traces the ball's latest segment */
   if (g.sport !== "ufc") {
-    if (spLinePrev && dur > 0) trajDraw(spLinePrev.x, spLinePrev.y, m.x, m.y);
+    if (spLinePrev && dur > 0) trajDraw(spLinePrev.x, spLinePrev.y, m.x, m.y, dur);
     spLinePrev = { x: m.x, y: m.y };
   }
   var chip = e.wrap.querySelector(".pchip");
@@ -1989,12 +2295,13 @@ function setupSportField(g){
   e.pill.style.visibility = "";
   var albl = e.wrap.querySelector(".atkLbl"); if (albl) albl.textContent = "";
   spSetChip(g, null);
-  if (g.sport === "ufc") { e.atkH.textContent = ""; e.atkA.textContent = ""; paintUfc(g); return; }
+  if (g.sport === "ufc") { setBreathe(false); e.atkH.textContent = ""; e.atkA.textContent = ""; paintUfc(g); return; }
   renderSportBug(g);
   e.atkH.textContent = initialsOf(g.rows[0]);
   e.atkA.textContent = initialsOf(g.rows[1]);
   spPlace(g, 50, 50, 0);
   if (g.state === "pre") {
+    setBreathe(false);
     e.pill.style.visibility = "hidden";
     var when = g.date ? (g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) + " · " + kickoffText(g)) : metaText(g);
     e.briefT.textContent = (g.rows[0].name || "") + " vs " + (g.rows[1].name || "") + " — " + when;
@@ -2003,11 +2310,12 @@ function setupSportField(g){
   e.pill.style.visibility = "";
   if (g.state === "post") e.briefT.textContent = (scoreLine(g) || "") + " · " + T("final");
   else e.briefT.textContent = T("briefNoneGame");
+  setBreathe(g.state === "in");
   loadSportSummary(g);
   if (g.state === "in") {
     fieldRefresh = setInterval(function(){
       if (fieldGame === g && sheet.classList.contains("open")) loadSportSummary(g);
-    }, 60000);
+    }, SHEET_POLL_MS);
   }
 }
 function loadSportSummary(g){
@@ -2037,6 +2345,7 @@ function applySportScene(g, scene){
   if (spTimer) { clearTimeout(spTimer); spTimer = null; }
   if (VP_RM) { spPlace(g, scene.parkX != null ? scene.parkX : 50, scene.parkY != null ? scene.parkY : 50, 0, scene.raw); return; }
   if (g.state === "in") {
+    setBreathe(true);
     spShade(SP_BOX[SPORT_CLASS[g.sport]], scene.side || "");
     if (fresh && scene.scoreSteps) {
       /* scoring play: the run ends IN the hoop/goal, then a natural
@@ -2046,17 +2355,19 @@ function applySportScene(g, scene){
       spRun(g, scene.scoreSteps, null);
       spPrev.anchored = true;
     } else if (scene.anchor && (fresh || sideFlip || !wasAnchored)) {
-      /* the current play's real spot: one segment, line, pulse, hold */
-      spPlace(g, scene.anchor[0], scene.anchor[1], 900, scene.raw);
+      /* the current play's real spot: one segment, line, pulse, hold.
+         v15.1: 1.25s travel so the eye actually sees the ball move. */
+      spPlace(g, scene.anchor[0], scene.anchor[1], 1250, scene.raw);
       if (spLinePrev) trajPing(spLinePrev.x, spLinePrev.y);
       spPrev.anchored = true;
     } else if (!wasAnchored) {
-      spPlace(g, scene.side === "a" ? 30 : 70, 50, 900, scene.raw);
+      spPlace(g, scene.side === "a" ? 30 : 70, 50, 1250, scene.raw);
       spPrev.anchored = true;
     }
     /* otherwise: nothing new in the feed — the ball holds with the
        player of the last play */
   } else if (g.state === "post") {
+    setBreathe(false);
     spShade(SP_BOX[SPORT_CLASS[g.sport]], "");
     if (scene.scoreSteps) spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spPlace(g, 50, 50, 900, scene.raw); });
     else spPlace(g, 50, 50, 0, scene.raw);
@@ -2318,6 +2629,7 @@ function renderMlb(g, d, maps){
   else if (batter && lastAny && (lastAny.participants || []).length) chipName = batter;
   if (chipName) spSetChip(g, chipName, null, null);
   if (g.state === "in") {
+    setBreathe(true);
     setPillBrief(e, batter ? T("atBat") + ": " + surnameOf(batter) : "", lastScoring ? lastScoring.text : T("briefNoneGame"));
     var lbl = e.wrap.querySelector(".atkLbl"); if (lbl) lbl.textContent = "";
     if (VP_RM) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
@@ -2344,6 +2656,7 @@ function renderMlb(g, d, maps){
       spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
     }
   } else {
+    setBreathe(false);
     setPillBrief(e, "", lastScoring ? lastScoring.text : ((scoreLine(g) || "") + " · " + T("final")));
     if (VP_RM || !lastScoring) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
     else spRun(g, [ { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 300, raw: 1 },
