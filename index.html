@@ -85,6 +85,8 @@
   <button type="button" class="tab" data-tab="ufc">UFC</button>
   <button type="button" class="tab" data-tab="nba">NBA</button>
   <button type="button" class="tab" data-tab="nfl">NFL</button>
+  <button type="button" class="tab" data-tab="baseball">Baseball</button>
+  <button type="button" class="tab" data-tab="hockey">Hockey</button>
   <button type="button" class="tab" data-tab="braziltv">Brazil TV</button>
 </nav>
 
@@ -93,6 +95,8 @@
   <section id="panel-ufc" hidden><h2 id="h-ufc">UFC — Today</h2><div id="list-ufc"><div class="msg">Loading today&rsquo;s events&hellip;</div></div></section>
   <section id="panel-nba" hidden><h2 id="h-nba">NBA — Today</h2><div id="list-nba"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-nfl" hidden><h2 id="h-nfl">NFL — Today</h2><div id="list-nfl"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-baseball" hidden><h2 id="h-baseball">Baseball — Today</h2><div id="list-baseball"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-hockey" hidden><h2 id="h-hockey">Hockey — Today</h2><div id="list-hockey"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-braziltv" hidden>
     <h2 id="h-braziltv">Brazil TV</h2>
     <p class="note" id="brazilNote">Tap a channel, then pick your watch door.</p>
@@ -126,10 +130,10 @@
 var I18N = {
 en: {
   sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
-  tabSoccer: "Soccer", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBrazilTv: "Brazil TV",
-  hSoccer: "Soccer — Today", hUfc: "UFC — Today", hNba: "NBA — Today", hNfl: "NFL — Today", hBrazilTv: "Brazil TV",
+  tabSoccer: "Soccer", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Baseball", tabHockey: "Hockey", tabBrazilTv: "Brazil TV",
+  hSoccer: "Soccer — Today", hUfc: "UFC — Today", hNba: "NBA — Today", hNfl: "NFL — Today", hBaseball: "Baseball — Today", hHockey: "Hockey — Today", hBrazilTv: "Brazil TV",
   loadingGames: "Loading today’s games…", loadingEvents: "Loading today’s events…",
-  emptyGeneric: "No games today in this category.", emptyUfc: "No UFC events today.",
+  emptyGeneric: "No games today in this category.", emptyUfc: "No UFC events today.", emptyBaseball: "No baseball games today.", emptyHockey: "No hockey games today.",
   loadError: "Couldn’t load today’s list — check connection and reload",
   brazilNote: "Tap a channel, then pick your watch door.",
   watchDoors: "Watch Doors", doorNote: "Your bookmark — watch live",
@@ -140,10 +144,10 @@ en: {
 },
 es: {
   sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
-  tabSoccer: "Fútbol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBrazilTv: "TV Brasil",
-  hSoccer: "Fútbol — Hoy", hUfc: "UFC — Hoy", hNba: "NBA — Hoy", hNfl: "NFL — Hoy", hBrazilTv: "TV Brasil",
+  tabSoccer: "Fútbol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Béisbol", tabHockey: "Hockey", tabBrazilTv: "TV Brasil",
+  hSoccer: "Fútbol — Hoy", hUfc: "UFC — Hoy", hNba: "NBA — Hoy", hNfl: "NFL — Hoy", hBaseball: "Béisbol — Hoy", hHockey: "Hockey — Hoy", hBrazilTv: "TV Brasil",
   loadingGames: "Cargando los partidos de hoy…", loadingEvents: "Cargando los eventos de hoy…",
-  emptyGeneric: "Hoy no hay partidos en esta categoría.", emptyUfc: "Hoy no hay eventos de UFC.",
+  emptyGeneric: "Hoy no hay partidos en esta categoría.", emptyUfc: "Hoy no hay eventos de UFC.", emptyBaseball: "Hoy no hay partidos de béisbol.", emptyHockey: "Hoy no hay partidos de hockey.",
   loadError: "No se pudo cargar la lista de hoy — revisa tu conexión y recarga",
   brazilNote: "Toca un canal y luego elige dónde verlo.",
   watchDoors: "Dónde Verlo", doorNote: "Tu marcador — ver en vivo",
@@ -154,10 +158,10 @@ es: {
 },
 pt: {
   sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
-  tabSoccer: "Futebol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBrazilTv: "TV Brasil",
-  hSoccer: "Futebol — Hoje", hUfc: "UFC — Hoje", hNba: "NBA — Hoje", hNfl: "NFL — Hoje", hBrazilTv: "TV Brasil",
+  tabSoccer: "Futebol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Beisebol", tabHockey: "Hóquei", tabBrazilTv: "TV Brasil",
+  hSoccer: "Futebol — Hoje", hUfc: "UFC — Hoje", hNba: "NBA — Hoje", hNfl: "NFL — Hoje", hBaseball: "Beisebol — Hoje", hHockey: "Hóquei — Hoje", hBrazilTv: "TV Brasil",
   loadingGames: "Carregando os jogos de hoje…", loadingEvents: "Carregando os eventos de hoje…",
-  emptyGeneric: "Hoje não há jogos nesta categoria.", emptyUfc: "Hoje não há eventos do UFC.",
+  emptyGeneric: "Hoje não há jogos nesta categoria.", emptyUfc: "Hoje não há eventos do UFC.", emptyBaseball: "Hoje não há jogos de beisebol.", emptyHockey: "Hoje não há jogos de hóquei.",
   loadError: "Não foi possível carregar a lista de hoje — verifique a conexão e recarregue",
   brazilNote: "Toque em um canal e depois escolha onde assistir.",
   watchDoors: "Onde Assistir", doorNote: "Seu favorito — assistir ao vivo",
@@ -183,12 +187,14 @@ var CATEGORIES = {
   soccer: SOCCER_LEAGUES.map(function(l){ return "soccer/" + l; }),
   ufc: ["mma/ufc"],
   nba: ["basketball/nba"],
-  nfl: ["football/nfl"]
+  nfl: ["football/nfl"],
+  baseball: ["baseball/mlb"],
+  hockey: ["hockey/nhl"]
 };
 var CHANNELS = ["Globo","SporTV","Premiere","Band","SBT","Record","ESPN Brasil","CazéTV"];
 var DOOR_MAX = "https://futemax.diamonds";
 var DOOR_MAIS = "https://apk.futemais.net/app2/";
-var loaded = { soccer:false, ufc:false, nba:false, nfl:false };
+var loaded = { soccer:false, ufc:false, nba:false, nfl:false, baseball:false, hockey:false };
 var cache = {};
 var activeTab = "soccer";
 var lastUpdated = null;
@@ -275,7 +281,12 @@ function buildCard(g){
   card.addEventListener("click", function(){ openSheet(g); });
   return card;
 }
-function emptyText(cat){ return cat === "ufc" ? T("emptyUfc") : T("emptyGeneric"); }
+function emptyText(cat){
+  if (cat === "ufc") return T("emptyUfc");
+  if (cat === "baseball") return T("emptyBaseball");
+  if (cat === "hockey") return T("emptyHockey");
+  return T("emptyGeneric");
+}
 function renderList(cat, games, failed){
   var box = document.getElementById("list-" + cat);
   box.innerHTML = "";
@@ -345,7 +356,7 @@ document.getElementById("tabs").addEventListener("click", function(e){
   activeTab = btn.getAttribute("data-tab");
   var tabs = document.querySelectorAll(".tab");
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === btn);
-  ["soccer","ufc","nba","nfl","braziltv"].forEach(function(t){
+  ["soccer","ufc","nba","nfl","baseball","hockey","braziltv"].forEach(function(t){
     document.getElementById("panel-" + t).hidden = (t !== activeTab);
   });
 });
@@ -370,7 +381,7 @@ sheetBg.addEventListener("click", closeSheet);
 function applyLanguage(){
   document.documentElement.lang = locale();
   document.getElementById("sub").textContent = T("sub");
-  var tabLabels = { soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), braziltv: T("tabBrazilTv") };
+  var tabLabels = { soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), baseball: T("tabBaseball"), hockey: T("tabHockey"), braziltv: T("tabBrazilTv") };
   var tabs = document.querySelectorAll(".tab");
   for (var i = 0; i < tabs.length; i++) {
     var key = tabs[i].getAttribute("data-tab");
@@ -380,6 +391,8 @@ function applyLanguage(){
   document.getElementById("h-ufc").textContent = T("hUfc");
   document.getElementById("h-nba").textContent = T("hNba");
   document.getElementById("h-nfl").textContent = T("hNfl");
+  document.getElementById("h-baseball").textContent = T("hBaseball");
+  document.getElementById("h-hockey").textContent = T("hHockey");
   document.getElementById("h-braziltv").textContent = T("hBrazilTv");
   document.getElementById("brazilNote").textContent = T("brazilNote");
   document.getElementById("h-doors").textContent = T("watchDoors");
