@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v13";
+var BUILD = "v14";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -21,9 +21,6 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>JV F 52 Florida — Private</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
@@ -129,11 +126,35 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .mbar.up i{bottom:50%}
   .mbar.dn i{top:50%}
   .mbar.now i{opacity:1;box-shadow:0 0 6px rgba(255,255,255,.55)}
-  .vp-wrap .pitch.stad{height:auto;aspect-ratio:800/940;border:none;border-radius:0;
+  /* v14: soccer field REVERTED to the original horizontal Coach Pro
+     stadium (stadium-wide.jpg, 2:1) — the v12/v13 vertical miniature is
+     retired for soccer. Same geometry module, Coach's VP_BOX below. */
+  .vp-wrap .pitch.stad{height:auto;aspect-ratio:2/1;border:none;border-radius:12px;
     margin-left:-18px;margin-right:-18px;
-    background:#0B0D0B url("stadium-jv.png") 50% 50%/100% 100% no-repeat;
+    background:#0B0D0B url("stadium-wide.jpg") 50% 40%/109% 109% no-repeat;
     box-shadow:inset 0 0 0 1px var(--line)}
   .stad .pkeep{z-index:5;width:30px;height:7px}
+  /* v14 all-sport surfaces: Rodrigo's arena photos, same 2:1 frame and
+     sheet treatment as the soccer stadium. Marker skins per sport. */
+  .vp-wrap .pitch.arena{height:auto;aspect-ratio:2/1;border:none;border-radius:12px;
+    margin-left:-18px;margin-right:-18px;background-color:#0B0D0B;
+    background-position:50% 50%;background-size:100% 100%;background-repeat:no-repeat;
+    box-shadow:inset 0 0 0 1px var(--line)}
+  .vp-wrap .pitch.arena.a-nba{background-image:url("arena-nba.jpg")}
+  .vp-wrap .pitch.arena.a-nfl{background-image:url("arena-nfl.jpg")}
+  .vp-wrap .pitch.arena.a-nhl{background-image:url("arena-nhl.jpg")}
+  .vp-wrap .pitch.arena.a-mlb{background-image:url("arena-mlb.jpg")}
+  .vp-wrap .pitch.arena.a-ufc{background-image:url("arena-ufc.jpg")}
+  @media(max-width:640px){ .vp-wrap .pitch.arena{margin-left:-12px;margin-right:-12px} }
+  .pitch.a-nba .pball{background:#E07B39;background-image:none;border:2px solid #7A3E14;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .pitch.a-nfl .pball{width:19px;height:12px;background:#7A4A21;background-image:none;border:1px solid #4A2C10;box-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .pitch.a-nhl .pball{width:13px;height:13px;background:#101010;background-image:none;border:1px solid #555;box-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .pitch.a-mlb .pball{background:#FFFFFF;background-image:none;border:2px solid #C8102E;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .pitch.a-ufc .pball{display:none}
+  .pmark{position:absolute;width:16px;height:16px;border-radius:50%;background:#FFD94D;border:2px solid #141414;box-shadow:0 0 10px rgba(255,217,77,.85);transform:translate(-50%,-50%);z-index:5;display:none;transition:left 1s ease,top 1s ease}
+  .pmark.on{display:block}
+  .pbase{position:absolute;width:13px;height:13px;border-radius:50%;background:#FFB020;border:2px solid #141414;z-index:4;display:none;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .pbase.on{display:block}
   @media(prefers-reduced-motion:reduce){
     .vp-wrap .pball,.pchip{transition:none!important}
     .pflash.on{animation:none}
@@ -142,10 +163,10 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   @media(max-width:640px){
     .vp-wrap .pitch.stad{margin-left:-12px;margin-right:-12px}
   }
-  /* v12 scorebug — broadcast-style score + clock ON the stadium image,
-     pinned to the field's top-left over the stands/roof (never over play);
+  /* scorebug — broadcast-style score + clock ON the surface image.
+     v14: TOP-CENTER, like TV ("in the middle on top" — Rodrigo's order);
      the attacking pill stays above the field, the bug lives inside it. */
-  .scorebug{position:absolute;top:8px;left:10px;z-index:7;display:none;align-items:center;gap:7px;background:rgba(8,8,8,.78);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .scorebug{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:7px;background:rgba(8,8,8,.78);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
   .scorebug.on{display:inline-flex}
   .scorebug .sb-dot{width:7px;height:7px;border-radius:50%;background:#ff4655;flex:none;animation:pulse 1.6s infinite}
   .scorebug .sb-dot.off{display:none}
@@ -334,30 +355,35 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   #panel-news .ncard-top{flex-wrap:wrap}
   }
   @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}.tab{font-size:14px;padding:10px 13px;min-height:44px}.refresh{padding:12px 14px;font-size:15px}}
-  /* ================= REBRAND — JV F 52 Florida =================
-     Skin only; every v12 function untouched. Black + white base, his
-     cross red stays the accent (--red), star gold (--gold) sparingly:
-     active states, the dock ring, dividers. Headings and labels in
-     Archivo Black — the heavy rounded sans of the FAMÍLIA USA badge
-     lettering — with Arial Black local fallback if Google Fonts is
-     unreachable. */
-  :root{--gold:#E3B93E}
-  [data-theme="light"]{--gold:#B8912A}
-  .appname{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;font-size:22px;letter-spacing:.4px;text-transform:none}
-  h2{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;font-size:19px;letter-spacing:.5px;text-transform:uppercase}
-  .sheet h3{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;font-size:21px;letter-spacing:.3px}
-  #panel-news .newshead .newstitle{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.05em}
+  /* v13.1 skin: v12 design language restored (system sans, white active
+     states, silver dock) — JV F 52 Florida name + Familia USA logos kept.
+     News header logo sizing (kept from the rebrand, neutral styling). */
   #panel-news .newshead .newslogo{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
-  .tab,.chip,.lang,.themebtn,.watch,.actbtn,.alertsbtn,.vnews-link,.tsec{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.5px}
-  .dockbtn{font-family:"Archivo Black","Arial Black","Segoe UI",sans-serif;font-weight:400;letter-spacing:.8px;background:var(--card2);color:var(--text);border-color:#3d3d3d}
-  [data-theme="light"] .dockbtn{background:#ffffff;color:#131313;border-color:#c9c9c4}
-  .tab.active,.chip.active,.lang.active{background:var(--gold);border-color:var(--gold);color:#141414}
-  [data-theme="light"] .tab.active,[data-theme="light"] .chip.active,[data-theme="light"] .lang.active{background:var(--gold);border-color:var(--gold);color:#141414}
-  .dockbtn.ball{border-color:var(--gold)}
-  .dockbtn.active{border-color:var(--gold);box-shadow:0 0 0 2px #0a0a0a,0 0 0 4.5px var(--gold)}
-  [data-theme="light"] .dockbtn.active{box-shadow:0 0 0 2px #f4f4f1,0 0 0 4.5px var(--gold)}
-  footer{border-top:1px solid var(--gold)}
-  .vascobadge{border:2px solid var(--gold)}
+  /* v13.1 mobile fit: the Brazil TV channel grid could not shrink below
+     its buttons' min-content (overflow at 360/375) — columns may now
+     shrink and the door row wraps; small tap targets raised to 44px. */
+  .channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .channel{min-width:0}
+  .channel .row{flex-wrap:wrap}
+  .lang,.themebtn,.chip{min-height:44px}
+  /* v13.1 alerts panel (Coach Pro ALERTS structure, this app's skin) */
+  .howlink{display:block;margin:6px auto 0;background:none;border:none;color:var(--muted);font-size:13.5px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;padding:10px 14px}
+  .alertsintro{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 2px 12px}
+  .alertsbtn.big{width:100%;margin-top:4px}
+  .actbtn.big{width:100%;margin-top:10px;flex:none}
+  .alertsstatus{font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);text-align:center;margin:12px 0 2px;line-height:1.5}
+  .steps{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;background:var(--card)}
+  .steps summary{cursor:pointer;font-weight:800;font-size:15px;padding:6px 0;min-height:32px}
+  .gstep{display:flex;gap:12px;margin-top:14px}
+  .gnum{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .gstep b{font-size:15.5px;display:block;line-height:1.35}
+  .gstep p{color:var(--muted);font-size:14px;line-height:1.5;margin:3px 0 0}
+  .gicon{width:44px;height:44px;border-radius:10px;vertical-align:middle;margin-left:8px}
+  .gnote{color:var(--muted);font-size:13.5px;line-height:1.55;margin:14px 0 2px;border-top:1px solid var(--line);padding-top:12px}
+  .gmini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .gmini .tchip{pointer-events:none}
+  .folrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
+  .folrow .ftypes{color:var(--muted);font-size:12.5px;text-align:right}
 </style>
 </head>
 <body>
@@ -422,7 +448,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <section id="panel-baseball" hidden><h2 id="h-baseball">Baseball — Today</h2><div id="list-baseball"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-hockey" hidden><h2 id="h-hockey">Hockey — Today</h2><div id="list-hockey"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-live" hidden><h2 id="h-live">Live Now</h2><div id="list-live"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
-  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="logo-usa.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><button type="button" class="actbtn vnews-btn" id="vascoNewsBtn"></button><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><p class="alertsnote" id="vascoAlertsNote"></p></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="logo-usa.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><button type="button" class="actbtn vnews-btn" id="vascoNewsBtn"></button><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><button type="button" class="howlink" id="vascoAlertsNote"></button></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-news" hidden>
 <div class="newshead"><img class="newslogo" src="logo-usa.png" alt=""><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
   <div class="newssec" data-i18n="watchLive" style="margin-top:2px">Watch Live</div>
@@ -468,7 +494,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v13</p>
+<p class="verstamp" id="verStamp">v14</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -499,6 +525,29 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <button type="button" class="alertsbtn tpush" id="teamsPushBtn"><span id="teamsPushLabel"></span></button>
   <p class="alertsnote" id="teamsPushNote"></p>
 </div>
+<div class="xsheet" id="alertsSheet" role="dialog" aria-modal="true">
+  <button type="button" class="xclose" id="alertsClose" aria-label="Close">&times;</button>
+  <h3 id="alertsTitle"></h3>
+  <div class="tsec" id="alertsPushHead"></div>
+  <p class="alertsintro" id="alertsIntro"></p>
+  <button type="button" class="alertsbtn big" id="alertsEnableBtn"><span id="alertsEnableLabel"></span></button>
+  <button type="button" class="actbtn big" id="alertsTestBtn"></button>
+  <p class="alertsstatus" id="alertsStatus"></p>
+  <details class="steps" id="alertsSteps">
+    <summary id="alertsStepsTitle"></summary>
+    <div class="gstep"><span class="gnum">1</span><div><b id="gs1t"></b><p id="gs1"></p></div></div>
+    <div class="gstep"><span class="gnum">2</span><div><b id="gs2t"></b><p><span id="gs2"></span><img class="gicon" src="logo-usa.png" alt=""></p></div></div>
+    <div class="gstep"><span class="gnum">3</span><div><b id="gs3t"></b><p id="gs3"></p></div></div>
+    <div class="gstep"><span class="gnum">4</span><div><b id="gs4t"></b><p id="gs4"></p></div></div>
+    <div class="gstep"><span class="gnum">5</span><div><b id="gs5t"></b><p id="gs5"></p>
+      <div class="gmini" aria-hidden="true"><span class="tchip on">&#9733; Vasco da Gama</span><span class="tchip on" id="gmK"></span><span class="tchip on" id="gmG"></span><span class="tchip on" id="gmR"></span><span class="tchip on" id="gmP"></span></div>
+    </div></div>
+    <p class="gnote" id="gsDenied"></p>
+  </details>
+  <div class="tsec" id="alertsFollowedHead"></div>
+  <div id="alertsFollowed"></div>
+  <button type="button" class="actbtn big" id="alertsPickBtn"></button>
+</div>
 
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
@@ -510,12 +559,14 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <div id="sheetField" style="display:none">
     <div class="vp-wrap" data-vp="watch">
       <div class="vpill"><span class="vpill-in"><span class="vdot"></span><span class="vpill-t"></span></span></div>
-      <div class="pitch stad">
+      <div class="pitch stad" id="sheetPitch">
         <div class="scorebug" id="scoreBug"><span class="sb-dot"></span><span class="sb-main"></span><span class="sb-clock"></span></div>
         <div class="pflash"></div>
         <div class="pchip"><span class="pchip-n"></span><span class="pchip-av"></span></div>
         <div class="pkeep"></div><div class="pcardmk"></div>
-        <div class="pball" style="left:50%;top:55.3%"></div></div>
+        <div class="pmark" id="octMark"></div>
+        <div class="pbase" id="base1"></div><div class="pbase" id="base2"></div><div class="pbase" id="base3"></div>
+        <div class="pball" id="sheetBall" style="left:50.1%;top:54.7%"></div></div>
       <div class="brief"><div class="brief-h"><span class="bdot"></span><span class="brief-h-t"></span></div><div class="brief-t"></div></div>
       <div class="atkrow"><span class="atk-t atk-h"></span><span class="atkLbl"></span><span class="atk-t atk-a"></span></div>
       <div class="momtitle" style="display:none"></div>
@@ -529,7 +580,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v13";
+var BUILD = "v14";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -587,6 +638,27 @@ en: {
   briefNone: "Match in progress — no goals or red cards yet",
   briefLoading: "Loading the live match…",
   evGoal: "Goal", evPenalty: "Penalty goal", evRedCard: "Red card", evOwnGoal: "Own goal",
+  atBat: "At bat", outsWord: "out", roundWord: "Round", winsWord: "wins", briefNoneGame: "No plays yet — the surface wakes up with the first play.",
+  alertsTitle: "Alerts · Your Followed Teams", pushHead: "FREE PUSH NOTIFICATIONS · $0",
+  pushIntro: "The same free Web Push system — Apple and Google charge nothing to send. Turn it on once per device and your teams' alerts land on your locked screen.",
+  enablePush: "ENABLE FREE PUSH", sendTest: "SEND TEST ALERT",
+  pushStatusOn: "PUSH: ON FOR THIS DEVICE · FREE", pushStatusOff: "PUSH: OFF — tap ENABLE FREE PUSH",
+  pushStatusHint: "PUSH: needs the Home Screen app — follow the steps below",
+  pushStatusDenied: "PUSH: blocked on this device — see the fix in the steps below",
+  stepsTitle: "Step by step — where to tap on your device",
+  gs1t: "Add the app to your Home Screen", gs1: "Tap the Share button → “Add to Home Screen” → “Add”.",
+  gs2t: "Open the app from its Home Screen icon", gs2: "Close this tab. The icon is the Família USA badge — tap it. Alerts only work from the icon, never from a Safari tab.",
+  gs3t: "Come back here and tap ENABLE FREE PUSH", gs3: "Open Alerts (the 🔔 My Teams alerts button) and tap the big ENABLE FREE PUSH button.",
+  gs4t: "Tap “Allow”", gs4: "When the iPhone asks about notifications, tap “Allow”.",
+  gs5t: "Pick your teams and your alerts", gs5: "Star your teams, then choose what you want to hear:",
+  gsDenied: "Tapped “Don't Allow” before? Open iPhone Settings → Notifications → JV F 52 Florida → turn Allow Notifications ON, then come back and tap ENABLE.",
+  followedHead: "YOUR FOLLOWED TEAMS",
+  alertsNoneFollowed: "No teams followed yet. Tap “Pick your teams” and star the teams you care about — their games are the ones that alert you.",
+  pickTeamsBtn: "⭐ Pick your teams & alerts", howAlerts: "How to turn on alerts →",
+  testAlertTitle: "JV F 52 Florida · Test alert", testAlertBody: "Test alert — your alerts are working. 🔔",
+  testSending: "Sending test…", testSent: "Test sent — check your locked screen.",
+  testNoDevice: "No device received it — turn push ON first, then test again.",
+  testFailed: "Test could not be sent — check your connection.", testLocal: "Test shown on this device.",
   possWord: "Possession",
   momentumWord: "Momentum", evFullTime: "Full time", live: "Live", evCorner: "Corner", evSave: "Saved by the keeper", evFoul: "Foul", evKickoff: "Kick-off"
 },
@@ -645,6 +717,27 @@ es: {
   briefNone: "Partido en curso — todavía no hay goles ni tarjetas rojas",
   briefLoading: "Cargando el partido en vivo…",
   evGoal: "Gol", evPenalty: "Gol de penal", evRedCard: "Tarjeta roja", evOwnGoal: "Gol en contra",
+  atBat: "Al bate", outsWord: "out", roundWord: "Round", winsWord: "gana", briefNoneGame: "Aún no hay jugadas — la superficie despierta con la primera jugada.",
+  alertsTitle: "Alertas · Tus equipos seguidos", pushHead: "NOTIFICACIONES PUSH GRATIS · $0",
+  pushIntro: "El mismo sistema Web Push gratuito — Apple y Google no cobran nada por enviar. Actívalo una vez por dispositivo y las alertas de tus equipos llegan a tu pantalla bloqueada.",
+  enablePush: "ACTIVAR PUSH GRATIS", sendTest: "ENVIAR ALERTA DE PRUEBA",
+  pushStatusOn: "PUSH: ACTIVADO EN ESTE DISPOSITIVO · GRATIS", pushStatusOff: "PUSH: desactivado — toca ACTIVAR PUSH GRATIS",
+  pushStatusHint: "PUSH: necesita la app de la pantalla de inicio — sigue los pasos de abajo",
+  pushStatusDenied: "PUSH: bloqueado en este dispositivo — mira la solución en los pasos de abajo",
+  stepsTitle: "Paso a paso — dónde tocar en tu dispositivo",
+  gs1t: "Agrega la app a tu pantalla de inicio", gs1: "Toca el botón Compartir → «Agregar a pantalla de inicio» → «Agregar».",
+  gs2t: "Abre la app desde su icono", gs2: "Cierra esta pestaña. El icono es el escudo de Família USA — tócalo. Las alertas solo funcionan desde el icono, nunca desde una pestaña de Safari.",
+  gs3t: "Vuelve aquí y toca ACTIVAR PUSH GRATIS", gs3: "Abre Alertas (el botón 🔔 Alertas de mis equipos) y toca el botón grande ACTIVAR PUSH GRATIS.",
+  gs4t: "Toca «Permitir»", gs4: "Cuando el iPhone pregunte por las notificaciones, toca «Permitir».",
+  gs5t: "Elige tus equipos y tus alertas", gs5: "Marca tus equipos con la estrella y elige qué quieres saber:",
+  gsDenied: "¿Tocaste «No permitir» antes? Abre Ajustes del iPhone → Notificaciones → JV F 52 Florida → activa Permitir notificaciones, y vuelve a tocar ACTIVAR.",
+  followedHead: "TUS EQUIPOS SEGUIDOS",
+  alertsNoneFollowed: "Aún no sigues equipos. Toca «Elige tus equipos» y marca con la estrella los que te importan — sus partidos son los que te avisan.",
+  pickTeamsBtn: "⭐ Elige tus equipos y alertas", howAlerts: "Cómo activar las alertas →",
+  testAlertTitle: "JV F 52 Florida · Alerta de prueba", testAlertBody: "Alerta de prueba — tus alertas funcionan. 🔔",
+  testSending: "Enviando prueba…", testSent: "Prueba enviada — revisa tu pantalla bloqueada.",
+  testNoDevice: "Ningún dispositivo la recibió — activa el push primero y prueba de nuevo.",
+  testFailed: "No se pudo enviar la prueba — revisa tu conexión.", testLocal: "Prueba mostrada en este dispositivo.",
   possWord: "Posesión",
   momentumWord: "Momentum", evFullTime: "Fin del partido", live: "En vivo", evCorner: "Tiro de esquina", evSave: "Atajada del portero", evFoul: "Falta", evKickoff: "Saque inicial"
 },
@@ -703,6 +796,27 @@ pt: {
   briefNone: "Jogo em andamento — ainda sem gols ou cartões vermelhos",
   briefLoading: "Carregando o jogo ao vivo…",
   evGoal: "Gol", evPenalty: "Gol de pênalti", evRedCard: "Cartão vermelho", evOwnGoal: "Gol contra",
+  atBat: "Rebatendo", outsWord: "out", roundWord: "Round", winsWord: "vence", briefNoneGame: "Sem jogadas ainda — a superfície acorda com a primeira jogada.",
+  alertsTitle: "Alertas · Seus times seguidos", pushHead: "NOTIFICAÇÕES PUSH GRÁTIS · $0",
+  pushIntro: "O mesmo sistema Web Push gratuito — Apple e Google não cobram nada para enviar. Ative uma vez por aparelho e os alertas dos seus times chegam na tela bloqueada.",
+  enablePush: "ATIVAR PUSH GRÁTIS", sendTest: "ENVIAR ALERTA DE TESTE",
+  pushStatusOn: "PUSH: ATIVADO NESTE APARELHO · GRÁTIS", pushStatusOff: "PUSH: desativado — toque em ATIVAR PUSH GRÁTIS",
+  pushStatusHint: "PUSH: precisa do app da tela inicial — siga os passos abaixo",
+  pushStatusDenied: "PUSH: bloqueado neste aparelho — veja a solução nos passos abaixo",
+  stepsTitle: "Passo a passo — onde tocar no seu aparelho",
+  gs1t: "Adicione o app à tela inicial", gs1: "Toque no botão Compartilhar → “Adicionar à Tela Inicial” → “Adicionar”.",
+  gs2t: "Abra o app pelo ícone da tela inicial", gs2: "Feche esta aba. O ícone é o escudo da Família USA — toque nele. Os alertas só funcionam pelo ícone, nunca por uma aba do Safari.",
+  gs3t: "Volte aqui e toque em ATIVAR PUSH GRÁTIS", gs3: "Abra Alertas (o botão 🔔 Alertas dos meus times) e toque no botão grande ATIVAR PUSH GRÁTIS.",
+  gs4t: "Toque em “Permitir”", gs4: "Quando o iPhone perguntar sobre notificações, toque em “Permitir”.",
+  gs5t: "Escolha seus times e seus alertas", gs5: "Marque seus times com a estrela e escolha o que quer saber:",
+  gsDenied: "Tocou em “Não permitir” antes? Abra Ajustes do iPhone → Notificações → JV F 52 Florida → ative Permitir Notificações, e volte para tocar em ATIVAR.",
+  followedHead: "SEUS TIMES SEGUIDOS",
+  alertsNoneFollowed: "Você ainda não segue times. Toque em “Escolha seus times” e marque com a estrela os que importam — são os jogos deles que te avisam.",
+  pickTeamsBtn: "⭐ Escolha seus times e alertas", howAlerts: "Como ativar os alertas →",
+  testAlertTitle: "JV F 52 Florida · Alerta de teste", testAlertBody: "Alerta de teste — seus alertas estão funcionando. 🔔",
+  testSending: "Enviando teste…", testSent: "Teste enviado — veja sua tela bloqueada.",
+  testNoDevice: "Nenhum aparelho recebeu — ative o push primeiro e teste de novo.",
+  testFailed: "Não foi possível enviar o teste — verifique sua conexão.", testLocal: "Teste mostrado neste aparelho.",
   possWord: "Posse de bola",
   momentumWord: "Momentum", evFullTime: "Fim de jogo", live: "Ao vivo", evCorner: "Escanteio", evSave: "Defesa do goleiro", evFoul: "Falta", evKickoff: "Início de jogo"
 }
@@ -786,10 +900,35 @@ function parseEvent(ev, leagueName, isMMA, leagueSlug){
       });
     });
   }
+  var fights = [];
+  if (isMMA) {
+    /* v14: keep the whole card — the octagon surface is driven from the
+       scoreboard fights (the UFC summary endpoint 404s). Method: a real
+       detail text from the feed when one names it, else "". */
+    (ev.competitions || []).forEach(function(fc){
+      var fst = (fc.status && fc.status.type) || {};
+      var names = (fc.competitors || []).map(function(x){ return competitorName(x); });
+      var winner = -1;
+      (fc.competitors || []).forEach(function(x, i){ if (x.winner) winner = i; });
+      var method = "";
+      (fc.details || []).forEach(function(dt){
+        var tx = (dt.type && dt.type.text) || "";
+        if (!method && /KO|TKO|Submission|Decision/i.test(tx)) method = tx.replace(/^Unofficial\s+/i, "");
+      });
+      fights.push({
+        names: names, winner: winner,
+        state: fst.state || (fc.status && fc.status.period != null ? "in" : "pre"),
+        period: (fc.status && fc.status.period) || null,
+        clock: (fc.status && fc.status.displayClock) || "",
+        detail: fst.detail || fst.shortDetail || ""
+      });
+    });
+  }
   return {
     id: String(ev.id || ev.name || ""),
     title: ev.name || "",
     rows: rows,
+    fights: fights,
     league: leagueSlug === "bra.1" ? "Campeonato Brasileiro" : (leagueName || ""),
     leagueSlug: leagueSlug || "",
     date: ev.date ? new Date(ev.date) : null,
@@ -951,7 +1090,7 @@ function loadCategory(cat){
       .then(function(d){
         var leagueName = (d.leagues && d.leagues[0] && d.leagues[0].name) || "";
         var slug = p.indexOf("soccer/") === 0 ? p.slice("soccer/".length) : "";
-        return (d.events || []).map(function(ev){ return parseEvent(ev, leagueName, isMMA, slug); });
+        return (d.events || []).map(function(ev){ var g = parseEvent(ev, leagueName, isMMA, slug); g.sport = cat; return g; });
       });
   });
   return Promise.allSettled(jobs).then(function(results){
@@ -1074,7 +1213,7 @@ document.addEventListener("click", function(ev){
 /* ---------- live stadium field (soccer detail) ---------- — TRANSPLANTED FROM COACH PRO (see CSS note) */
 const VP_RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const _vpState = {};
-const VP_BOX = {tlx:33.63, trx:66.38, blx:33.63, brx:66.38, ty:33.40, by:77.23}
+const VP_BOX = {tlx:23.65, trx:76.62, blx:20.93, brx:79.07, ty:33.27, by:76.15}
 function vpMap(x,y){
   const along=x/100, across=y/100;
   const cy=VP_BOX.by+(VP_BOX.ty-VP_BOX.by)*along;
@@ -1259,6 +1398,7 @@ function stopFieldVp(){
 }
 function stopField(){
   stopFieldVp();
+  if (typeof spStop === "function") spStop();
   if (fieldRefresh) { clearInterval(fieldRefresh); fieldRefresh = null; }
   fieldToken++;
   fieldGame = null;
@@ -1308,7 +1448,15 @@ function renderScorebug(g){
 function setupField(g){
   stopField();
   var e = fieldEls();
-  if (!isSoccerGame(g)) { e.outer.style.display = "none"; return; }
+  if (isSoccerGame(g)) { setupSoccerField(g); return; }
+  if (typeof setupSportField === "function" && isSportGame(g)) { setupSportField(g); return; }
+  e.outer.style.display = "none";
+}
+function isSportGame(g){
+  return !!(g && g.sport && g.sport !== "soccer" && ((g.rows && g.rows.length === 2) || g.sport === "ufc"));
+}
+function setupSoccerField(g){
+  var e = fieldEls();
   fieldGame = g;
   e.outer.style.display = "";
   renderScorebug(g);
@@ -1480,6 +1628,467 @@ function renderField(g, d){
   }
 }
 
+/* ---------- v14 ALL-SPORT LIVE SURFACES ----------
+   Soccer's full system on Rodrigo's arena photos for NBA / NFL / NHL /
+   MLB / UFC: surface + moving marker + player chip (real last scorer
+   from the ESPN summary) + attacking pill + LIVE BRIEF + momentum from
+   real splits only + the same top-center TV scorebug. Marker motion is
+   a flow picture derived from real events (possession, last play, base
+   state) — never fake player tracking. Non-live states park the
+   marker at center. Geometry measured on each arena photo. */
+var SP_BOX = {
+  nba: { tlx: 23.9, trx: 77.3, blx: 19.4, brx: 80.5, ty: 33.3, by: 70.5 },
+  nfl: { tlx: 20.8, trx: 79.6, blx: 15.3, brx: 86.2, ty: 34.5, by: 70.9 },
+  nhl: { tlx: 21.4, trx: 78.6, blx: 18.2, brx: 83.4, ty: 35.3, by: 68.2 }
+};
+var MLB_PTS = { home: [50.0, 72.4], mound: [50.0, 56.9], b1: [64.1, 55.4], b2: [50.0, 44.1], b3: [37.2, 55.5],
+                r1: [66.6, 53.2], r2: [50.0, 41.6], r3: [34.6, 53.2], batter: [46.2, 70.2] };
+var SPORT_PATH = { nba: "basketball/nba", nfl: "football/nfl", baseball: "baseball/mlb", hockey: "hockey/nhl" };
+var SPORT_CLASS = { nba: "nba", nfl: "nfl", baseball: "mlb", hockey: "nhl", ufc: "ufc" };
+var spTimer = null, spPrev = null, spPos = { x: 50, y: 50 };
+function spStop(){
+  if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+  spPrev = null;
+  var m = document.getElementById("octMark"); if (m) m.classList.remove("on");
+  ["base1", "base2", "base3"].forEach(function(id){ var b = document.getElementById(id); if (b) b.classList.remove("on"); });
+}
+function spMap(box, x, y){
+  var along = x / 100, across = y / 100;
+  var cy = box.by + (box.ty - box.by) * along;
+  var lx = box.blx + (box.tlx - box.blx) * along;
+  var rx = box.brx + (box.trx - box.brx) * along;
+  return { x: lx + (rx - lx) * across, y: cy };
+}
+function spMarkerEl(g){
+  return g.sport === "ufc" ? document.getElementById("octMark") : document.getElementById("sheetBall");
+}
+function spPlace(g, x, y, dur, raw){
+  var e = fieldEls(); if (!e.wrap) return;
+  var pitch = document.getElementById("sheetPitch");
+  var box = SP_BOX[SPORT_CLASS[g.sport]];
+  var m = raw || !box ? { x: x, y: y } : spMap(box, x, y);
+  var mk = spMarkerEl(g);
+  if (mk) {
+    if (g.sport === "ufc") mk.classList.add("on");
+    mk.style.transitionDuration = (dur / 1000) + "s," + (dur / 1000) + "s";
+    mk.style.left = m.x + "%"; mk.style.top = m.y + "%";
+  }
+  var chip = e.wrap.querySelector(".pchip");
+  if (chip && chip.classList.contains("on")) {
+    chip.style.transitionDuration = (dur / 1000) + "s," + (dur / 1000) + "s";
+    chip.style.left = Math.max(15, Math.min(85, m.x - 2)) + "%";
+    chip.style.top = "calc(" + m.y + "% + 12px)";
+  }
+  spPos = { x: x, y: y };
+}
+function spSetChip(g, name, photo, color){
+  var e = fieldEls(); if (!e.wrap) return;
+  var chip = e.wrap.querySelector(".pchip"); if (!chip) return;
+  if (!name) { chip.classList.remove("on"); return; }
+  chip.classList.add("on");
+  var n = chip.querySelector(".pchip-n"); if (n) n.textContent = name;
+  var av = chip.querySelector(".pchip-av");
+  if (av) {
+    if (photo) { av.style.background = "transparent"; av.innerHTML = '<img alt="" src="' + photo + '">'; var img = av.querySelector("img"); if (img) img.onerror = function(){ av.innerHTML = ""; av.style.background = color || "#3A3A3A"; av.textContent = scInitials(name); }; }
+    else { av.innerHTML = ""; av.style.background = color || "#3A3A3A"; av.textContent = scInitials(name); }
+  }
+}
+function spRun(g, steps, done){
+  var i = 0;
+  var next = function(){
+    if (!fieldGame || fieldGame !== g) return;
+    if (i >= steps.length) { if (done) done(); return; }
+    var s = steps[i++];
+    spPlace(g, s.x, s.y, s.d, s.raw);
+    spTimer = setTimeout(next, s.d + (s.hold || 0));
+  };
+  next();
+}
+function spDrift(g, side){
+  if (VP_RM) return;
+  var R = side !== "a";
+  var X = function(x){ return R ? x : 100 - x; };
+  var steps = [
+    { x: X(58), y: 56, d: 1600 }, { x: X(72), y: 44, d: 1700 }, { x: X(64), y: 60, d: 1600 },
+    { x: X(80), y: 50, d: 1700 }, { x: X(56), y: 50, d: 1900 }
+  ];
+  spRun(g, steps, function(){ spTimer = setTimeout(function(){ spDrift(g, side); }, 700); });
+}
+function spScoreSteps(g, side){
+  var R = side !== "a";
+  var X = function(x){ return R ? x : 100 - x; };
+  return [ { x: X(66), y: 50, d: 700 }, { x: X(88), y: 48, d: 650 }, { x: X(97), y: 50, d: 420, hold: 900 }, { x: 50, y: 50, d: 900 } ];
+}
+function renderMomSplit(e, ha, aa, va, vb, hc, ac){
+  if (va == null || vb == null || !(va + vb > 0) || !ha || !aa) {
+    e.momTitle.style.display = "none"; e.momStrip.style.display = "none"; return;
+  }
+  var v = Math.round(100 * (va - vb) / (va + vb));
+  var bars = "";
+  for (var i = 0; i < 28; i++) {
+    bars += '<span class="mbar ' + (v >= 0 ? "up" : "dn") + (i === 27 ? " now" : "") + '"><i style="height:' +
+      Math.max(4, Math.abs(v) / 2) + "%;background:" + (v >= 0 ? hc : ac) + '"></i></span>';
+  }
+  e.momTitle.textContent = T("momentumWord");
+  e.momStrip.innerHTML = bars;
+  e.momTitle.style.display = "";
+  e.momStrip.style.display = "";
+}
+function teamMaps(d){
+  var comp = (d.header && d.header.competitions && d.header.competitions[0]) || {};
+  var byHA = {}, byId = {};
+  (comp.competitors || []).forEach(function(c){
+    var t = c.team || {};
+    var info = { id: String(t.id || ""), name: t.displayName || "", abbr: (t.abbreviation || "").toUpperCase(),
+                 color: t.color || "", ha: c.homeAway || "", score: c.score != null ? String(c.score) : "" };
+    if (info.ha) byHA[info.ha] = info;
+    if (info.id) byId[info.id] = info;
+  });
+  return { byHA: byHA, byId: byId };
+}
+function boxStat(d, maps, ha, name){
+  var info = maps.byHA[ha]; if (!info) return null;
+  var out = null;
+  ((d.boxscore && d.boxscore.teams) || []).forEach(function(bt){
+    if (String((bt.team || {}).id || "") !== info.id) return;
+    (bt.statistics || []).forEach(function(s){
+      if (s.name !== name) return;
+      var v = String(s.displayValue || "");
+      if (/^\d+-\d+$/.test(v)) out = parseFloat(v.split("-")[1]);
+      else if (/^\d+:\d+$/.test(v)) { var p = v.split(":"); out = parseInt(p[0], 10) * 60 + parseInt(p[1], 10); }
+      else { var f = parseFloat(v); out = isNaN(f) ? null : f; }
+    });
+  });
+  return out;
+}
+function renderSportBug(g){
+  var bug = document.getElementById("scoreBug");
+  if (!bug) return;
+  if (!g.rows || g.rows.length !== 2) { bug.classList.remove("on"); return; }
+  var h = g.rows[0] || {}, a = g.rows[1] || {};
+  var ha = (h.abbr || initialsOf(h) || "").toUpperCase(), aa = (a.abbr || initialsOf(a) || "").toUpperCase();
+  var main = bug.querySelector(".sb-main"), clk = bug.querySelector(".sb-clock"), dot = bug.querySelector(".sb-dot");
+  var hs = h.score != null ? String(h.score) : "", as = a.score != null ? String(a.score) : "";
+  dot.classList.remove("off"); clk.classList.remove("plain");
+  if (g.state === "pre") {
+    main.textContent = ha + " v " + aa;
+    var when = g.date ? g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) : "";
+    clk.textContent = (when ? when + " · " : "") + kickoffText(g);
+    clk.classList.add("plain"); dot.classList.add("off");
+  } else if (g.state === "post") {
+    main.textContent = ha + " " + hs + " \u2013 " + as + " " + aa;
+    clk.textContent = "FT"; clk.classList.add("plain"); dot.classList.add("off");
+  } else {
+    main.textContent = ha + " " + hs + " \u2013 " + as + " " + aa;
+    clk.textContent = (g.detail || g.shortDetail || g.displayClock || "");
+  }
+  bug.classList.add("on");
+}
+function setupSportField(g){
+  var e = fieldEls(); if (!e.wrap) return;
+  fieldGame = g;
+  e.outer.style.display = "";
+  var pitch = document.getElementById("sheetPitch");
+  pitch.className = "pitch arena a-" + SPORT_CLASS[g.sport];
+  var ball = document.getElementById("sheetBall");
+  ball.style.transitionDuration = "0s,0s";
+  document.getElementById("octMark").classList.remove("on");
+  ["base1", "base2", "base3"].forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+  e.briefH.textContent = T("liveBrief");
+  e.momTitle.style.display = "none";
+  e.momStrip.style.display = "none";
+  e.pill.style.visibility = "";
+  var albl = e.wrap.querySelector(".atkLbl"); if (albl) albl.textContent = "";
+  spSetChip(g, null);
+  if (g.sport === "ufc") { e.atkH.textContent = ""; e.atkA.textContent = ""; paintUfc(g); return; }
+  renderSportBug(g);
+  e.atkH.textContent = initialsOf(g.rows[0]);
+  e.atkA.textContent = initialsOf(g.rows[1]);
+  spPlace(g, 50, 50, 0);
+  if (g.state === "pre") {
+    e.pill.style.visibility = "hidden";
+    var when = g.date ? (g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) + " · " + kickoffText(g)) : metaText(g);
+    e.briefT.textContent = (g.rows[0].name || "") + " vs " + (g.rows[1].name || "") + " — " + when;
+    return;
+  }
+  e.pill.style.visibility = "";
+  if (g.state === "post") e.briefT.textContent = (scoreLine(g) || "") + " · " + T("final");
+  else e.briefT.textContent = T("briefNoneGame");
+  loadSportSummary(g);
+  if (g.state === "in") {
+    fieldRefresh = setInterval(function(){
+      if (fieldGame === g && sheet.classList.contains("open")) loadSportSummary(g);
+    }, 60000);
+  }
+}
+function loadSportSummary(g){
+  var token = ++fieldToken;
+  fetchJson(API + SPORT_PATH[g.sport] + "/summary?event=" + encodeURIComponent(g.id))
+    .then(function(d){ if (token === fieldToken && fieldGame === g) renderSport(g, d); })
+    .catch(function(){});
+}
+function setPillBrief(e, pillTxt, briefTxt){
+  var t = e.wrap.querySelector(".vpill-t");
+  if (t) t.textContent = pillTxt || "";
+  var pin = e.wrap.querySelector(".vpill-in");
+  if (pin) pin.className = "vpill-in";
+  if (briefTxt != null) e.briefT.textContent = briefTxt;
+}
+function applySportScene(g, scene){
+  var e = fieldEls(); if (!e.wrap || !scene) return;
+  setPillBrief(e, scene.pillTxt, scene.briefTxt);
+  var lbl = e.wrap.querySelector(".atkLbl");
+  if (lbl) lbl.textContent = scene.side ? ((scene.side === "h" ? (g.rows[0] || {}).name : (g.rows[1] || {}).name) || "") + " " + T("attacking") : "";
+  if (scene.chip) spSetChip(g, scene.chip.name, scene.chip.photo, scene.chip.color);
+  var fresh = !!(g.state === "in" && spPrev && spPrev.id === g.id && scene.playKey && spPrev.playKey && scene.playKey !== spPrev.playKey);
+  spPrev = { id: g.id, playKey: scene.playKey || null };
+  if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+  if (VP_RM) { spPlace(g, scene.parkX != null ? scene.parkX : 50, scene.parkY != null ? scene.parkY : 50, 0, scene.raw); return; }
+  if (g.state === "in") {
+    if (fresh && scene.scoreSteps) {
+      spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spDrift(g, scene.side || ""); });
+    } else if (scene.anchor) {
+      spPlace(g, scene.anchor[0], scene.anchor[1], 800, scene.raw);
+      spTimer = setTimeout(function(){ spDrift(g, scene.side || ""); }, 900);
+    } else spDrift(g, scene.side || "");
+  } else if (g.state === "post") {
+    if (scene.scoreSteps) spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spPlace(g, 50, 50, 900, scene.raw); });
+    else spPlace(g, 50, 50, 0, scene.raw);
+  }
+}
+function renderSport(g, d){
+  var maps = teamMaps(d);
+  var home = maps.byHA.home || {}, away = maps.byHA.away || {};
+  var hc = hexColor(home.color, "#5B8DB8"), ac = hexColor(away.color, "#B84A5B");
+  var e = fieldEls(); if (!e.wrap) return;
+  e.atkH.textContent = home.abbr || initialsOf(g.rows[0] || {});
+  e.atkA.textContent = away.abbr || initialsOf(g.rows[1] || {});
+  var scene = null;
+  if (g.sport === "nfl") scene = nflScene(d, g, maps);
+  else if (g.sport === "nba") scene = nbaScene(d, g, maps);
+  else if (g.sport === "hockey") scene = nhlScene(d, g, maps);
+  else if (g.sport === "baseball") { renderMlb(g, d, maps); return; }
+  if (!scene) return;
+  scene.chipColor = scene.side === "a" ? ac : hc;
+  if (scene.chip && !scene.chip.color) scene.chip.color = scene.chipColor;
+  renderMomSplit(e, home.abbr, away.abbr, scene.momH, scene.momA, hc, ac);
+  applySportScene(g, scene);
+}
+function sideOfTeam(maps, teamId){
+  var info = maps.byId[String(teamId || "")];
+  return info ? (info.ha === "away" ? "a" : "h") : "";
+}
+function nflScorerName(text){
+  var m = /^([A-Z][a-zA-Z.'-]+(?: [A-Z][a-zA-Z.'-]+)+)/.exec(text || "");
+  return m ? m[1] : "";
+}
+function nflScene(d, g, maps){
+  var drv = (d.drives && d.drives.current) || null;
+  var possSide = "", anchor = null, pillTxt = "", briefTxt = "";
+  if (drv) {
+    possSide = sideOfTeam(maps, (drv.team || {}).id);
+    var plays = drv.plays || [];
+    var lp = plays.length ? plays[plays.length - 1] : null;
+    var yte = lp && lp.end && typeof lp.end.yardsToEndzone === "number" ? lp.end.yardsToEndzone : null;
+    if (yte != null && possSide) anchor = [possSide === "h" ? 100 - yte : yte, 50];
+    var possInfo = maps.byId[String((drv.team || {}).id || "")] || {};
+    pillTxt = (possInfo.abbr || "") + (lp && lp.end && lp.end.shortDownDistanceText ? " · " + lp.end.shortDownDistanceText : "");
+    if (lp && lp.text) briefTxt = lp.text;
+  }
+  var sps = d.scoringPlays || [];
+  var last = sps.length ? sps[sps.length - 1] : null;
+  var chip = null, playKey = null, scoreSteps = null;
+  if (last) {
+    var nm = nflScorerName(last.text);
+    var ss = sideOfTeam(maps, (last.team || {}).id);
+    if (nm) chip = { name: nm, photo: null };
+    playKey = "nfl:" + (last.id || last.text || "");
+    scoreSteps = spScoreSteps(g, ss || "h");
+    briefTxt = last.text || briefTxt;
+    if (!pillTxt) pillTxt = ((maps.byId[String((last.team || {}).id || "")] || {}).abbr || "");
+    var sceneSide = ss || possSide;
+    return { side: sceneSide, pillTxt: pillTxt, briefTxt: briefTxt || T("briefNoneGame"), chip: chip,
+             playKey: playKey, scoreSteps: scoreSteps, anchor: anchor,
+             momH: boxStat(d, maps, "home", "possessionTime"), momA: boxStat(d, maps, "away", "possessionTime") };
+  }
+  return { side: possSide, pillTxt: pillTxt, briefTxt: briefTxt || T("briefNoneGame"), chip: chip,
+           playKey: null, scoreSteps: null, anchor: anchor,
+           momH: boxStat(d, maps, "home", "possessionTime"), momA: boxStat(d, maps, "away", "possessionTime") };
+}
+function nbaAthleteMap(d){
+  var map = {};
+  ((d.boxscore && d.boxscore.players) || []).forEach(function(tp){
+    (tp.statistics || []).forEach(function(st){
+      (st.athletes || []).forEach(function(a){
+        var at = a.athlete || {};
+        if (at.id) map[String(at.id)] = { name: at.displayName || "", photo: (at.headshot && at.headshot.href) || null };
+      });
+    });
+  });
+  return map;
+}
+function nbaScene(d, g, maps){
+  var plays = (d.plays || []).filter(function(p){ return p.scoringPlay; });
+  var last = plays.length ? plays[plays.length - 1] : null;
+  if (!last) return { side: "", pillTxt: "", briefTxt: T("briefNoneGame"), chip: null, playKey: null, scoreSteps: null, anchor: null,
+                     momH: boxStat(d, maps, "home", "fieldGoalsMade-fieldGoalsAttempted"), momA: boxStat(d, maps, "away", "fieldGoalsMade-fieldGoalsAttempted") };
+  var side = sideOfTeam(maps, (last.team || {}).id);
+  var amap = nbaAthleteMap(d);
+  var part = (last.participants || [])[0] || {};
+  var ath = amap[String((part.athlete || {}).id || "")] || null;
+  var chip = ath && ath.name ? { name: ath.name, photo: ath.photo } : null;
+  var tinfo = maps.byId[String((last.team || {}).id || "")] || {};
+  return { side: side, pillTxt: (tinfo.abbr || "") + (last.type && last.type.text ? " · " + last.type.text : ""),
+           briefTxt: last.text || T("briefNoneGame"), chip: chip,
+           playKey: "nba:" + (last.id || last.text || ""), scoreSteps: spScoreSteps(g, side || "h"),
+           anchor: [side === "a" ? 24 : 76, 50],
+           momH: boxStat(d, maps, "home", "fieldGoalsMade-fieldGoalsAttempted"), momA: boxStat(d, maps, "away", "fieldGoalsMade-fieldGoalsAttempted") };
+}
+function nhlScene(d, g, maps){
+  var goals = (d.plays || []).filter(function(p){ return p.type && p.type.text === "Goal"; });
+  var last = goals.length ? goals[goals.length - 1] : null;
+  if (!last) return { side: "", pillTxt: "", briefTxt: T("briefNoneGame"), chip: null, playKey: null, scoreSteps: null, anchor: null,
+                      momH: boxStat(d, maps, "home", "shotsTotal"), momA: boxStat(d, maps, "away", "shotsTotal") };
+  var side = sideOfTeam(maps, (last.team || {}).id);
+  var part = (last.participants || [])[0] || {};
+  var ath = part.athlete || {};
+  var chip = ath.displayName ? { name: ath.displayName, photo: (ath.headshot && ath.headshot.href) || null } : null;
+  var tinfo = maps.byId[String((last.team || {}).id || "")] || {};
+  return { side: side, pillTxt: T("evGoal") + (tinfo.abbr ? " · " + tinfo.abbr : ""),
+           briefTxt: last.text || (T("evGoal") + " · " + (ath.displayName || "")), chip: chip,
+           playKey: "nhl:" + (last.id || last.text || ""), scoreSteps: spScoreSteps(g, side || "h"),
+           anchor: [side === "a" ? 24 : 76, 50],
+           momH: boxStat(d, maps, "home", "shotsTotal"), momA: boxStat(d, maps, "away", "shotsTotal") };
+}
+function mlbAthleteMap(d){
+  var map = {};
+  ((d.rosters || [])).forEach(function(r){
+    (r.roster || []).forEach(function(p){
+      var at = p.athlete || {};
+      if (at.id) map[String(at.id)] = at.displayName || "";
+    });
+  });
+  return map;
+}
+function renderMlb(g, d, maps){
+  var e = fieldEls(); if (!e.wrap) return;
+  var plays = d.plays || [];
+  var withParts = plays.filter(function(p){ return p.participants && p.participants.length; });
+  var lastPlay = withParts.length ? withParts[withParts.length - 1] : null;
+  var scoring = plays.filter(function(p){ return p.scoringPlay; });
+  var lastScoring = scoring.length ? scoring[scoring.length - 1] : null;
+  var amap = mlbAthleteMap(d);
+  var partOf = function(p, type){ if (!p) return null; var f = (p.participants || []).filter(function(x){ return x.type === type; }); return f.length ? f[0] : null; };
+  var nameOf = function(part){ if (!part || !part.athlete) return ""; return amap[String(part.athlete.id || "")] || part.athlete.displayName || ""; };
+  /* runner dots: real base state from the latest play, live games only */
+  ["base1", "base2", "base3"].forEach(function(id){ document.getElementById(id).classList.remove("on"); });
+  if (g.state === "in" && lastPlay) {
+    [["onFirst", "base1", MLB_PTS.r1], ["onSecond", "base2", MLB_PTS.r2], ["onThird", "base3", MLB_PTS.r3]].forEach(function(cfg){
+      if (partOf(lastPlay, cfg[0])) {
+        var b = document.getElementById(cfg[1]);
+        b.style.left = cfg[2][0] + "%"; b.style.top = cfg[2][1] + "%";
+        b.classList.add("on");
+      }
+    });
+  }
+  e.momTitle.style.display = "none"; e.momStrip.style.display = "none";
+  var batter = nameOf(partOf(lastPlay, "batter"));
+  var chipName = "";
+  if (lastScoring) chipName = nameOf(partOf(lastScoring, "batter"));
+  if (chipName) spSetChip(g, chipName, null, null);
+  var fresh = !!(g.state === "in" && spPrev && spPrev.id === g.id && lastScoring && spPrev.playKey !== "mlb:" + (lastScoring.id || lastScoring.text || ""));
+  spPrev = { id: g.id, playKey: lastScoring ? "mlb:" + (lastScoring.id || lastScoring.text || "") : null };
+  if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+  if (g.state === "in") {
+    setPillBrief(e, batter ? T("atBat") + ": " + surnameOf(batter) : "", lastScoring ? lastScoring.text : T("briefNoneGame"));
+    var lbl = e.wrap.querySelector(".atkLbl"); if (lbl) lbl.textContent = "";
+    var loop = function(){
+      if (!fieldGame || fieldGame !== g) return;
+      var steps = [ { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 500, raw: 1 },
+                    { x: MLB_PTS.batter[0], y: MLB_PTS.batter[1], d: 650, raw: 1 },
+                    { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 800, raw: 1 } ];
+      if (fresh) steps = [ { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 400, raw: 1 },
+                           { x: MLB_PTS.home[0], y: MLB_PTS.home[1], d: 600, raw: 1, hold: 700 },
+                           { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 800, raw: 1 } ];
+      spRun(g, steps, function(){ spTimer = setTimeout(loop, 1000); });
+    };
+    if (VP_RM) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1); else loop();
+  } else {
+    setPillBrief(e, "", lastScoring ? lastScoring.text : ((scoreLine(g) || "") + " · " + T("final")));
+    if (VP_RM || !lastScoring) spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
+    else spRun(g, [ { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 300, raw: 1 },
+                    { x: MLB_PTS.home[0], y: MLB_PTS.home[1], d: 650, raw: 1, hold: 800 },
+                    { x: MLB_PTS.mound[0], y: MLB_PTS.mound[1], d: 800, raw: 1 } ], null);
+  }
+}
+function paintUfc(g){
+  var e = fieldEls(); if (!e.wrap) return;
+  var fights = g.fights || [];
+  var featured = null, i;
+  for (i = 0; i < fights.length; i++) if (fights[i].state === "in") { featured = fights[i]; break; }
+  if (!featured && fights.length) featured = fights[fights.length - 1];
+  var pitch = document.getElementById("sheetPitch");
+  pitch.className = "pitch arena a-ufc";
+  var bug = document.getElementById("scoreBug");
+  var main = bug.querySelector(".sb-main"), clk = bug.querySelector(".sb-clock"), dot = bug.querySelector(".sb-dot");
+  dot.classList.remove("off"); clk.classList.remove("plain");
+  var mark = document.getElementById("octMark");
+  mark.classList.add("on");
+  if (!featured) {
+    bug.classList.remove("on");
+    spPlace(g, 50, 49, 0, 1);
+    e.briefT.textContent = g.title || "";
+    return;
+  }
+  var n0 = featured.names[0] || "", n1 = featured.names[1] || "";
+  var s0 = surnameOf(n0), s1 = surnameOf(n1);
+  if (featured.state === "post" && featured.winner >= 0) {
+    var wname = featured.names[featured.winner] || "";
+    var lname = featured.names[1 - featured.winner] || "";
+    main.textContent = surnameOf(wname) + " def. " + surnameOf(lname);
+    clk.textContent = featured.method || "Final";
+    clk.classList.add("plain"); dot.classList.add("off");
+    bug.classList.add("on");
+    setPillBrief(e, "\uD83C\uDFC6 " + wname + " " + T("winsWord"),
+      wname + " " + T("winsWord") + (featured.method ? " · " + featured.method : "") +
+      (featured.period ? " · " + T("roundWord") + " " + featured.period + (featured.clock ? " " + featured.clock : "") : ""));
+    spSetChip(g, wname, null, "#B84A5B");
+    var corner = featured.winner === 0 ? [33.7, 48.2] : [66.3, 48.2];
+    /* post one-shot (same rule as NBA/MLB post scenes): the marker walks
+       from center to the winner's corner once, then parks there. */
+    if (VP_RM) spPlace(g, corner[0], corner[1], 0, 1);
+    else {
+      spPlace(g, 50, 49, 0, 1);
+      spRun(g, [ { x: corner[0], y: corner[1], d: 1100, raw: 1, hold: 400 } ], null);
+    }
+  } else if (featured.state === "in") {
+    main.textContent = s0 + " v " + s1;
+    clk.textContent = (featured.period ? "R" + featured.period : "") + (featured.clock ? " " + featured.clock : "");
+    bug.classList.add("on");
+    setPillBrief(e, (featured.period ? T("roundWord") + " " + featured.period : T("live")) + (featured.clock ? " · " + featured.clock : ""), n0 + " vs " + n1);
+    spSetChip(g, null);
+    spPlace(g, 50, 49, 0, 1);
+    if (!VP_RM) {
+      var drift = function(){
+        if (!fieldGame || fieldGame !== g) return;
+        spRun(g, [ { x: 44, y: 44, d: 1500, raw: 1 }, { x: 56, y: 42, d: 1600, raw: 1 }, { x: 50, y: 55, d: 1500, raw: 1 }, { x: 58, y: 50, d: 1600, raw: 1 }, { x: 46, y: 52, d: 1700, raw: 1 } ],
+          function(){ spTimer = setTimeout(drift, 700); });
+      };
+      drift();
+    }
+  } else {
+    main.textContent = s0 + " v " + s1;
+    var when = g.date ? g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) : "";
+    clk.textContent = (when ? when + " · " : "") + kickoffText(g);
+    clk.classList.add("plain"); dot.classList.add("off");
+    bug.classList.add("on");
+    e.pill.style.visibility = "hidden";
+    setPillBrief(e, "", n0 + " vs " + n1 + (when ? " — " + when : ""));
+    spSetChip(g, null);
+    spPlace(g, 50, 49, 0, 1);
+  }
+}
+
 /* ---------- language ---------- */
 function applyLanguage(){
   document.documentElement.lang = locale();
@@ -1539,7 +2148,31 @@ function applyLanguage(){
   document.getElementById("favSec").textContent = T("favTeams");
   document.getElementById("allSec").textContent = T("allTeams");
   document.getElementById("teamsClose").setAttribute("aria-label", T("close"));
+  document.getElementById("alertsTitle").textContent = T("alertsTitle");
+  document.getElementById("alertsPushHead").textContent = T("pushHead");
+  document.getElementById("alertsIntro").textContent = T("pushIntro");
+  document.getElementById("alertsTestBtn").textContent = T("sendTest");
+  document.getElementById("alertsStepsTitle").textContent = T("stepsTitle");
+  document.getElementById("gs1t").textContent = T("gs1t");
+  document.getElementById("gs1").textContent = T("gs1");
+  document.getElementById("gs2t").textContent = T("gs2t");
+  document.getElementById("gs2").textContent = T("gs2");
+  document.getElementById("gs3t").textContent = T("gs3t");
+  document.getElementById("gs3").textContent = T("gs3");
+  document.getElementById("gs4t").textContent = T("gs4t");
+  document.getElementById("gs4").textContent = T("gs4");
+  document.getElementById("gs5t").textContent = T("gs5t");
+  document.getElementById("gs5").textContent = T("gs5");
+  document.getElementById("gmK").textContent = T("alertKickoff");
+  document.getElementById("gmG").textContent = T("alertGoal");
+  document.getElementById("gmR").textContent = T("alertRedcard");
+  document.getElementById("gmP").textContent = T("alertPenalty");
+  document.getElementById("gsDenied").textContent = T("gsDenied");
+  document.getElementById("alertsFollowedHead").textContent = T("followedHead");
+  document.getElementById("alertsPickBtn").textContent = T("pickTeamsBtn");
+  document.getElementById("alertsClose").setAttribute("aria-label", T("close"));
   if (typeof renderMyTeamsBtn === "function") renderMyTeamsBtn();
+  if (typeof renderAlertsPanel === "function") renderAlertsPanel();
   var langs = document.querySelectorAll(".lang");
   for (var k = 0; k < langs.length; k++) langs[k].classList.toggle("active", langs[k].getAttribute("data-lang") === lang);
   Object.keys(CATEGORIES).forEach(function(cat){
@@ -2114,12 +2747,11 @@ function renderPushBtn(){
   btn.classList.toggle("on", pushState === "on");
   btn.disabled = (pushState === "working");
   lbl.textContent = pushState === "on" ? T("vascoAlertsOn") : (pushState === "working" ? T("vascoAlertsWorking") : T("vascoAlerts"));
-  var noteKey = "vascoAlertsAbout";
-  if (pushState === "hint") noteKey = "vascoAlertsHint";
-  else if (pushState === "unsupported") noteKey = "vascoAlertsUnsupported";
-  else if (pushState === "denied") noteKey = "vascoAlertsDenied";
-  note.textContent = T(noteKey);
+  /* v13.1: the line under the button is now the always-available
+     "How to turn on alerts" link into the Alerts panel guide. */
+  note.textContent = T("howAlerts");
   if (typeof renderMyTeamsBtn === "function") renderMyTeamsBtn();
+  if (typeof renderAlertsPanel === "function") renderAlertsPanel();
 }
 function registerPushSW(){
   if (!("serviceWorker" in navigator)) return Promise.reject(new Error("no serviceWorker"));
@@ -2150,8 +2782,10 @@ function checkPushState(){
 }
 function enableVascoAlerts(){
   if (pushState === "on" || pushState === "working") return;
-  if (isIOSDevice() && !isStandaloneMode()) { pushState = "hint"; renderPushBtn(); return; }
-  if (!pushSupported()) { pushState = "unsupported"; renderPushBtn(); return; }
+  /* v13.1: no dead ends — when push cannot run here, open the Alerts
+     panel with the step-by-step guide open instead of a grey hint. */
+  if (isIOSDevice() && !isStandaloneMode()) { pushState = "hint"; renderPushBtn(); openAlertsPanel(true); return; }
+  if (!pushSupported()) { pushState = "unsupported"; renderPushBtn(); openAlertsPanel(true); return; }
   pushState = "working";
   renderPushBtn();
   registerPushSW().then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
@@ -2159,6 +2793,7 @@ function enableVascoAlerts(){
       if (perm !== "granted") {
         pushState = (perm === "denied") ? "denied" : "off";
         renderPushBtn();
+        if (pushState === "denied") { var det = document.getElementById("alertsSteps"); if (det) det.open = true; }
         return null;
       }
       return reg.pushManager.getSubscription().then(function(sub){
@@ -2176,9 +2811,103 @@ function enableVascoAlerts(){
     renderPushBtn();
   });
 }
-document.getElementById("vascoAlertsBtn").addEventListener("click", enableVascoAlerts);
+/* v13.1: the Vasco alerts button routes to the Alerts panel (enable
+   area at the top); the how-to link opens it with the guide open. */
+document.getElementById("vascoAlertsBtn").addEventListener("click", function(){ openAlertsPanel(false); });
+document.getElementById("vascoAlertsNote").addEventListener("click", function(){ openAlertsPanel(true); });
 renderPushBtn();
 checkPushState();
+
+/* ---------- v13.1 ALERTS PANEL (Coach Pro ALERTS structure) ----------
+   One panel for everything push: enable, test, status, the step-by-step
+   guide, and the followed-teams state. Home's "My Teams alerts" and the
+   Vasco view's alerts button both land here; the star picker itself
+   stays in the My Teams sheet, one tap away. */
+function openAlertsPanel(openSteps){
+  renderAlertsPanel();
+  var det = document.getElementById("alertsSteps");
+  if (det) det.open = !!openSteps;
+  openXSheet("alertsSheet");
+  var sh = document.getElementById("alertsSheet");
+  if (sh) sh.scrollTop = 0;
+}
+function renderAlertsPanel(){
+  var en = document.getElementById("alertsEnableBtn"), lbl = document.getElementById("alertsEnableLabel"), st = document.getElementById("alertsStatus");
+  if (!en || !lbl || !st) return;
+  en.disabled = (pushState === "working");
+  en.classList.toggle("on", pushState === "on");
+  lbl.textContent = pushState === "on" ? T("notifOn") : (pushState === "working" ? T("vascoAlertsWorking") : T("enablePush"));
+  st.textContent = pushState === "on" ? T("pushStatusOn")
+    : pushState === "denied" ? T("pushStatusDenied")
+    : pushState === "hint" ? T("pushStatusHint")
+    : pushState === "unsupported" ? T("vascoAlertsUnsupported")
+    : pushState === "working" ? T("vascoAlertsWorking")
+    : T("pushStatusOff");
+  renderFollowed();
+}
+function renderFollowed(){
+  var box = document.getElementById("alertsFollowed");
+  if (!box || typeof favsLoad !== "function") return;
+  /* favsLoad touches constants declared later in the script; the first
+     renderPushBtn() runs before them, so bail quietly on that pass —
+     the panel re-renders on open and on language change. */
+  var favs = null;
+  try { favs = favsLoad(); } catch (e) { return; }
+  if (!favs) return;
+  var names = Object.keys(favs).sort(function(a, b){ return a.localeCompare(b); });
+  box.innerHTML = "";
+  if (!names.length) { box.appendChild(el("div", "msg", T("alertsNoneFollowed"))); return; }
+  var LK = (typeof ALERT_LABEL_KEYS !== "undefined" && ALERT_LABEL_KEYS) ? ALERT_LABEL_KEYS
+    : { kickoff: "alertKickoff", goal: "alertGoal", redcard: "alertRedcard", penalty: "alertPenalty", start: "alertStart", score: "alertScore", final: "alertFinal" };
+  names.forEach(function(n){
+    var row = el("div", "folrow");
+    row.appendChild(el("span", null, "★ " + n));
+    var types = (favs[n].alerts || []).map(function(t){ return T(LK[t] || "alertGoal"); }).join(" · ");
+    row.appendChild(el("span", "ftypes", types));
+    box.appendChild(row);
+  });
+}
+function setAlertsStatus(txt){
+  var st = document.getElementById("alertsStatus");
+  if (st) st.textContent = txt;
+}
+function sendTestAlert(){
+  /* Subscribed: fire a real test through the same send-push sender,
+     targeted at this device's first followed team. Not subscribed:
+     Coach Pro's own self-test — a local notification through the
+     service worker — or, when even that can't run, open the guide. */
+  if (pushState === "on") {
+    var fp = (typeof myTeamsPayload === "function") ? myTeamsPayload() : vascoFollowsPayload();
+    var first = (fp.follows && fp.follows.length) ? fp.follows[0] : VASCO_TEAM_NAME;
+    setAlertsStatus(T("testSending"));
+    fetch(PUSH_SENDER_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: T("testAlertTitle"), body: T("testAlertBody"), onlyFollow: first }) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(res){
+        var n = (res && typeof res.sent === "number") ? res.sent : null;
+        setAlertsStatus(n ? T("testSent") : T("testNoDevice"));
+      })
+      .catch(function(){ setAlertsStatus(T("testFailed")); });
+    return;
+  }
+  if ("serviceWorker" in navigator && "Notification" in window && Notification.permission === "granted") {
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      if (reg) {
+        reg.showNotification(T("testAlertTitle"), { body: T("testAlertBody"), icon: "icon-180.png", badge: "icon-180.png" });
+        setAlertsStatus(T("testLocal"));
+      } else openAlertsPanel(true);
+    }).catch(function(){ openAlertsPanel(true); });
+    return;
+  }
+  openAlertsPanel(true);
+}
+document.getElementById("alertsClose").addEventListener("click", closeXSheets);
+document.getElementById("alertsEnableBtn").addEventListener("click", function(){
+  if (pushState === "on") { renderMyTeams(); openXSheet("teamsSheet"); return; }
+  enableVascoAlerts();
+});
+document.getElementById("alertsTestBtn").addEventListener("click", sendTestAlert);
+document.getElementById("alertsPickBtn").addEventListener("click", function(){ renderMyTeams(); openXSheet("teamsSheet"); });
 
 /* ---------- BRAVE STEP CARD ---------- */
 var braveBannerEl = document.getElementById("braveBanner");
@@ -2351,7 +3080,7 @@ function renderMyTeamsBtn(){
   else if (pushState === "denied") noteKey = "vascoAlertsDenied";
   note.textContent = T(noteKey);
 }
-document.getElementById("myTeamsBtn").addEventListener("click", function(){ renderMyTeams(); openXSheet("teamsSheet"); });
+document.getElementById("myTeamsBtn").addEventListener("click", function(){ openAlertsPanel(false); });
 document.getElementById("teamSearch").addEventListener("input", renderMyTeams);
 document.getElementById("teamsPushBtn").addEventListener("click", function(){
   if (pushState === "on") { syncFollowsIfOn(); return; }
