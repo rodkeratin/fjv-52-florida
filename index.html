@@ -25,6 +25,8 @@
   .langbar{display:flex;gap:8px;padding:12px 2px 0}
   .lang{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.5px}
   .lang.active{background:#fff;color:#000;border-color:#fff}
+  .refresh{margin-left:auto;flex:0 0 auto;appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:800;padding:12px 18px;border-radius:999px;cursor:pointer;min-height:48px;letter-spacing:.3px}
+  .refresh:disabled{opacity:.55;cursor:default}
   .tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px}
@@ -77,6 +79,7 @@
 <header>
   <div class="cross" aria-hidden="true"></div>
   <h1>COACH PRO <span>— Private</span></h1>
+  <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
 <p class="sub" id="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
 
@@ -140,7 +143,7 @@ en: {
   footer: "Private page for your own use. Only watch content you have the right to watch.",
   watchOnMax: "Watch on FuteMAX", watchOnMais: "Watch on FuteMais",
   sheetPlain: "These sites don’t give a direct link per game — the site opens at its live page, tap the game there.",
-  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close"
+  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh"
 },
 es: {
   sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
@@ -154,7 +157,7 @@ es: {
   footer: "Página privada para tu uso personal. Mira solo contenido que tengas derecho a ver.",
   watchOnMax: "Ver en FuteMAX", watchOnMais: "Ver en FuteMais",
   sheetPlain: "Estos sitios no dan un enlace directo por partido — el sitio se abre en su página en vivo, toca el partido allí.",
-  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar"
+  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar"
 },
 pt: {
   sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
@@ -168,7 +171,7 @@ pt: {
   footer: "Página privada para seu uso pessoal. Assista apenas ao conteúdo que você tem o direito de assistir.",
   watchOnMax: "Assistir no FuteMAX", watchOnMais: "Assistir no FuteMais",
   sheetPlain: "Esses sites não dão um link direto por jogo — o site abre na página ao vivo, toque no jogo lá.",
-  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar"
+  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar"
 }
 };
 var LOCALES = { en: "en-US", es: "es-ES", pt: "pt-BR" };
@@ -333,8 +336,26 @@ function loadCategory(cat){
   });
 }
 function loadAll(){
-  Object.keys(CATEGORIES).forEach(function(cat){ loadCategory(cat); });
+  return Promise.all(Object.keys(CATEGORIES).map(function(cat){ return loadCategory(cat); }));
 }
+/* Manual refresh (top button) — same re-fetch path as the 60s auto-refresh */
+var refreshing = false;
+function refreshNow(){
+  if (refreshing) return;
+  refreshing = true;
+  var btn = document.getElementById("refreshBtn");
+  btn.disabled = true;
+  btn.textContent = "⟳ …";
+  function done(){
+    refreshing = false;
+    lastUpdated = new Date();
+    renderUpdated();
+    btn.disabled = false;
+    btn.textContent = "⟳ " + T("refresh");
+  }
+  loadAll().then(done, done);
+}
+document.getElementById("refreshBtn").addEventListener("click", refreshNow);
 /* Brazil TV channel cards */
 (function buildChannels(){
   var wrap = document.getElementById("channels");
@@ -380,6 +401,8 @@ sheetBg.addEventListener("click", closeSheet);
 /* ---------- language ---------- */
 function applyLanguage(){
   document.documentElement.lang = locale();
+  var rbtn = document.getElementById("refreshBtn");
+  if (rbtn && !refreshing) rbtn.textContent = "⟳ " + T("refresh");
   document.getElementById("sub").textContent = T("sub");
   var tabLabels = { soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), baseball: T("tabBaseball"), hockey: T("tabHockey"), braziltv: T("tabBrazilTv") };
   var tabs = document.querySelectorAll(".tab");
