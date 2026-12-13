@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="COACH PRO">
+<meta name="apple-mobile-web-app-title" content="CP GAME">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<title>COACH PRO — Private</title>
+<title>COACH PRO GAME — Private</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
@@ -78,7 +78,9 @@
 
   .applogo{width:54px;height:54px;border-radius:13px;flex:0 0 54px;object-fit:cover;display:block}
   .priv{color:var(--muted);font-weight:500;font-size:14px}
-  h2,.tab,.chip{font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.4px}
+  h2,.tab,.chip,.appname{font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.4px}
+  .appname{font-size:17px;line-height:1.18;flex:1 1 auto;min-width:0}
+  .appname .priv{font-size:12px;letter-spacing:0;white-space:nowrap}
   .team{align-items:center}
   .tleft{display:flex;align-items:center;gap:9px;min-width:0}
   .shieldwrap{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px}
@@ -100,8 +102,8 @@
   <button type="button" class="lang" data-lang="pt">PT</button>
 </div>
 <header>
-  <img class="applogo" src="icon-512.png" alt="COACH PRO">
-  <span class="priv">— Private</span>
+  <img class="applogo" src="icon-512.png" alt="COACH PRO GAME">
+  <h1 class="appname">COACH PRO GAME <span class="priv">— Private</span></h1>
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
 <p class="sub" id="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
