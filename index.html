@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CP LIVE GAME">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -15,8 +16,9 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 14px 28px;max-width:860px;margin:0 auto}
+  html{-webkit-text-size-adjust:100%;max-width:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 14px calc(106px + env(safe-area-inset-bottom,0px));max-width:860px;margin:0 auto;width:100%}
+  img{max-width:100%}
   header{display:flex;align-items:center;gap:10px;padding:18px 2px 6px}
   .cross{position:relative;width:22px;height:22px;flex:0 0 22px}
   .cross::before,.cross::after{content:"";position:absolute;background:var(--red);border-radius:2px}
@@ -25,29 +27,28 @@
   h1{font-size:21px;letter-spacing:.5px}
   h1 span{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:0}
   .sub{color:var(--muted);font-size:13px;margin:2px 2px 12px;line-height:1.5}
-  .langbar{display:flex;gap:8px;padding:12px 2px 0}
-  .lang{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.5px}
+  .langbar{display:flex;gap:8px;padding:12px 2px 0;width:100%}
+  .lang{flex:1 1 0;min-width:0;text-align:center;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 6px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.5px}
   .lang.active{background:#fff;color:#000;border-color:#fff}
   .refresh{margin-left:auto;flex:0 0 auto;appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:800;padding:12px 18px;border-radius:999px;cursor:pointer;min-height:48px;letter-spacing:.3px}
   .refresh:disabled{opacity:.55;cursor:default}
-  .tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px}
+  .tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;width:100%}
+  .tab{flex:0 1 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px}
   .tab.active{background:#fff;color:#000;border-color:#fff}
-  .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
-  .chips::-webkit-scrollbar{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px;width:100%}
   .chips:empty{display:none}
-  .chip{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip{flex:0 1 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
   .chip.active{background:#fff;color:#000;border-color:#fff}
   h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;margin:20px 2px 10px;color:#e5e5e5}
   .msg{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center}
   .game{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;cursor:pointer;color:var(--text);appearance:none}
   .game:active{transform:scale(.99)}
-  .league{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .league{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:7px}
+  .league>span:first-child{min-width:0;overflow-wrap:break-word}
   .live{background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:2px 8px;border-radius:999px;animation:pulse 1.6s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
-  .team{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:600;padding:2px 0}
-  .team .score{font-variant-numeric:tabular-nums;font-weight:800}
+  .team{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:600;padding:2px 0;max-width:100%}
+  .team .score{font-variant-numeric:tabular-nums;font-weight:800;flex:0 0 auto}
   .title{font-size:16px;font-weight:700;line-height:1.35;padding:2px 0}
   .meta{color:var(--muted);font-size:13px;margin-top:7px}
   .meta b{color:#fca5a5;font-weight:700}
@@ -82,7 +83,8 @@
   .appname{font-size:17px;line-height:1.18;flex:1 1 auto;min-width:0}
   .appname .priv{font-size:12px;letter-spacing:0;white-space:nowrap}
   .team{align-items:center}
-  .tleft{display:flex;align-items:center;gap:9px;min-width:0}
+  .tleft{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto}
+  .tleft>span:last-child{min-width:0;overflow-wrap:break-word}
   .shieldwrap{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px}
   .tlogo{width:30px;height:30px;object-fit:contain;display:block}
   .shield{width:27px;height:31px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;letter-spacing:.2px;clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%);padding-bottom:5px}
@@ -92,10 +94,120 @@
   .steams{margin:4px 0 8px}
   .steam{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;padding:5px 0}
   .steam .ss{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800}
-  @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}}
+  .vshield{width:24px;height:28px;font-size:8px;padding-bottom:4px}
+  .vascohead{text-align:center;padding:16px 0 0}
+  .vascobadge{width:84px;height:84px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px}
+  .vascohead h2{margin-top:6px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:860px;margin:0 auto;height:calc(74px + env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.97);border-top:1px solid var(--line)}
+  .dockbtn{position:absolute;bottom:calc(9px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:2px solid #777;appearance:none;cursor:pointer;background:radial-gradient(circle at 34% 28%,#ffffff,#d7d7d7 42%,#9a9a9a 76%,#747474);color:#111;font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+  .dockbtn .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+  #homeBtn{left:26px}
+  #liveBtn{right:26px}
+  .dockbtn.ball{left:50%;transform:translateX(-50%);bottom:calc(15px + env(safe-area-inset-bottom,0px));width:70px;height:70px;overflow:hidden;border-color:#888}
+  .dockbtn.ball img{width:100%;height:100%;object-fit:cover;display:block}
+  .dockbtn.active{border-color:#fff;box-shadow:0 0 0 2px #0a0a0a,0 0 0 4.5px #fff}
+  .res{font-size:11px;font-weight:800;letter-spacing:.4px;padding:2px 8px;border-radius:999px;color:#fff;text-transform:none}
+  .res.resW{background:#15803d}
+  .res.resD{background:#525252}
+  .res.resL{background:#b91c1c}
+  /* ===== VASCO NEWS (mirrored from Coach Pro) ===== */
+  .newssec{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:18px 2px 10px}
+  .socialrow{display:flex;flex-wrap:wrap;gap:14px 6px;padding:4px 2px}
+  .socialdoor{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--muted);width:60px;min-width:0}
+  .socialball{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.18);flex:0 0 auto}
+  .socialball svg{width:26px;height:26px}
+  .socialdoor>span:last-child{font-size:11.5px;font-weight:600;text-align:center;line-height:1.2;overflow-wrap:break-word}
+  .sb-ig{background:radial-gradient(circle at 30% 110%,#FEDA75 0%,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5 100%)}
+  .sb-tt{background:#000}
+  .sb-fb{background:linear-gradient(180deg,#2D88FF,#0064D1)}
+  .sb-yt{background:#242424}
+  .sb-x{background:#000}
+  .sb-of{background:radial-gradient(circle at 34% 28%,#ffffff,#d7d7d7 42%,#9a9a9a 76%,#747474)}
+  .insidrow{display:flex;flex-wrap:wrap;gap:8px}
+  .insider{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none;min-height:40px}
+  .insider svg{width:14px;height:14px;flex:none}
+  .newschips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .nchip{appearance:none;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+  .nchip.on{background:#fff;border-color:#fff;color:#000}
+  .newsmeta{display:flex;align-items:center;gap:12px;margin:2px 2px 10px;min-height:20px}
+  .newsmeta .nupd{font-size:12.5px;color:var(--muted)}
+  .ncard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;cursor:pointer;color:var(--text);text-decoration:none}
+  .ncard:active{transform:scale(.99)}
+  .ncard-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .ndot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+  .ncard-src{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--text);min-width:0;overflow-wrap:break-word}
+  .ncard-time{margin-left:auto;font-size:12px;color:var(--muted);flex:0 0 auto}
+  .ntag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.8px;padding:4px 9px;border-radius:4px;color:#fff;margin-bottom:8px;text-transform:uppercase}
+  .ntag-signing{background:#B8860B}
+  .ntag-renewal{background:#2E7D32}
+  .ntag-market{background:#B8860B}
+  .ntag-exit{background:#616161}
+  .ntag-injury{background:#8E24AA}
+  .ntag-match{background:#1565C0}
+  .ncard h3{font-size:15.5px;line-height:1.45;font-weight:700;margin:0;overflow-wrap:break-word}
+  .newsstatus{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center;margin-bottom:10px}
+  .doorchips{display:flex;flex-wrap:wrap;gap:8px}
+  .vidcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;cursor:pointer;color:var(--text);text-decoration:none}
+  .vidcard .vplay{width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:#2B2B2B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .vidcard .vtxt{min-width:0}
+  .vidcard h4{font-size:14.5px;line-height:1.4;margin:0;font-weight:700;overflow-wrap:break-word}
+  .vidcard .vdate{font-size:12px;color:var(--muted)}
+  .newstap{color:var(--muted);font-size:12.5px;line-height:1.55;margin:2px 2px 10px}
+  .alertsbox{text-align:center;padding:12px 0 2px}
+  .alertsbtn{appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:800;padding:13px 20px;border-radius:999px;cursor:pointer;min-height:50px;max-width:100%}
+  .alertsbtn.on{background:#14532d;border-color:#22c55e}
+  .alertsbtn:disabled{opacity:.6;cursor:default}
+  .alertsnote{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 2px 0}
+  /* ===== BRAVE STEP CARD + HOME SCREEN + MY TEAMS ===== */
+  .brave{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:var(--radius);padding:14px 54px 14px 14px;margin-top:12px}
+  .brave[hidden]{display:none}
+  .brave h3{font-size:16.5px;line-height:1.3;margin-bottom:8px}
+  .brave-steps{counter-reset:bstep}
+  .bstep{counter-increment:bstep;font-size:14.5px;line-height:1.45;font-weight:600;padding:3px 0 3px 30px;position:relative}
+  .bstep::before{content:counter(bstep);position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .brave-btn{display:inline-flex;align-items:center;justify-content:center;margin:7px 0 7px 30px;background:var(--red);color:#fff;text-decoration:none;font-size:15px;font-weight:800;padding:12px 20px;border-radius:999px;min-height:48px;letter-spacing:.3px}
+  .brave-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:17px;cursor:pointer;line-height:1}
+  .actrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .actbtn{flex:1 1 155px;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14.5px;font-weight:800;padding:13px 10px;border-radius:999px;cursor:pointer;min-height:50px}
+  .brave-mini{margin:10px 2px 0;font-size:13.5px}
+  .brave-mini[hidden]{display:none}
+  .brave-mini a{color:#fca5a5;font-weight:700}
+  .xsheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:42;display:none}
+  .xsheet-bg.open{display:block}
+  .xsheet{position:fixed;left:0;right:0;bottom:0;z-index:43;background:#141414;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;transform:translateY(105%);transition:transform .25s ease;max-height:86vh;overflow-y:auto}
+  .xsheet.open{transform:translateY(0)}
+  .xsheet h3{font-size:19px;line-height:1.35;margin-bottom:10px;padding-right:44px}
+  .xclose{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:19px;cursor:pointer}
+  .hssteps{counter-reset:hstep;margin:6px 0}
+  .hssteps .bstep{font-size:15px;padding:5px 0 5px 34px}
+  .hssteps .bstep::before{width:24px;height:24px;font-size:13px;top:3px}
+  .hsnote{color:var(--muted);font-size:13.5px;line-height:1.55;margin-top:10px}
+  .tsearch{width:100%;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;padding:12px 14px;border-radius:12px;min-height:48px;margin:4px 0 6px}
+  .tsec{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
+  .trow{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 12px;margin-bottom:8px}
+  .trow-top{display:flex;align-items:center;gap:8px}
+  .tstar{appearance:none;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:#666;padding:4px;min-width:40px;min-height:40px;flex:0 0 auto}
+  .tstar.on{color:#fbbf24}
+  .tname{font-size:15.5px;font-weight:700;min-width:0;overflow-wrap:break-word}
+  .tsport{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;flex:0 0 auto}
+  .tchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .tchip{appearance:none;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:38px}
+  .tchip.on{background:#fff;border-color:#fff;color:#000}
+  .tpush{width:100%;margin-top:14px}
+  @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}.tab{font-size:14px;padding:10px 13px;min-height:44px}.refresh{padding:12px 14px;font-size:15px}}
 </style>
 </head>
 <body>
+<div class="brave" id="braveBanner" hidden>
+  <button type="button" class="brave-x" id="braveClose" aria-label="Close">&times;</button>
+  <h3 id="braveTitle"></h3>
+  <div class="brave-steps">
+    <p class="bstep" id="braveStep1"></p>
+    <a class="brave-btn" id="braveBtn" href="https://brave.com/download/" target="_blank" rel="noopener"></a>
+    <p class="bstep" id="braveStep2"></p>
+    <p class="bstep" id="braveStep3"></p>
+  </div>
+</div>
 <div class="langbar" id="langbar" role="group" aria-label="Language">
   <button type="button" class="lang active" data-lang="en">EN</button>
   <button type="button" class="lang" data-lang="es">ES</button>
@@ -107,6 +219,11 @@
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
 <p class="sub" id="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
+<div class="actrow">
+  <button type="button" class="actbtn" id="hsBtn"></button>
+  <button type="button" class="actbtn" id="myTeamsBtn"></button>
+</div>
+<p class="brave-mini" id="braveMini" hidden><a id="braveMiniLink" href="https://brave.com/download/" target="_blank" rel="noopener"></a></p>
 
 <nav class="tabs" id="tabs">
   <button type="button" class="tab active" data-tab="soccer">Soccer</button>
@@ -125,6 +242,8 @@
   <section id="panel-nfl" hidden><h2 id="h-nfl">NFL — Today</h2><div id="list-nfl"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-baseball" hidden><h2 id="h-baseball">Baseball — Today</h2><div id="list-baseball"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-hockey" hidden><h2 id="h-hockey">Hockey — Today</h2><div id="list-hockey"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-live" hidden><h2 id="h-live">Live Now</h2><div id="list-live"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="vasco-familia.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2></div><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><p class="alertsnote" id="vascoAlertsNote"></p></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div><div id="vascoNews"></div></section>
   <section id="panel-braziltv" hidden>
     <h2 id="h-braziltv">Brazil TV</h2>
     <p class="note" id="brazilNote">Tap a channel, then pick your watch door.</p>
@@ -140,6 +259,36 @@
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
+
+<nav class="dock" id="dock" aria-label="Main">
+  <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
+  <button type="button" class="dockbtn ball" id="vascoBtn" aria-label="Vasco da Gama"><img src="icon-ball-only-512.png" alt=""></button>
+  <button type="button" class="dockbtn" id="liveBtn"><span class="dot"></span><span>LIVE</span></button>
+</nav>
+
+<div class="xsheet-bg" id="xBg"></div>
+<div class="xsheet" id="hsSheet" role="dialog" aria-modal="true">
+  <button type="button" class="xclose" id="hsClose" aria-label="Close">&times;</button>
+  <h3 id="hsTitle"></h3>
+  <div class="hssteps">
+    <p class="bstep" id="hsStep1"></p>
+    <p class="bstep" id="hsStep2"></p>
+    <p class="bstep" id="hsStep3"></p>
+  </div>
+  <p class="hsnote" id="hsWhy"></p>
+  <p class="hsnote" id="hsNote"></p>
+</div>
+<div class="xsheet" id="teamsSheet" role="dialog" aria-modal="true">
+  <button type="button" class="xclose" id="teamsClose" aria-label="Close">&times;</button>
+  <h3 id="teamsTitle"></h3>
+  <input type="search" class="tsearch" id="teamSearch" autocomplete="off">
+  <div class="tsec" id="favSec"></div>
+  <div id="favList"></div>
+  <div class="tsec" id="allSec"></div>
+  <div id="allList"></div>
+  <button type="button" class="alertsbtn tpush" id="teamsPushBtn"><span id="teamsPushLabel"></span></button>
+  <p class="alertsnote" id="teamsPushNote"></p>
+</div>
 
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
@@ -169,7 +318,35 @@ en: {
   footer: "Private page for your own use. Only watch content you have the right to watch.",
   watchOnMax: "Watch on FuteMAX", watchOnMais: "Watch on FuteMais",
   sheetPlain: "These sites don’t give a direct link per game — the site opens at its live page, tap the game there.",
-  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh", chipAll: "All"
+  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh", chipAll: "All",
+  liveNow: "Live Now", emptyLive: "No games live right now",
+  nextGame: "Next Game", upcoming: "Upcoming", recentResults: "Recent Results",
+  vascoUnavailable: "Vasco schedule not available right now", vascoLoading: "Loading Vasco…",
+  homeWord: "Home", awayWord: "Away", resW: "W", resD: "D", resL: "L",
+  vascoNews: "Vasco News", newsInsiders: "Vasco insiders", newsSources: "News sources",
+  filterAll: "All", filterMarket: "Market",
+  tag_signing: "SIGNING", tag_renewal: "RENEWAL", tag_market: "MARKET", tag_exit: "EXIT", tag_injury: "INJURY", tag_match: "MATCH",
+  newsUpdated: "Updated {t}", newsLoading: "Loading live news…", newsFail: "Vasco news not available right now",
+  newsNone: "Nothing in this filter right now", newsVideos: "VascoTV · Latest videos",
+  newsTapHint: "Tap a story to read the full article at the source.",
+  relNow: "just now", relMin: "{n}m ago", relH: "{n}h ago", relDay: "{n}d ago",
+  vascoAlerts: "Turn on Vasco alerts", vascoAlertsOn: "Vasco alerts ON", vascoAlertsWorking: "Turning on…",
+  vascoAlertsAbout: "Kickoff, goals, red cards and penalties — Vasco only.",
+  vascoAlertsHint: "Open from your Home Screen icon to turn on alerts",
+  vascoAlertsUnsupported: "Alerts are not supported on this device or browser",
+  vascoAlertsDenied: "Notifications are blocked — allow them to get Vasco alerts",
+  braveTitle: "Watch with NO pop-ups", braveStep1: "Tap Download Brave (free)", braveBtn: "Download Brave",
+  braveStep2: "Open Brave", braveStep3: "Come back here in Brave and tap your game — no pop-ups",
+  braveMini: "No pop-ups: get Brave",
+  hsBtn: "📲 Add me to your Home Screen", hsTitle: "Add to Home Screen",
+  hsStep1: "Tap the Share button", hsStep2: "Tap Add to Home Screen", hsStep3: "Tap Add",
+  hsWhy: "so you get notifications and see everything in real time.",
+  hsNote: "On iPhone, notifications only work from the Home Screen icon.",
+  myTeams: "🔔 My Teams alerts", myTeamsTitle: "My Teams", teamSearch: "Search teams…",
+  favTeams: "My favorites", allTeams: "All teams today", noTeams: "Teams appear here after today's games load.",
+  turnOnNotif: "Turn on notifications", notifOn: "Notifications ON", myTeamsAbout: "Pick your teams and what to hear about. Alerts are free.",
+  alertKickoff: "Kickoff", alertGoal: "Goal", alertRedcard: "Red card", alertPenalty: "Penalty",
+  alertStart: "Start", alertScore: "Score", alertFinal: "Final"
 },
 es: {
   sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
@@ -183,7 +360,35 @@ es: {
   footer: "Página privada para tu uso personal. Mira solo contenido que tengas derecho a ver.",
   watchOnMax: "Ver en FuteMAX", watchOnMais: "Ver en FuteMais",
   sheetPlain: "Estos sitios no dan un enlace directo por partido — el sitio se abre en su página en vivo, toca el partido allí.",
-  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar", chipAll: "Todos"
+  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar", chipAll: "Todos",
+  liveNow: "En Vivo Ahora", emptyLive: "No hay partidos en vivo ahora",
+  nextGame: "Próximo Partido", upcoming: "Próximos Partidos", recentResults: "Resultados Recientes",
+  vascoUnavailable: "El calendario de Vasco no está disponible ahora", vascoLoading: "Cargando Vasco…",
+  homeWord: "Local", awayWord: "Visitante", resW: "V", resD: "E", resL: "D",
+  vascoNews: "Noticias de Vasco", newsInsiders: "Fuentes del Vasco", newsSources: "Fuentes de noticias",
+  filterAll: "Todas", filterMarket: "Mercado",
+  tag_signing: "FICHAJE", tag_renewal: "RENOVACIÓN", tag_market: "MERCADO", tag_exit: "SALIDA", tag_injury: "LESIÓN", tag_match: "PARTIDO",
+  newsUpdated: "Actualizado {t}", newsLoading: "Cargando noticias en vivo…", newsFail: "Las noticias del Vasco no están disponibles ahora",
+  newsNone: "Nada en este filtro por ahora", newsVideos: "VascoTV · Últimos videos",
+  newsTapHint: "Toca una noticia para leer el artículo completo en la fuente.",
+  relNow: "ahora", relMin: "hace {n}m", relH: "hace {n}h", relDay: "hace {n}d",
+  vascoAlerts: "Activar alertas del Vasco", vascoAlertsOn: "Alertas del Vasco activadas", vascoAlertsWorking: "Activando…",
+  vascoAlertsAbout: "Inicio del partido, goles, tarjetas rojas y penales — solo del Vasco.",
+  vascoAlertsHint: "Abre la app desde el icono de tu pantalla de inicio para activar las alertas",
+  vascoAlertsUnsupported: "Las alertas no son compatibles con este dispositivo o navegador",
+  vascoAlertsDenied: "Las notificaciones están bloqueadas — permítelas para recibir las alertas del Vasco",
+  braveTitle: "Mira sin ventanas emergentes", braveStep1: "Toca Descargar Brave (gratis)", braveBtn: "Descargar Brave",
+  braveStep2: "Abre Brave", braveStep3: "Vuelve aquí en Brave y toca tu juego — sin ventanas emergentes",
+  braveMini: "Sin ventanas emergentes: descarga Brave",
+  hsBtn: "📲 Agrégame a tu pantalla de inicio", hsTitle: "Agregar a la pantalla de inicio",
+  hsStep1: "Toca el botón Compartir", hsStep2: "Toca Agregar a pantalla de inicio", hsStep3: "Toca Agregar",
+  hsWhy: "así recibes notificaciones y ves todo en tiempo real.",
+  hsNote: "En iPhone, las notificaciones solo funcionan desde el icono de la pantalla de inicio.",
+  myTeams: "🔔 Alertas de mis equipos", myTeamsTitle: "Mis equipos", teamSearch: "Buscar equipos…",
+  favTeams: "Mis favoritos", allTeams: "Todos los equipos de hoy", noTeams: "Los equipos aparecen aquí cuando cargan los partidos de hoy.",
+  turnOnNotif: "Activar notificaciones", notifOn: "Notificaciones activadas", myTeamsAbout: "Elige tus equipos y qué quieres saber. Las alertas son gratis.",
+  alertKickoff: "Inicio", alertGoal: "Gol", alertRedcard: "Tarjeta roja", alertPenalty: "Penal",
+  alertStart: "Inicio", alertScore: "Anotación", alertFinal: "Final"
 },
 pt: {
   sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
@@ -197,7 +402,35 @@ pt: {
   footer: "Página privada para seu uso pessoal. Assista apenas ao conteúdo que você tem o direito de assistir.",
   watchOnMax: "Assistir no FuteMAX", watchOnMais: "Assistir no FuteMais",
   sheetPlain: "Esses sites não dão um link direto por jogo — o site abre na página ao vivo, toque no jogo lá.",
-  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar", chipAll: "Todos"
+  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar", chipAll: "Todos",
+  liveNow: "Ao Vivo Agora", emptyLive: "Nenhum jogo ao vivo agora",
+  nextGame: "Próximo Jogo", upcoming: "Próximos Jogos", recentResults: "Resultados Recentes",
+  vascoUnavailable: "A agenda do Vasco não está disponível agora", vascoLoading: "Carregando o Vasco…",
+  homeWord: "Casa", awayWord: "Fora", resW: "V", resD: "E", resL: "D",
+  vascoNews: "Notícias do Vasco", newsInsiders: "Setoristas do Vasco", newsSources: "Fontes de notícias",
+  filterAll: "Todas", filterMarket: "Mercado",
+  tag_signing: "CONTRATAÇÃO", tag_renewal: "RENOVAÇÃO", tag_market: "MERCADO", tag_exit: "SAÍDA", tag_injury: "LESÃO", tag_match: "JOGO",
+  newsUpdated: "Atualizado {t}", newsLoading: "Carregando notícias ao vivo…", newsFail: "As notícias do Vasco não estão disponíveis agora",
+  newsNone: "Nada neste filtro por enquanto", newsVideos: "VascoTV · Últimos vídeos",
+  newsTapHint: "Toque numa notícia para ler a matéria completa na fonte.",
+  relNow: "agora", relMin: "há {n} min", relH: "há {n}h", relDay: "há {n}d",
+  vascoAlerts: "Ativar alertas do Vasco", vascoAlertsOn: "Alertas do Vasco ativadas", vascoAlertsWorking: "Ativando…",
+  vascoAlertsAbout: "Início do jogo, gols, cartões vermelhos e pênaltis — só do Vasco.",
+  vascoAlertsHint: "Abra pelo ícone da sua tela inicial para ativar os alertas",
+  vascoAlertsUnsupported: "Os alertas não são compatíveis com este aparelho ou navegador",
+  vascoAlertsDenied: "As notificações estão bloqueadas — permita para receber os alertas do Vasco",
+  braveTitle: "Assista SEM pop-ups", braveStep1: "Toque em Baixar o Brave (grátis)", braveBtn: "Baixar o Brave",
+  braveStep2: "Abra o Brave", braveStep3: "Volte aqui no Brave e toque no seu jogo — sem pop-ups",
+  braveMini: "Sem pop-ups: baixe o Brave",
+  hsBtn: "📲 Me adicione à sua tela inicial", hsTitle: "Adicionar à tela inicial",
+  hsStep1: "Toque no botão Compartilhar", hsStep2: "Toque em Adicionar à Tela Inicial", hsStep3: "Toque em Adicionar",
+  hsWhy: "assim você recebe notificações e vê tudo em tempo real.",
+  hsNote: "No iPhone, as notificações só funcionam pelo ícone da tela inicial.",
+  myTeams: "🔔 Alertas dos meus times", myTeamsTitle: "Meus times", teamSearch: "Buscar times…",
+  favTeams: "Meus favoritos", allTeams: "Todos os times de hoje", noTeams: "Os times aparecem aqui quando os jogos de hoje carregarem.",
+  turnOnNotif: "Ativar notificações", notifOn: "Notificações ativadas", myTeamsAbout: "Escolha seus times e o que quer saber. Os alertas são grátis.",
+  alertKickoff: "Início", alertGoal: "Gol", alertRedcard: "Cartão vermelho", alertPenalty: "Pênalti",
+  alertStart: "Início", alertScore: "Pontos", alertFinal: "Final"
 }
 };
 var LOCALES = { en: "en-US", es: "es-ES", pt: "pt-BR" };
@@ -455,6 +688,7 @@ function loadCategory(cat){
     loaded[cat] = true;
     cache[cat] = { games: games, failed: ok === 0 };
     renderList(cat, games, ok === 0);
+    renderLive();
     lastUpdated = new Date();
     renderUpdated();
   });
@@ -476,6 +710,7 @@ function refreshNow(){
     renderUpdated();
     btn.disabled = false;
     btn.textContent = "⟳ " + T("refresh");
+    if (currentView === "vasco") { loadVasco(); loadVascoNews(); }
   }
   loadAll().then(done, done);
 }
@@ -499,11 +734,7 @@ document.getElementById("tabs").addEventListener("click", function(e){
   var btn = e.target.closest ? e.target.closest(".tab") : null;
   if (!btn) return;
   activeTab = btn.getAttribute("data-tab");
-  var tabs = document.querySelectorAll(".tab");
-  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === btn);
-  ["soccer","ufc","nba","nfl","baseball","hockey","braziltv"].forEach(function(t){
-    document.getElementById("panel-" + t).hidden = (t !== activeTab);
-  });
+  showView(activeTab);
 });
 /* Detail sheet */
 var sheet = document.getElementById("sheet"), sheetBg = document.getElementById("sheetBg");
@@ -554,6 +785,7 @@ function applyLanguage(){
   document.getElementById("h-baseball").textContent = T("hBaseball");
   document.getElementById("h-hockey").textContent = T("hHockey");
   document.getElementById("h-braziltv").textContent = T("hBrazilTv");
+  document.getElementById("h-live").textContent = T("liveNow");
   document.getElementById("brazilNote").textContent = T("brazilNote");
   document.getElementById("h-doors").textContent = T("watchDoors");
   var notes = document.querySelectorAll(".door-note");
@@ -563,6 +795,28 @@ function applyLanguage(){
   document.getElementById("watchMais").textContent = T("watchOnMais");
   document.getElementById("sheetPlain").textContent = T("sheetPlain");
   document.getElementById("sheetClose").setAttribute("aria-label", T("close"));
+  document.getElementById("braveTitle").textContent = T("braveTitle");
+  document.getElementById("braveStep1").textContent = T("braveStep1");
+  document.getElementById("braveBtn").textContent = T("braveBtn");
+  document.getElementById("braveStep2").textContent = T("braveStep2");
+  document.getElementById("braveStep3").textContent = T("braveStep3");
+  document.getElementById("braveMiniLink").textContent = T("braveMini");
+  document.getElementById("braveClose").setAttribute("aria-label", T("close"));
+  document.getElementById("hsBtn").textContent = T("hsBtn");
+  document.getElementById("myTeamsBtn").textContent = T("myTeams");
+  document.getElementById("hsTitle").textContent = T("hsTitle");
+  document.getElementById("hsStep1").textContent = T("hsStep1");
+  document.getElementById("hsStep2").textContent = T("hsStep2");
+  document.getElementById("hsStep3").textContent = T("hsStep3");
+  document.getElementById("hsWhy").textContent = T("hsWhy");
+  document.getElementById("hsNote").textContent = T("hsNote");
+  document.getElementById("hsClose").setAttribute("aria-label", T("close"));
+  document.getElementById("teamsTitle").textContent = T("myTeamsTitle");
+  document.getElementById("teamSearch").setAttribute("placeholder", T("teamSearch"));
+  document.getElementById("favSec").textContent = T("favTeams");
+  document.getElementById("allSec").textContent = T("allTeams");
+  document.getElementById("teamsClose").setAttribute("aria-label", T("close"));
+  if (typeof renderMyTeamsBtn === "function") renderMyTeamsBtn();
   var langs = document.querySelectorAll(".lang");
   for (var k = 0; k < langs.length; k++) langs[k].classList.toggle("active", langs[k].getAttribute("data-lang") === lang);
   Object.keys(CATEGORIES).forEach(function(cat){
@@ -573,6 +827,10 @@ function applyLanguage(){
       box.appendChild(el("div", "msg", cat === "ufc" ? T("loadingEvents") : T("loadingGames")));
     }
   });
+  renderLive();
+  if (VASCO.data || VASCO.failed) renderVasco();
+  if (typeof renderVascoNews === "function") renderVascoNews();
+  if (typeof renderPushBtn === "function") renderPushBtn();
   renderUpdated();
   if (lastSheetGame && sheet.classList.contains("open")) openSheet(lastSheetGame);
 }
@@ -588,9 +846,684 @@ document.getElementById("langbar").addEventListener("click", function(e){
   setLang(btn.getAttribute("data-lang"));
 });
 
+/* ---------- LIVE view + VASCO view ---------- */
+var currentView = "soccer";
+var VASCO = { team: null, teamPromise: null, data: null, failed: false };
+var VIEW_NAMES = ["soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco"];
+function showView(v){
+  currentView = v;
+  VIEW_NAMES.forEach(function(t){
+    var p = document.getElementById("panel-" + t);
+    if (p) p.hidden = (t !== v);
+  });
+  document.getElementById("liveBtn").classList.toggle("active", v === "live");
+  document.getElementById("vascoBtn").classList.toggle("active", v === "vasco");
+  document.getElementById("homeBtn").classList.toggle("active", v !== "live" && v !== "vasco");
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle("active", tabs[i].getAttribute("data-tab") === activeTab);
+  }
+}
+function renderLive(){
+  var box = document.getElementById("list-live");
+  if (!box) return;
+  box.innerHTML = "";
+  var games = [];
+  Object.keys(CATEGORIES).forEach(function(cat){
+    if (cache[cat] && !cache[cat].failed) games = games.concat(cache[cat].games);
+  });
+  games = games.filter(function(g){ return g.state === "in"; });
+  games.sort(function(a,b){
+    var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
+    return ta - tb;
+  });
+  if (!games.length) { box.appendChild(el("div", "msg", T("emptyLive"))); return; }
+  games.forEach(function(g){ box.appendChild(buildCard(g)); });
+}
+document.getElementById("liveBtn").addEventListener("click", function(){
+  if (currentView === "live") showView(activeTab);
+  else { showView("live"); renderLive(); }
+});
+document.getElementById("homeBtn").addEventListener("click", function(){
+  showView(activeTab);
+});
+function fetchJson(url){
+  return fetch(url).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+}
+function vascoFallbackShield(){
+  var sh = el("span", "shield vshield", "VAS");
+  sh.style.background = "#f5f5f5";
+  sh.style.color = "#000";
+  return sh;
+}
+function setVascoCrest(){
+  var slot = document.getElementById("vascoCrest");
+  if (!slot) return;
+  slot.innerHTML = "";
+  if (VASCO.team && VASCO.team.logo) {
+    var img = document.createElement("img");
+    img.className = "vcrest";
+    img.src = VASCO.team.logo;
+    img.alt = "";
+    img.addEventListener("error", function(){
+      slot.innerHTML = "";
+      slot.appendChild(vascoFallbackShield());
+    });
+    slot.appendChild(img);
+  } else {
+    slot.appendChild(vascoFallbackShield());
+  }
+}
+function loadVascoTeam(){
+  if (VASCO.team) return Promise.resolve(VASCO.team);
+  if (VASCO.teamPromise) return VASCO.teamPromise;
+  VASCO.teamPromise = fetchJson(API + "soccer/bra.1/teams").then(function(d){
+    var found = null;
+    (d.sports || []).forEach(function(s){
+      (s.leagues || []).forEach(function(l){
+        (l.teams || []).forEach(function(t){
+          var tm = t.team || {};
+          if (!found && (tm.displayName === "Vasco da Gama" || tm.name === "Vasco da Gama")) {
+            found = {
+              id: String(tm.id || ""),
+              name: tm.displayName || tm.name || "Vasco da Gama",
+              logo: (tm.logos && tm.logos[0] && tm.logos[0].href) || tm.logo || "",
+              color: tm.color || "",
+              abbr: (tm.abbreviation || "VAS").toUpperCase()
+            };
+          }
+        });
+      });
+    });
+    VASCO.team = found;
+    setVascoCrest();
+    return found;
+  }).catch(function(){ return null; });
+  return VASCO.teamPromise;
+}
+function parseVascoEvent(ev){
+  if (!VASCO.team) return null;
+  var comp = (ev.competitions && ev.competitions[0]) || {};
+  var st = (ev.status && ev.status.type) || (comp.status && comp.status.type) || {};
+  var cs = (comp.competitors || []).slice().sort(function(a,b){
+    if (a.homeAway === b.homeAway) return 0;
+    return a.homeAway === "home" ? -1 : 1;
+  });
+  var rows = [], vRow = null, oRow = null;
+  cs.forEach(function(c){
+    var t = c.team || {};
+    var raw = c.score, score = null;
+    if (raw != null) {
+      if (typeof raw === "object") {
+        if (raw.displayValue != null && raw.displayValue !== "") score = String(raw.displayValue);
+        else if (raw.value != null) score = String(Math.round(raw.value));
+      } else if (raw !== "") score = String(raw);
+    }
+    var row = {
+      name: competitorName(c),
+      score: score,
+      logo: t.logo || (t.logos && t.logos[0] && t.logos[0].href) || "",
+      color: t.color || "",
+      abbr: (t.abbreviation || "").toUpperCase(),
+      homeAway: c.homeAway || ""
+    };
+    rows.push(row);
+    if (String(t.id) === String(VASCO.team.id)) vRow = row; else oRow = row;
+  });
+  if (!vRow || !oRow) return null;
+  var league = "";
+  if (ev.league) league = ev.league.slug === "bra.1" ? "Campeonato Brasileiro" : (ev.league.name || "");
+  var resKey = null;
+  if (st.state === "post" && vRow.score != null && oRow.score != null) {
+    var vs = parseFloat(vRow.score), os = parseFloat(oRow.score);
+    if (!isNaN(vs) && !isNaN(os)) resKey = vs > os ? "resW" : (vs < os ? "resL" : "resD");
+  }
+  return {
+    id: String(ev.id || ev.name || ""),
+    title: ev.name || "",
+    rows: rows,
+    league: league,
+    leagueSlug: (ev.league && ev.league.slug) || "",
+    date: ev.date ? new Date(ev.date) : null,
+    state: st.state || "pre",
+    detail: st.detail || "",
+    shortDetail: st.shortDetail || "",
+    displayClock: "",
+    vascoHome: vRow.homeAway === "home",
+    resKey: resKey
+  };
+}
+function vascoCard(g){
+  var card = buildCard(g);
+  var meta = card.querySelector(".meta");
+  if (meta && g.date && !isNaN(g.date.getTime())) {
+    var ds = g.date.toLocaleDateString(locale(), { weekday:"short", month:"short", day:"numeric" });
+    meta.insertBefore(document.createTextNode(ds + " · "), meta.firstChild);
+    meta.appendChild(document.createTextNode(" · " + (g.vascoHome ? T("homeWord") : T("awayWord"))));
+  }
+  if (g.resKey) {
+    var lg = card.querySelector(".league");
+    if (lg) lg.appendChild(el("span", "res " + g.resKey, T(g.resKey)));
+  }
+  return card;
+}
+function renderVasco(){
+  var body = document.getElementById("vascoBody");
+  if (!body) return;
+  body.innerHTML = "";
+  if (VASCO.failed || !VASCO.data || !VASCO.data.length) {
+    body.appendChild(el("div", "msg", T("vascoUnavailable")));
+    return;
+  }
+  var upcoming = VASCO.data.filter(function(g){ return g.state === "pre" || g.state === "in"; })
+    .sort(function(a,b){ return (a.date ? a.date.getTime() : 0) - (b.date ? b.date.getTime() : 0); });
+  var results = VASCO.data.filter(function(g){ return g.state === "post"; })
+    .sort(function(a,b){ return (b.date ? b.date.getTime() : 0) - (a.date ? a.date.getTime() : 0); });
+  if (upcoming.length) {
+    body.appendChild(el("h2", null, T("nextGame")));
+    body.appendChild(vascoCard(upcoming[0]));
+    if (upcoming.length > 1) {
+      body.appendChild(el("h2", null, T("upcoming")));
+      upcoming.slice(1).forEach(function(g){ body.appendChild(vascoCard(g)); });
+    }
+  }
+  if (results.length) {
+    body.appendChild(el("h2", null, T("recentResults")));
+    results.forEach(function(g){ body.appendChild(vascoCard(g)); });
+  }
+}
+function loadVasco(){
+  var body = document.getElementById("vascoBody");
+  if (body) { body.innerHTML = ""; body.appendChild(el("div", "msg", T("vascoLoading"))); }
+  loadVascoTeam().then(function(team){
+    if (!team || !team.id) throw new Error("vasco team not found");
+    return fetchJson(API + "soccer/bra.1/teams/" + team.id + "/schedule");
+  }).then(function(d){
+    VASCO.data = (d.events || []).map(parseVascoEvent).filter(function(g){ return !!g; });
+    VASCO.failed = false;
+    renderVasco();
+  }).catch(function(){
+    VASCO.data = null;
+    VASCO.failed = true;
+    renderVasco();
+  });
+}
+/* ---------- VASCO NEWS — mirrored from Coach Pro (same feeds, same fetch path) ---------- */
+var NEWS_FEEDS = [
+  { id:"vasconoticias", name:"VASCO NOTÍCIAS", color:"#7BC47F", url:"https://vasconoticias.com.br/feed" },
+  { id:"supervasco", name:"SUPERVASCO", color:"#4FC3F7", url:"https://supervasco.com/feed" },
+  { id:"vasconet", name:"VASCONET", color:"#FFB74D", url:"https://vasconet.com.br/feed" }
+];
+var NEWS_YT_FEED = { id:"vascotv", name:"VascoTV", color:"#FF3B30", url:"https://www.youtube.com/feeds/videos.xml?channel_id=UCZD5qcen7lbLPFTjfvdLFcw" };
+var NEWS_DOORS = [
+  { name:"GE GLOBO", color:"#E0001E", url:"https://ge.globo.com/futebol/times/vasco/" },
+  { name:"NETVASCO", color:"#FFC107", url:"https://www.netvasco.com.br" },
+  { name:"SUPERVASCO", color:"#4FC3F7", url:"https://www.supervasco.com" },
+  { name:"VASCO NOTÍCIAS", color:"#7BC47F", url:"https://vasconoticias.com.br" },
+  { name:"VASCONET", color:"#FFB74D", url:"https://vasconet.com.br" },
+  { name:"VASCO OFICIAL", color:"#FFFFFF", url:"https://vasco.com.br" }
+];
+var X_SVG = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>';
+var NEWS_SOCIAL = [
+  { label:"Instagram", cls:"sb-ig", url:"https://www.instagram.com/vascodagama", svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff" stroke="none"/></svg>' },
+  { label:"TikTok", cls:"sb-tt", url:"https://www.tiktok.com/@vasco", svg:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3h3.1z"/></svg>' },
+  { label:"Facebook", cls:"sb-fb", url:"https://www.facebook.com/vascodagama", svg:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.6l.5-3.5H13V9c0-.6.4-1 1-1z"/></svg>' },
+  { label:"VascoTV", cls:"sb-yt", url:"https://www.youtube.com/@vascodagama2108", svg:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3z"/></svg>' },
+  { label:"X", cls:"sb-x", url:"https://x.com/vascodagama", svg:X_SVG },
+  { label:"Vasco Oficial", cls:"sb-of", url:"https://vasco.com.br", svg:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg>' }
+];
+var NEWS_INSIDERS = [
+  { name:"Venê Casagrande", url:"https://x.com/venecasagrande" },
+  { name:"ge Vasco", url:"https://x.com/ge_vasco" },
+  { name:"João Guerra", url:"https://x.com/joaoguerrac" },
+  { name:"Colina 1927", url:"https://x.com/Colina_1927" },
+  { name:"Pedro Cobalea", url:"https://x.com/pedrocobalea_" },
+  { name:"NewsColina", url:"https://x.com/newscolina" }
+];
+var NEWS_TAG_RULES = [
+  ["signing", /\b(contrata|contratação|contratações|reforço|reforços|assina|assinou|assinatura|anuncia|anunciou|oficializa|oficializou|acerta|acertou|acertado|contratado|contratada)\b/i],
+  ["renewal", /\b(renova|renovação|renovações|renovou|renovado|estende|estendeu|prorroga|prorrogou)\b/i],
+  ["market", /\b(mercado|negocia|negociação|negociações|negociando|proposta|propostas|sonda|sondagem|sondou|interesse|interessado|monitora|monitorando|alvo|oferece|ofereceu|empréstimo|emprestado)\b/i],
+  ["exit", /\b(demite|demissão|demitido|demitida|deixa o|deixou o|sai do|saiu do|saída|rescinde|rescindiu|rescisão|dispensa|dispensado|exonerado)\b/i],
+  ["injury", /\b(lesão|lesões|lesionado|lesionada|desfalque|desfalques|contundido|contundida|vetado|vetada)\b/i],
+  ["match", /\b(jogo|jogos|partida|partidas|escalação|escalado|escalada|enfrenta|enfrentou|vence|venceu|derrota|derrotado|empata|empatou|goleia|goleou|classificado|classificação)\b/i]
+];
+var NEWS = { items: [], vids: [], filter: "all", updated: 0, loading: false, tried: false };
+function newsEsc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function newsNormTitle(t){ return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+function newsTagFor(title){ var t = " " + (title || "").toLowerCase() + " "; for (var i = 0; i < NEWS_TAG_RULES.length; i++) { if (NEWS_TAG_RULES[i][1].test(t)) return NEWS_TAG_RULES[i][0]; } return ""; }
+function newsChildText(elm, tag){ var n = elm.getElementsByTagName(tag); return n && n.length ? (n[0].textContent || "").trim() : ""; }
+function parseFeedXml(xmlText, feed){
+  var doc;
+  try { doc = new DOMParser().parseFromString(xmlText, "text/xml"); } catch (e) { return []; }
+  if (!doc || doc.getElementsByTagName("parsererror").length) return [];
+  var out = [], i, j;
+  var items = doc.getElementsByTagName("item");
+  if (items.length) {
+    for (i = 0; i < items.length; i++) {
+      var it = items[i];
+      var title = newsChildText(it, "title"), link = newsChildText(it, "link");
+      var d = newsChildText(it, "pubDate") || newsChildText(it, "dc:date");
+      if (title && link) out.push({ title: title.replace(/\s+/g, " "), link: link, ts: Date.parse(d) || 0, source: feed.name, color: feed.color, sid: feed.id });
+    }
+    return out;
+  }
+  var entries = doc.getElementsByTagName("entry");
+  for (i = 0; i < entries.length; i++) {
+    var en = entries[i];
+    var etitle = newsChildText(en, "title"), elink = "";
+    var links = en.getElementsByTagName("link");
+    for (j = 0; j < links.length; j++) { var rel = links[j].getAttribute("rel"); if (!rel || rel === "alternate") { elink = links[j].getAttribute("href") || ""; if (elink) break; } }
+    var ed = newsChildText(en, "published") || newsChildText(en, "updated");
+    if (etitle && elink) out.push({ title: etitle.replace(/\s+/g, " "), link: elink, ts: Date.parse(ed) || 0, source: feed.name, color: feed.color, sid: feed.id });
+  }
+  return out;
+}
+function mergeNewsItems(lists){
+  var seen = {}, out = [];
+  lists.forEach(function(list){
+    (list || []).forEach(function(it){
+      var k = newsNormTitle(it.title);
+      if (!k || seen[k]) return;
+      seen[k] = true;
+      out.push({ title: it.title, link: it.link, ts: it.ts || 0, source: it.source, color: it.color, sid: it.sid, tag: newsTagFor(it.title) });
+    });
+  });
+  out.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+  return out.slice(0, 30);
+}
+function newsRelTime(ts){
+  if (!ts) return "";
+  var s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (s < 90) return T("relNow");
+  var m = Math.floor(s / 60); if (m < 60) return T("relMin").replace("{n}", m);
+  var h = Math.floor(m / 60); if (h < 24) return T("relH").replace("{n}", h);
+  return T("relDay").replace("{n}", Math.floor(h / 24));
+}
+function newsFetchItems(feed){
+  return fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(feed.url), { cache: "no-store" })
+    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+    .then(function(txt){
+      var items = parseFeedXml(txt, feed);
+      if (items.length) return items;
+      throw new Error("empty feed");
+    })
+    .catch(function(){
+      return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed.url))
+        .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function(j){
+          if (j && j.status === "ok" && Array.isArray(j.items)) {
+            return j.items.filter(function(i){ return i.title && i.link; }).map(function(i){
+              return { title: i.title, link: i.link, ts: Date.parse((i.pubDate || "").replace(" ", "T") + "Z") || Date.parse(i.pubDate) || 0, source: feed.name, color: feed.color, sid: feed.id };
+            });
+          }
+          return [];
+        })
+        .catch(function(){ return []; });
+    });
+}
+function loadVascoNews(){
+  if (NEWS.loading) return;
+  NEWS.loading = true;
+  renderVascoNews();
+  var jobs = NEWS_FEEDS.map(function(f){ return newsFetchItems(f); });
+  jobs.push(newsFetchItems(NEWS_YT_FEED));
+  Promise.all(jobs).then(function(lists){
+    var vids = lists.pop() || [];
+    NEWS.items = mergeNewsItems(lists);
+    NEWS.vids = vids.slice().sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); }).slice(0, 4);
+    NEWS.updated = Date.now();
+    NEWS.tried = true;
+    NEWS.loading = false;
+    try { localStorage.setItem("cpw-news-cache", JSON.stringify({ ts: NEWS.updated, items: NEWS.items, vids: NEWS.vids })); } catch (e) {}
+    renderVascoNews();
+  });
+}
+function openVascoNews(){
+  if (!NEWS.items.length) {
+    try {
+      var c = JSON.parse(localStorage.getItem("cpw-news-cache") || "null");
+      if (c && c.items && c.items.length) { NEWS.items = c.items; NEWS.vids = c.vids || []; NEWS.updated = c.ts || 0; NEWS.tried = true; }
+    } catch (e) {}
+  }
+  renderVascoNews();
+  if (!NEWS.updated || Date.now() - NEWS.updated > 10 * 60 * 1000) loadVascoNews();
+}
+function renderVascoNews(){
+  var box = document.getElementById("vascoNews");
+  if (!box) return;
+  var h = "";
+  h += '<h2>' + newsEsc(T("vascoNews")) + '</h2>';
+  h += '<div class="socialrow">' + NEWS_SOCIAL.map(function(s){
+    return '<a class="socialdoor" href="' + s.url + '" target="_blank" rel="noopener"><span class="socialball ' + s.cls + '">' + s.svg + '</span><span>' + newsEsc(s.label) + '</span></a>';
+  }).join("") + '</div>';
+  h += '<div class="newssec">' + newsEsc(T("newsInsiders")) + '</div>';
+  h += '<div class="insidrow">' + NEWS_INSIDERS.map(function(p){
+    return '<a class="insider" href="' + p.url + '" target="_blank" rel="noopener">' + X_SVG + newsEsc(p.name) + '</a>';
+  }).join("") + '</div>';
+  var present = [];
+  NEWS.items.forEach(function(i){ if (present.indexOf(i.sid) < 0) present.push(i.sid); });
+  h += '<div class="newschips">';
+  h += '<button type="button" class="nchip' + (NEWS.filter === "all" ? " on" : "") + '" data-f="all">' + newsEsc(T("filterAll")) + '</button>';
+  NEWS_FEEDS.forEach(function(f){
+    if (present.indexOf(f.id) >= 0) h += '<button type="button" class="nchip' + (NEWS.filter === f.id ? " on" : "") + '" data-f="' + f.id + '">' + newsEsc(f.name) + '</button>';
+  });
+  h += '<button type="button" class="nchip' + (NEWS.filter === "mercado" ? " on" : "") + '" data-f="mercado">' + newsEsc(T("filterMarket")) + '</button>';
+  h += '</div>';
+  h += '<div class="newsmeta"><span class="nupd">' + (NEWS.loading ? newsEsc(T("newsLoading")) : (NEWS.updated ? newsEsc(T("newsUpdated").replace("{t}", new Date(NEWS.updated).toLocaleTimeString(locale(), { hour:"2-digit", minute:"2-digit" }))) : "")) + '</span></div>';
+  if (!NEWS.items.length) {
+    if (NEWS.tried && !NEWS.loading) h += '<div class="newsstatus">' + newsEsc(T("newsFail")) + '</div>';
+    else h += '<div class="newsstatus">' + newsEsc(T("newsLoading")) + '</div>';
+  } else {
+    var items = NEWS.items.filter(function(it){
+      return NEWS.filter === "all" ? true : (NEWS.filter === "mercado" ? ["market","signing","renewal"].indexOf(it.tag) >= 0 : it.sid === NEWS.filter);
+    });
+    if (items.length) {
+      h += items.map(function(it){
+        return '<a class="ncard" href="' + newsEsc(it.link) + '" target="_blank" rel="noopener">' +
+          '<span class="ncard-top"><span class="ndot" style="background:' + it.color + '"></span><span class="ncard-src">' + newsEsc(it.source) + '</span><span class="ncard-time">' + newsEsc(newsRelTime(it.ts)) + '</span></span>' +
+          (it.tag ? '<span class="ntag ntag-' + it.tag + '">' + newsEsc(T("tag_" + it.tag)) + '</span>' : '') +
+          '<h3>' + newsEsc(it.title) + '</h3></a>';
+      }).join("");
+      h += '<p class="newstap">' + newsEsc(T("newsTapHint")) + '</p>';
+    } else {
+      h += '<div class="newsstatus">' + newsEsc(T("newsNone")) + '</div>';
+    }
+  }
+  if (NEWS.vids.length) {
+    h += '<div class="newssec">' + newsEsc(T("newsVideos")) + '</div>';
+    h += NEWS.vids.map(function(v){
+      return '<a class="vidcard" href="' + newsEsc(v.link) + '" target="_blank" rel="noopener"><span class="vplay">▶</span><span class="vtxt"><h4>' + newsEsc(v.title) + '</h4><span class="vdate">' + newsEsc(newsRelTime(v.ts)) + '</span></span></a>';
+    }).join("");
+  }
+  h += '<div class="newssec">' + newsEsc(T("newsSources")) + '</div>';
+  h += '<div class="doorchips">' + NEWS_DOORS.map(function(d){
+    return '<a class="nchip" href="' + d.url + '" target="_blank" rel="noopener"><span class="ndot" style="background:' + d.color + '"></span>' + newsEsc(d.name) + '</a>';
+  }).join("") + '</div>';
+  box.innerHTML = h;
+  var chips = box.querySelectorAll(".newschips .nchip");
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].addEventListener("click", function(){
+      NEWS.filter = this.getAttribute("data-f") || "all";
+      renderVascoNews();
+    });
+  }
+}
+
+/* ---------- VASCO PUSH ALERTS — same free Web Push system as Coach Pro ---------- */
+var VAPID_PUBLIC = "BMoLguC3D5f_3MFztZE7fX8ErBm30HwPGGrOjhdzcgS_oAnMcqTVfwOD1uKg9XsRts933g-OCKeC3dX3cgYoh2M";
+var PUSH_SENDER_URL = "https://kwqtkzcmszpmjwphlwnt.supabase.co/functions/v1/send-push";
+var VASCO_TEAM_NAME = "Vasco da Gama";
+var VASCO_ALERT_TYPES = ["kickoff", "goal", "redcard", "penalty"];
+function vascoFollowsPayload(){
+  return { follows: [VASCO_TEAM_NAME], followsDetail: [{ team: VASCO_TEAM_NAME, alerts: VASCO_ALERT_TYPES.slice() }] };
+}
+function urlB64ToUint8(b64){
+  var pad = "=".repeat((4 - b64.length % 4) % 4);
+  var raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+  var out = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function pushSupported(){ return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window); }
+function isIOSDevice(){ return /iphone|ipad|ipod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1); }
+function isStandaloneMode(){ return window.navigator.standalone === true || !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); }
+var pushState = "off";
+function renderPushBtn(){
+  var btn = document.getElementById("vascoAlertsBtn"), note = document.getElementById("vascoAlertsNote"), lbl = document.getElementById("vascoAlertsLabel");
+  if (!btn || !note || !lbl) return;
+  btn.classList.toggle("on", pushState === "on");
+  btn.disabled = (pushState === "working");
+  lbl.textContent = pushState === "on" ? T("vascoAlertsOn") : (pushState === "working" ? T("vascoAlertsWorking") : T("vascoAlerts"));
+  var noteKey = "vascoAlertsAbout";
+  if (pushState === "hint") noteKey = "vascoAlertsHint";
+  else if (pushState === "unsupported") noteKey = "vascoAlertsUnsupported";
+  else if (pushState === "denied") noteKey = "vascoAlertsDenied";
+  note.textContent = T(noteKey);
+  if (typeof renderMyTeamsBtn === "function") renderMyTeamsBtn();
+}
+function registerPushSW(){
+  if (!("serviceWorker" in navigator)) return Promise.reject(new Error("no serviceWorker"));
+  return navigator.serviceWorker.register("sw.js");
+}
+function postPushSubscription(sub){
+  try { localStorage.setItem("cpw-push-sub", JSON.stringify(sub)); localStorage.setItem("cpw-push-on", "1"); } catch (e) {}
+  var body = { subscription: sub };
+  var fp = (typeof myTeamsPayload === "function") ? myTeamsPayload() : vascoFollowsPayload();
+  body.follows = fp.follows;
+  body.followsDetail = fp.followsDetail;
+  fetch(PUSH_SENDER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(function(){});
+}
+function checkPushState(){
+  if (isIOSDevice() && !isStandaloneMode()) { pushState = "hint"; renderPushBtn(); return; }
+  if (!pushSupported()) { pushState = "unsupported"; renderPushBtn(); return; }
+  registerPushSW().then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+    return reg.pushManager.getSubscription();
+  }).then(function(sub){
+    if (sub && Notification.permission === "granted") {
+      pushState = "on";
+      try { localStorage.setItem("cpw-push-sub", JSON.stringify(sub)); localStorage.setItem("cpw-push-on", "1"); } catch (e) {}
+    } else {
+      pushState = (Notification.permission === "denied") ? "denied" : "off";
+    }
+    renderPushBtn();
+  }).catch(function(){ renderPushBtn(); });
+}
+function enableVascoAlerts(){
+  if (pushState === "on" || pushState === "working") return;
+  if (isIOSDevice() && !isStandaloneMode()) { pushState = "hint"; renderPushBtn(); return; }
+  if (!pushSupported()) { pushState = "unsupported"; renderPushBtn(); return; }
+  pushState = "working";
+  renderPushBtn();
+  registerPushSW().then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+    return Notification.requestPermission().then(function(perm){
+      if (perm !== "granted") {
+        pushState = (perm === "denied") ? "denied" : "off";
+        renderPushBtn();
+        return null;
+      }
+      return reg.pushManager.getSubscription().then(function(sub){
+        if (sub) return sub;
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8(VAPID_PUBLIC) });
+      });
+    });
+  }).then(function(sub){
+    if (!sub) return;
+    pushState = "on";
+    renderPushBtn();
+    postPushSubscription(sub);
+  }).catch(function(){
+    pushState = "off";
+    renderPushBtn();
+  });
+}
+document.getElementById("vascoAlertsBtn").addEventListener("click", enableVascoAlerts);
+renderPushBtn();
+checkPushState();
+
+/* ---------- BRAVE STEP CARD ---------- */
+var braveBannerEl = document.getElementById("braveBanner");
+var braveMiniEl = document.getElementById("braveMini");
+function braveIsOff(){ try { return !!localStorage.getItem("cpw-brave-banner-off"); } catch (e) { return false; } }
+function renderBraveBanner(){
+  var off = braveIsOff();
+  braveBannerEl.hidden = off;
+  braveMiniEl.hidden = !off;
+}
+document.getElementById("braveClose").addEventListener("click", function(){
+  try { localStorage.setItem("cpw-brave-banner-off", "1"); } catch (e) {}
+  renderBraveBanner();
+});
+renderBraveBanner();
+
+/* ---------- ADD TO HOME SCREEN ---------- */
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstallPrompt = e; });
+var xBg = document.getElementById("xBg");
+function openXSheet(id){
+  closeXSheets();
+  document.getElementById(id).classList.add("open");
+  xBg.classList.add("open");
+}
+function closeXSheets(){
+  var ss = document.querySelectorAll(".xsheet");
+  for (var i = 0; i < ss.length; i++) ss[i].classList.remove("open");
+  xBg.classList.remove("open");
+}
+xBg.addEventListener("click", closeXSheets);
+document.getElementById("hsClose").addEventListener("click", closeXSheets);
+document.getElementById("teamsClose").addEventListener("click", closeXSheets);
+document.getElementById("hsBtn").addEventListener("click", function(){
+  if (deferredInstallPrompt) {
+    var p = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    p.prompt();
+    if (p.userChoice) p.userChoice.then(function(){}, function(){});
+  } else {
+    openXSheet("hsSheet");
+  }
+});
+
+/* ---------- MY TEAMS ALERTS ---------- */
+var SOCCER_ALERTS = ["kickoff", "goal", "redcard", "penalty"];
+var OTHER_ALERTS = ["start", "score", "final"];
+var ALERT_LABEL_KEYS = { kickoff: "alertKickoff", goal: "alertGoal", redcard: "alertRedcard", penalty: "alertPenalty", start: "alertStart", score: "alertScore", final: "alertFinal" };
+var SPORT_TAB_KEYS = { soccer: "tabSoccer", nba: "tabNba", nfl: "tabNfl", baseball: "tabBaseball", hockey: "tabHockey" };
+function favsSave(f){ try { localStorage.setItem("cpw-favs", JSON.stringify(f)); } catch (e) {} }
+function favsLoad(){
+  var f = null;
+  try { f = JSON.parse(localStorage.getItem("cpw-favs") || "null"); } catch (e) {}
+  if (!f || typeof f !== "object") {
+    f = {};
+    f[VASCO_TEAM_NAME] = { sport: "soccer", alerts: SOCCER_ALERTS.slice() };
+    favsSave(f);
+  }
+  return f;
+}
+function myTeamsPayload(){
+  var f = favsLoad();
+  var names = Object.keys(f);
+  return { follows: names, followsDetail: names.map(function(n){ return { team: n, alerts: (f[n].alerts || []).slice() }; }) };
+}
+function syncFollowsIfOn(){
+  if (pushState !== "on") return;
+  registerPushSW().then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+    return reg.pushManager.getSubscription();
+  }).then(function(sub){ if (sub) postPushSubscription(sub); }).catch(function(){});
+}
+function collectTeams(){
+  var seen = {}, out = [];
+  Object.keys(CATEGORIES).forEach(function(cat){
+    if (!cache[cat] || !cache[cat].games) return;
+    cache[cat].games.forEach(function(g){
+      (g.rows || []).forEach(function(r){
+        if (r.name && !seen[r.name]) { seen[r.name] = 1; out.push({ name: r.name, sport: cat }); }
+      });
+    });
+  });
+  out.sort(function(a, b){ return a.name.localeCompare(b.name); });
+  return out;
+}
+function teamRow(name, sport, favs, isFav){
+  var row = el("div", "trow");
+  var top = el("div", "trow-top");
+  var star = el("button", "tstar" + (isFav ? " on" : ""), isFav ? "★" : "☆");
+  star.type = "button";
+  star.setAttribute("aria-label", name);
+  star.addEventListener("click", function(){
+    var f = favsLoad();
+    if (f[name]) delete f[name];
+    else f[name] = { sport: sport, alerts: (sport === "soccer" ? SOCCER_ALERTS : OTHER_ALERTS).slice() };
+    favsSave(f);
+    renderMyTeams();
+    syncFollowsIfOn();
+  });
+  top.appendChild(star);
+  top.appendChild(el("span", "tname", name));
+  top.appendChild(el("span", "tsport", T(SPORT_TAB_KEYS[sport] || "tabSoccer")));
+  row.appendChild(top);
+  if (isFav) {
+    var types = (sport === "soccer") ? SOCCER_ALERTS : OTHER_ALERTS;
+    var chips = el("div", "tchips");
+    types.forEach(function(t){
+      var on = (favs[name].alerts || []).indexOf(t) >= 0;
+      var c = el("button", "tchip" + (on ? " on" : ""), T(ALERT_LABEL_KEYS[t]));
+      c.type = "button";
+      c.addEventListener("click", function(){
+        var f = favsLoad();
+        if (!f[name]) return;
+        var arr = f[name].alerts || [];
+        var ix = arr.indexOf(t);
+        if (ix >= 0) arr.splice(ix, 1); else arr.push(t);
+        f[name].alerts = arr;
+        favsSave(f);
+        renderMyTeams();
+        syncFollowsIfOn();
+      });
+      chips.appendChild(c);
+    });
+    row.appendChild(chips);
+  }
+  return row;
+}
+function renderMyTeams(){
+  var favList = document.getElementById("favList"), allList = document.getElementById("allList");
+  if (!favList || !allList) return;
+  var favs = favsLoad();
+  var q = (document.getElementById("teamSearch").value || "").toLowerCase();
+  favList.innerHTML = ""; allList.innerHTML = "";
+  var favNames = Object.keys(favs).sort(function(a, b){ return a.localeCompare(b); });
+  var favShown = 0;
+  favNames.forEach(function(n){
+    if (q && n.toLowerCase().indexOf(q) < 0) return;
+    favList.appendChild(teamRow(n, favs[n].sport || "soccer", favs, true));
+    favShown++;
+  });
+  if (!favShown) favList.appendChild(el("div", "msg", T("noTeams")));
+  var teams = collectTeams(), shown = 0;
+  teams.forEach(function(t){
+    if (favs[t.name]) return;
+    if (q && t.name.toLowerCase().indexOf(q) < 0) return;
+    allList.appendChild(teamRow(t.name, t.sport, favs, false));
+    shown++;
+  });
+  if (!shown) allList.appendChild(el("div", "msg", T("noTeams")));
+  renderMyTeamsBtn();
+}
+function renderMyTeamsBtn(){
+  var btn = document.getElementById("teamsPushBtn"), lbl = document.getElementById("teamsPushLabel"), note = document.getElementById("teamsPushNote");
+  if (!btn || !lbl || !note) return;
+  btn.disabled = (pushState === "working");
+  btn.classList.toggle("on", pushState === "on");
+  lbl.textContent = pushState === "on" ? T("notifOn") : (pushState === "working" ? T("vascoAlertsWorking") : T("turnOnNotif"));
+  var noteKey = "myTeamsAbout";
+  if (pushState === "hint") noteKey = "vascoAlertsHint";
+  else if (pushState === "unsupported") noteKey = "vascoAlertsUnsupported";
+  else if (pushState === "denied") noteKey = "vascoAlertsDenied";
+  note.textContent = T(noteKey);
+}
+document.getElementById("myTeamsBtn").addEventListener("click", function(){ renderMyTeams(); openXSheet("teamsSheet"); });
+document.getElementById("teamSearch").addEventListener("input", renderMyTeams);
+document.getElementById("teamsPushBtn").addEventListener("click", function(){
+  if (pushState === "on") { syncFollowsIfOn(); return; }
+  enableVascoAlerts();
+});
+favsLoad();
+renderMyTeamsBtn();
+
+document.getElementById("vascoBtn").addEventListener("click", function(){
+  if (currentView === "vasco") showView(activeTab);
+  else { showView("vasco"); loadVasco(); openVascoNews(); }
+});
+setVascoCrest();
+loadVascoTeam();
+
 applyLanguage();
 loadAll();
-setInterval(loadAll, 60000);
+setInterval(function(){
+  loadAll();
+  if (currentView === "vasco") { loadVasco(); openVascoNews(); }
+}, 60000);
 </script>
 </body>
 </html>
