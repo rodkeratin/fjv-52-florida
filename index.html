@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v15.1";
+var BUILD = "v15.2";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -243,8 +243,8 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .pitch.a-nfl .pball.breathe{animation:breathNfl 5.5s ease-in-out infinite}
   .pitch.a-mlb .pball.breathe{animation:breathMlb 4.2s ease-in-out infinite}
   .pbase.on{animation:baseLead 3.8s ease-in-out infinite}
-  @keyframes breathSoc{0%{translate:0 0}25%{translate:4px 2px}50%{translate:1px -3px}75%{translate:-4px -1px}100%{translate:0 0}}
-  @keyframes breathNba{0%,100%{translate:0 0}25%{translate:0 4px}50%{translate:0 0}75%{translate:0 4px}}
+  @keyframes breathSoc{0%{translate:0 0}25%{translate:6px 3px}50%{translate:2px -4px}75%{translate:-6px -2px}100%{translate:0 0}}
+  @keyframes breathNba{0%,100%{translate:0 0}25%{translate:0 7px}50%{translate:0 0}75%{translate:0 7px}}
   @keyframes breathNhl{0%{translate:0 0}33%{translate:3px -2px}66%{translate:-3px 1px}100%{translate:0 0}}
   @keyframes breathNfl{0%,100%{translate:0 0}50%{translate:2px 1px}}
   @keyframes breathMlb{0%,100%{translate:0 0}50%{translate:-2px 0}}
@@ -275,10 +275,17 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .pitch.stad .scorebug{top:calc(27.03% - 14px)}
   .sheet.open{transform:translateY(0)}
   .sheet-bg.open{display:block}
-  .sheet h3{font-size:19px;line-height:1.35;margin-bottom:6px;padding-right:44px}
+  .sheet h3{font-size:19px;line-height:1.35;margin-bottom:6px;padding-right:196px}
   .sheet .smeta{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:8px}
   .sheet .sscore{font-size:17px;font-weight:800;margin-bottom:6px}
   .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:19px;cursor:pointer}
+  /* v15.2: the sheet's own Refresh (the header one lives on the home view) —
+     re-fetches the open game + the home lists on tap, spins while working. */
+  .srefresh{position:absolute;top:10px;right:60px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--red);background:var(--red);color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .srefresh:disabled{opacity:.6;cursor:default}
+  .srefresh .sgi{display:inline-block;font-size:16px;line-height:1}
+  .srefresh.spinning .sgi{animation:srot .7s linear infinite}
+  @keyframes srot{to{transform:rotate(360deg)}}
   .watch{display:block;width:100%;text-align:center;text-decoration:none;font-size:17px;font-weight:800;padding:16px;border-radius:12px;margin-top:10px;min-height:54px}
   .watch.max{background:var(--red);color:#fff}
   .watch.mais{background:#fff;color:#000}
@@ -621,7 +628,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v15.1</p>
+<p class="verstamp" id="verStamp">v15.2</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -678,6 +685,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <button type="button" class="srefresh" id="sheetRefresh"><span class="sgi" aria-hidden="true">&#10227;</span><span id="sheetRefreshLabel">Refresh</span></button>
   <button type="button" class="close" id="sheetClose" aria-label="Close">&times;</button>
   <h3 id="sheetTitle"></h3>
   <div class="smeta" id="sheetMeta"></div>
@@ -723,7 +731,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v15.1";
+var BUILD = "v15.2";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -1111,7 +1119,12 @@ function parseEvent(ev, leagueName, isMMA, leagueSlug){
     state: st.state || "pre",
     detail: st.detail || "",
     shortDetail: st.shortDetail || "",
-    displayClock: (ev.status && ev.status.displayClock) || (comp.status && comp.status.displayClock) || ""
+    displayClock: (ev.status && ev.status.displayClock) || (comp.status && comp.status.displayClock) || "",
+    /* v15.2: numeric clock + period from the feed — the ticking clock's
+       anchor (status.clock is seconds: remaining for NBA/NFL/NHL,
+       elapsed for soccer). */
+    period: (ev.status && ev.status.period != null) ? ev.status.period : ((comp.status && comp.status.period != null) ? comp.status.period : null),
+    clockSec: (ev.status && typeof ev.status.clock === "number") ? ev.status.clock : ((comp.status && typeof comp.status.clock === "number") ? comp.status.clock : null)
   };
 }
 function kickoffText(g){
@@ -1357,6 +1370,32 @@ function openSheet(g){
 function closeSheet(){ sheet.classList.remove("open"); sheetBg.classList.remove("open"); stopField(); }
 document.getElementById("sheetClose").addEventListener("click", closeSheet);
 sheetBg.addEventListener("click", closeSheet);
+/* v15.2: the sheet's own Refresh — immediately re-fetches the open game
+   (its summary drives the field, the timeline and the ticking clock's
+   anchor) AND the home lists behind the sheet, with a brief spin. */
+var sheetRefreshing = false;
+function sheetRefreshNow(){
+  var btn = document.getElementById("sheetRefresh");
+  if (sheetRefreshing || !btn) return;
+  sheetRefreshing = true;
+  btn.classList.add("spinning");
+  btn.disabled = true;
+  var g = fieldGame || lastSheetGame;
+  if (g && sheet.classList.contains("open")) {
+    if (isSoccerGame(g)) loadFieldSummary(g);
+    else if (typeof loadSportSummary === "function" && isSportGame(g) && g.sport !== "ufc") loadSportSummary(g);
+  }
+  var minSpin = new Promise(function(res){ setTimeout(res, 650); });
+  Promise.all([loadAll(), minSpin]).then(done, done);
+  function done(){
+    sheetRefreshing = false;
+    lastUpdated = new Date();
+    renderUpdated();
+    btn.classList.remove("spinning");
+    btn.disabled = false;
+  }
+}
+document.getElementById("sheetRefresh").addEventListener("click", sheetRefreshNow);
 
 /* ---------- watch doors: try Brave first, fall back to the plain link ----------
    Tapping a door first tries brave://open-url?url=<door>. If Brave takes the
@@ -1623,8 +1662,10 @@ function scInitials(n){ if(!n) return '\u2013'; const w=(''+n).replace(/[^A-Za-z
 var fieldGame = null, fieldRefresh = null, fieldToken = 0, fieldTimer = null, fieldPrev = null;
 /* v15.1: while a LIVE match sheet is open, that game's feed re-polls every
    12s (was 60s — the ball sat frozen between polls and the scene looked
-   dead). The home list keeps its own slower cadence. */
-var SHEET_POLL_MS = 12000;
+   dead). The home list keeps its own slower cadence.
+   v15.2: tightened to 10s, and the clock now TICKS locally between polls
+   (see the ticking-clock module) so the sheet never looks frozen. */
+var SHEET_POLL_MS = 10000;
 function isSoccerGame(g){
   return !!(g && g.leagueSlug && SOCCER_LEAGUES.indexOf(g.leagueSlug) >= 0 && g.rows && g.rows.length === 2);
 }
@@ -1657,6 +1698,7 @@ function stopFieldVp(){
   });
 }
 function stopField(){
+  clkStop();
   setBreathe(false);
   var tlEl = document.getElementById("sheetTimeline");
   if (tlEl) tlEl.style.display = "none";
@@ -1687,7 +1729,8 @@ function soccerAnchor(e, fg, side, team, opp, carrier, st){
 /* v12 scorebug: painted from the scoreboard data the page already holds
    (abbreviations, scores, displayClock/status) — no extra fetch. Painted in
    setupField for every soccer state and refreshed by renderField whenever
-   the summary updates the sheet (and on the 12s sheet cycle through it). */
+   the summary updates the sheet (and on the 10s sheet cycle through it).
+   v15.2: clkArm anchors the ticking clock on the value painted here. */
 function renderScorebug(g){
   var bug = document.getElementById("scoreBug");
   if (!bug) return;
@@ -1711,10 +1754,14 @@ function renderScorebug(g){
     dot.classList.add("off");
   } else {
     main.textContent = ha + " " + hs + " \u2013 " + as + " " + aa;
-    var isHT = /half/i.test(g.detail || "") || (g.shortDetail || "") === "HT";
+    /* v15.2 correction: halftime is the feed's "Halftime" state ONLY —
+       "1st Half" / "2nd Half" are LIVE halves (the old /half/i test
+       painted HT over every second-half clock). */
+    var isHT = /halftime|half time/i.test(g.detail || "") || (g.shortDetail || "") === "HT";
     clk.textContent = isHT ? "HT" : (g.displayClock || g.shortDetail || g.detail || "");
     if (isHT) dot.classList.add("off");
   }
+  clkArm(g);
   bug.classList.add("on");
 }
 function setupField(g){
@@ -1797,6 +1844,7 @@ function loadFieldSummary(g){
     });
 }
 function renderField(g, d){
+  syncGameStatus(g, d);
   renderScorebug(g);
   var e = fieldEls(); if (!e.wrap) return;
   var comp = (d.header && d.header.competitions && d.header.competitions[0]) || {};
@@ -2276,7 +2324,129 @@ function renderSportBug(g){
     main.textContent = ha + " " + hs + " \u2013 " + as + " " + aa;
     clk.textContent = (g.detail || g.shortDetail || g.displayClock || "");
   }
+  clkArm(g);
   bug.classList.add("on");
+}
+/* ---------- v15.2 TICKING CLOCK ----------
+   Rodrigo, on a live NBA sheet: "the clock don't move — it's not
+   updating." He was right: the displayed clock only changed when a poll
+   landed, so between polls it read as frozen. Now the feed value ANCHORS
+   a local interpolation that ticks every second: NBA/NFL/NHL clocks
+   count DOWN (time left in the period, shown M:SS like a broadcast),
+   the soccer clock counts UP (elapsed time). Every poll SNAPS the anchor
+   back to the feed's value — the feed stays the truth, the ticking is
+   only cosmetic between polls. No ticking at halftime / period breaks /
+   after the final whistle, and a stalled feed can never run away: down
+   clocks stop at 0:00, the soccer clock stops at feed value + 60s. */
+var clkState = null, clkTimer = null;
+function clkParseStr(s){
+  s = String(s || "").trim();
+  var m = /^(\d+):(\d{1,2})(?::\d{1,2})?$/.exec(s);
+  if (m) return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+  m = /^(\d+)'\+(\d+)'?$/.exec(s);
+  if (m) return (parseInt(m[1], 10) + parseInt(m[2], 10)) * 60;
+  m = /^(\d+)'$/.exec(s);
+  if (m) return parseInt(m[1], 10) * 60;
+  return null;
+}
+function clkFmt(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+function clkIsBreak(g){
+  /* only true break states stop the clock — "1st Half"/"2nd Half" are
+     live halves and must keep ticking */
+  if ((g.shortDetail || "") === "HT") return true;
+  var t = (g.detail || "") + " " + (g.shortDetail || "");
+  return /halftime|half time|end of|intermission/i.test(t);
+}
+function clkStop(){
+  if (clkTimer) { clearInterval(clkTimer); clkTimer = null; }
+  clkState = null;
+}
+function clkArm(g){
+  clkStop();
+  if (!g || g.state !== "in" || clkIsBreak(g)) return;
+  var mode = null;
+  if (isSoccerGame(g)) mode = "up";
+  else if (g.sport === "nba" || g.sport === "nfl" || g.sport === "hockey") mode = "down";
+  if (!mode) return;
+  var base = (typeof g.clockSec === "number" && !isNaN(g.clockSec)) ? g.clockSec : clkParseStr(g.displayClock);
+  if (base == null && mode === "down") base = clkParseStr(g.detail);
+  if (base == null) return;
+  var suffix = "";
+  if (mode === "down") {
+    /* the bug's clock slot carries the feed detail ("7:32 - 2nd Quarter"):
+       keep everything after the clock token as the suffix. */
+    var raw = g.detail || g.shortDetail || "";
+    suffix = raw.replace(/^(\d+:\d{1,2}|\d+'(\+\d+')?)\s*/, "");
+    if (suffix) suffix = " " + suffix;
+  }
+  clkState = { g: g, mode: mode, base: base, at: Date.now(), suffix: suffix };
+  clkTick();
+  clkTimer = setInterval(clkTick, 250);
+}
+function clkMetaText(g, tickStr){
+  var sd = g.shortDetail || "";
+  if (/^[\d:+' -]+$/.test(sd)) sd = g.detail || "";
+  sd = sd.replace(/^(\d+:\d{1,2}|\d+'(\+\d+')?)\s*/, tickStr + " ");
+  if (!sd) sd = g.detail || T("liveWord");
+  return tickStr + " \u00b7 " + sd;
+}
+function clkTick(){
+  if (!clkState) return;
+  var eff = clkState.base + (Date.now() - clkState.at) / 1000 * (clkState.mode === "down" ? -1 : 1);
+  if (clkState.mode === "down") eff = Math.max(0, Math.min(eff, clkState.base));
+  else eff = Math.max(clkState.base, Math.min(eff, clkState.base + 60));
+  var txt = clkFmt(eff);
+  var bug = document.getElementById("scoreBug");
+  var el = bug ? bug.querySelector(".sb-clock") : null;
+  if (el) {
+    var full = txt + (clkState.suffix || "");
+    if (el.textContent !== full) el.textContent = full;
+  }
+  /* mirror the ticking clock into the sheet's meta line (same composition
+     openSheet builds from metaText) so the clock under the title moves too */
+  var meta = document.getElementById("sheetMeta"), g = clkState.g;
+  if (meta && sheet.classList.contains("open")) {
+    var joined = (g.league ? g.league + " \u00b7 " : "") + clkMetaText(g, txt);
+    if (meta.textContent !== joined) meta.textContent = joined;
+  }
+}
+/* v15.2: every sheet summary poll re-syncs the sheet's game object from
+   the summary header (status, clock, period, scores) BEFORE anything
+   repaints — so the bug, the ticking clock's anchor and the team scores
+   all track the feed instead of the moment the sheet was opened. */
+function syncGameStatus(g, d){
+  var comp = (d && d.header && d.header.competitions && d.header.competitions[0]) || null;
+  if (!comp || !comp.status) return;
+  var st = comp.status, ty = st.type || {};
+  if (ty.state) g.state = ty.state;
+  if (ty.detail) g.detail = ty.detail;
+  if (ty.shortDetail) g.shortDetail = ty.shortDetail;
+  if (st.displayClock) {
+    g.displayClock = st.displayClock;
+    /* summaries often carry displayClock but no numeric clock — the
+       string is the fresher anchor, so re-derive the seconds from it */
+    var pc = clkParseStr(st.displayClock);
+    if (pc != null) g.clockSec = pc;
+  }
+  if (typeof st.clock === "number") g.clockSec = st.clock;
+  if (st.period != null) g.period = st.period;
+  (comp.competitors || []).forEach(function(c){
+    var idx = c.homeAway === "away" ? 1 : (c.homeAway === "home" ? 0 : -1);
+    if (idx >= 0 && g.rows && g.rows[idx] && c.score != null && c.score !== "") g.rows[idx].score = String(c.score);
+  });
+  paintSheetTeams(g);
+}
+function paintSheetTeams(g){
+  var wrap = document.getElementById("sheetTeams");
+  if (!wrap || !g.rows || !g.rows.length || g.state === "pre") return;
+  var spans = wrap.querySelectorAll(".ss");
+  g.rows.forEach(function(r, i){
+    if (spans[i] && r.score != null) spans[i].textContent = r.score;
+  });
 }
 function setupSportField(g){
   var e = fieldEls(); if (!e.wrap) return;
@@ -2374,6 +2544,8 @@ function applySportScene(g, scene){
   }
 }
 function renderSport(g, d){
+  syncGameStatus(g, d);
+  renderSportBug(g);
   var maps = teamMaps(d);
   var home = maps.byHA.home || {}, away = maps.byHA.away || {};
   var hc = hexColor(home.color, "#5B8DB8"), ac = hexColor(away.color, "#B84A5B");
@@ -2732,6 +2904,10 @@ function applyLanguage(){
   document.documentElement.lang = locale();
   var rbtn = document.getElementById("refreshBtn");
   if (rbtn && !refreshing) rbtn.textContent = "⟳ " + T("refresh");
+  var srLbl = document.getElementById("sheetRefreshLabel");
+  if (srLbl) srLbl.textContent = T("refresh");
+  var srBtn = document.getElementById("sheetRefresh");
+  if (srBtn) srBtn.setAttribute("aria-label", T("refresh"));
   document.getElementById("sub").textContent = T("sub");
   var tabLabels = { all: T("tabAll"), live: T("tabLive"), soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), baseball: T("tabBaseball"), hockey: T("tabHockey"), braziltv: T("tabBrazilTv") };
   var tabs = document.querySelectorAll(".tab");
@@ -3771,6 +3947,27 @@ document.getElementById("appLogo").addEventListener("keydown", function(e){
 });
 setVascoCrest();
 loadVascoTeam();
+
+/* v15.2: aggressive service-worker updates. The SW itself holds no cache,
+   but a phone can still sit on a stale build — so on load we register,
+   check for an update, and if a NEW worker takes control we reload ONCE
+   (sessionStorage guard: never a reload loop) onto the fresh build. */
+if ("serviceWorker" in navigator) {
+  var swHadController = !!navigator.serviceWorker.controller;
+  var swReloadGuard = false;
+  try { swReloadGuard = !!sessionStorage.getItem("cpw-sw-reloaded"); } catch (e) {}
+  navigator.serviceWorker.addEventListener("controllerchange", function(){
+    if (!swHadController || swReloadGuard) return;
+    swReloadGuard = true;
+    try { sessionStorage.setItem("cpw-sw-reloaded", "1"); } catch (e) {}
+    location.reload();
+  });
+  navigator.serviceWorker.register("sw.js").then(function(reg){
+    if (!reg) return;
+    reg.update();
+    setInterval(function(){ reg.update(); }, 60 * 60 * 1000);
+  }).catch(function(){});
+}
 
 applyLanguage();
 loadAll();
