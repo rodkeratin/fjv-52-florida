@@ -22,6 +22,9 @@
   h1{font-size:21px;letter-spacing:.5px}
   h1 span{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:0}
   .sub{color:var(--muted);font-size:13px;margin:2px 2px 12px;line-height:1.5}
+  .langbar{display:flex;gap:8px;padding:12px 2px 0}
+  .lang{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.5px}
+  .lang.active{background:#fff;color:#000;border-color:#fff}
   .tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px}
@@ -66,11 +69,16 @@
 </style>
 </head>
 <body>
+<div class="langbar" id="langbar" role="group" aria-label="Language">
+  <button type="button" class="lang active" data-lang="en">EN</button>
+  <button type="button" class="lang" data-lang="es">ES</button>
+  <button type="button" class="lang" data-lang="pt">PT</button>
+</div>
 <header>
   <div class="cross" aria-hidden="true"></div>
   <h1>COACH PRO <span>— Private</span></h1>
 </header>
-<p class="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
+<p class="sub" id="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
 
 <nav class="tabs" id="tabs">
   <button type="button" class="tab active" data-tab="soccer">Soccer</button>
@@ -81,25 +89,25 @@
 </nav>
 
 <main>
-  <section id="panel-soccer"><h2>Soccer — Today</h2><div id="list-soccer"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
-  <section id="panel-ufc" hidden><h2>UFC — Today</h2><div id="list-ufc"><div class="msg">Loading today&rsquo;s events&hellip;</div></div></section>
-  <section id="panel-nba" hidden><h2>NBA — Today</h2><div id="list-nba"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
-  <section id="panel-nfl" hidden><h2>NFL — Today</h2><div id="list-nfl"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-soccer"><h2 id="h-soccer">Soccer — Today</h2><div id="list-soccer"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-ufc" hidden><h2 id="h-ufc">UFC — Today</h2><div id="list-ufc"><div class="msg">Loading today&rsquo;s events&hellip;</div></div></section>
+  <section id="panel-nba" hidden><h2 id="h-nba">NBA — Today</h2><div id="list-nba"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-nfl" hidden><h2 id="h-nfl">NFL — Today</h2><div id="list-nfl"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-braziltv" hidden>
-    <h2>Brazil TV</h2>
-    <p class="note">Tap a channel, then pick your watch door.</p>
+    <h2 id="h-braziltv">Brazil TV</h2>
+    <p class="note" id="brazilNote">Tap a channel, then pick your watch door.</p>
     <div class="channels" id="channels"></div>
   </section>
   <p class="updated" id="updated"></p>
 </main>
 
-<h2>Watch Doors</h2>
+<h2 id="h-doors">Watch Doors</h2>
 <div class="doors">
-  <a class="door" href="https://futemax.diamonds" target="_blank" rel="noopener"><b>FuteMAX</b><span>Your bookmark — watch live</span></a>
-  <a class="door" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener"><b>FuteMais</b><span>Your bookmark — watch live</span></a>
+  <a class="door" href="https://futemax.diamonds" target="_blank" rel="noopener"><b>FuteMAX</b><span class="door-note">Your bookmark — watch live</span></a>
+  <a class="door" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener"><b>FuteMais</b><span class="door-note">Your bookmark — watch live</span></a>
 </div>
 
-<footer>Private page for your own use. Only watch content you have the right to watch.</footer>
+<footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
 
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
@@ -107,13 +115,68 @@
   <h3 id="sheetTitle"></h3>
   <div class="smeta" id="sheetMeta"></div>
   <div class="sscore" id="sheetScore"></div>
-  <a class="watch max" href="https://futemax.diamonds" target="_blank" rel="noopener">Watch on FuteMAX</a>
-  <a class="watch mais" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener">Watch on FuteMais</a>
-  <p class="plain">These sites don&rsquo;t give a direct link per game — the site opens at its live page, tap the game there.</p>
+  <a class="watch max" id="watchMax" href="https://futemax.diamonds" target="_blank" rel="noopener">Watch on FuteMAX</a>
+  <a class="watch mais" id="watchMais" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener">Watch on FuteMais</a>
+  <p class="plain" id="sheetPlain">These sites don&rsquo;t give a direct link per game — the site opens at its live page, tap the game there.</p>
 </div>
 
 <script>
 "use strict";
+/* ---------- i18n ---------- */
+var I18N = {
+en: {
+  sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
+  tabSoccer: "Soccer", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBrazilTv: "Brazil TV",
+  hSoccer: "Soccer — Today", hUfc: "UFC — Today", hNba: "NBA — Today", hNfl: "NFL — Today", hBrazilTv: "Brazil TV",
+  loadingGames: "Loading today’s games…", loadingEvents: "Loading today’s events…",
+  emptyGeneric: "No games today in this category.", emptyUfc: "No UFC events today.",
+  loadError: "Couldn’t load today’s list — check connection and reload",
+  brazilNote: "Tap a channel, then pick your watch door.",
+  watchDoors: "Watch Doors", doorNote: "Your bookmark — watch live",
+  footer: "Private page for your own use. Only watch content you have the right to watch.",
+  watchOnMax: "Watch on FuteMAX", watchOnMais: "Watch on FuteMais",
+  sheetPlain: "These sites don’t give a direct link per game — the site opens at its live page, tap the game there.",
+  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close"
+},
+es: {
+  sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
+  tabSoccer: "Fútbol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBrazilTv: "TV Brasil",
+  hSoccer: "Fútbol — Hoy", hUfc: "UFC — Hoy", hNba: "NBA — Hoy", hNfl: "NFL — Hoy", hBrazilTv: "TV Brasil",
+  loadingGames: "Cargando los partidos de hoy…", loadingEvents: "Cargando los eventos de hoy…",
+  emptyGeneric: "Hoy no hay partidos en esta categoría.", emptyUfc: "Hoy no hay eventos de UFC.",
+  loadError: "No se pudo cargar la lista de hoy — revisa tu conexión y recarga",
+  brazilNote: "Toca un canal y luego elige dónde verlo.",
+  watchDoors: "Dónde Verlo", doorNote: "Tu marcador — ver en vivo",
+  footer: "Página privada para tu uso personal. Mira solo contenido que tengas derecho a ver.",
+  watchOnMax: "Ver en FuteMAX", watchOnMais: "Ver en FuteMais",
+  sheetPlain: "Estos sitios no dan un enlace directo por partido — el sitio se abre en su página en vivo, toca el partido allí.",
+  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar"
+},
+pt: {
+  sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
+  tabSoccer: "Futebol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBrazilTv: "TV Brasil",
+  hSoccer: "Futebol — Hoje", hUfc: "UFC — Hoje", hNba: "NBA — Hoje", hNfl: "NFL — Hoje", hBrazilTv: "TV Brasil",
+  loadingGames: "Carregando os jogos de hoje…", loadingEvents: "Carregando os eventos de hoje…",
+  emptyGeneric: "Hoje não há jogos nesta categoria.", emptyUfc: "Hoje não há eventos do UFC.",
+  loadError: "Não foi possível carregar a lista de hoje — verifique a conexão e recarregue",
+  brazilNote: "Toque em um canal e depois escolha onde assistir.",
+  watchDoors: "Onde Assistir", doorNote: "Seu favorito — assistir ao vivo",
+  footer: "Página privada para seu uso pessoal. Assista apenas ao conteúdo que você tem o direito de assistir.",
+  watchOnMax: "Assistir no FuteMAX", watchOnMais: "Assistir no FuteMais",
+  sheetPlain: "Esses sites não dão um link direto por jogo — o site abre na página ao vivo, toque no jogo lá.",
+  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar"
+}
+};
+var LOCALES = { en: "en-US", es: "es-ES", pt: "pt-BR" };
+var lang = "en";
+try {
+  var savedLang = localStorage.getItem("cpw-lang");
+  if (savedLang && I18N[savedLang]) lang = savedLang;
+} catch (e) {}
+function T(k){ return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+function locale(){ return LOCALES[lang] || "en-US"; }
+
+/* ---------- data ---------- */
 var API = "https://site.api.espn.com/apis/site/v2/sports/";
 var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","uefa.champions","uefa.europa"];
 var CATEGORIES = {
@@ -122,17 +185,14 @@ var CATEGORIES = {
   nba: ["basketball/nba"],
   nfl: ["football/nfl"]
 };
-var EMPTY_TEXT = {
-  soccer: "No games today in this category.",
-  ufc: "No UFC events today.",
-  nba: "No games today in this category.",
-  nfl: "No games today in this category."
-};
 var CHANNELS = ["Globo","SporTV","Premiere","Band","SBT","Record","ESPN Brasil","CazéTV"];
 var DOOR_MAX = "https://futemax.diamonds";
 var DOOR_MAIS = "https://apk.futemais.net/app2/";
 var loaded = { soccer:false, ufc:false, nba:false, nfl:false };
+var cache = {};
 var activeTab = "soccer";
+var lastUpdated = null;
+var lastSheetGame = null;
 
 function todayParam(){
   var d = new Date();
@@ -179,13 +239,13 @@ function parseEvent(ev, leagueName, isMMA){
 }
 function kickoffText(g){
   if (!g.date || isNaN(g.date.getTime())) return "";
-  return g.date.toLocaleTimeString([], { hour:"numeric", minute:"2-digit" });
+  return g.date.toLocaleTimeString(locale(), { hour:"numeric", minute:"2-digit" });
 }
 function metaText(g){
-  if (g.state === "in") return (g.displayClock ? g.displayClock + " · " : "") + (g.shortDetail || g.detail || "Live");
-  if (g.state === "post") return g.shortDetail || g.detail || "Final";
+  if (g.state === "in") return (g.displayClock ? g.displayClock + " · " : "") + (g.shortDetail || g.detail || T("liveWord"));
+  if (g.state === "post") return g.shortDetail || g.detail || T("final");
   var t = kickoffText(g);
-  return t ? ("Starts " + t) : (g.detail || "");
+  return t ? (T("starts") + " " + t) : (g.detail || "");
 }
 function scoreLine(g){
   var parts = [];
@@ -215,14 +275,15 @@ function buildCard(g){
   card.addEventListener("click", function(){ openSheet(g); });
   return card;
 }
+function emptyText(cat){ return cat === "ufc" ? T("emptyUfc") : T("emptyGeneric"); }
 function renderList(cat, games, failed){
   var box = document.getElementById("list-" + cat);
   box.innerHTML = "";
   if (failed) {
-    box.appendChild(el("div", "msg", "Couldn’t load today’s list — check connection and reload"));
+    box.appendChild(el("div", "msg", T("loadError")));
     return;
   }
-  if (!games.length) { box.appendChild(el("div", "msg", EMPTY_TEXT[cat])); return; }
+  if (!games.length) { box.appendChild(el("div", "msg", emptyText(cat))); return; }
   var order = { "in":0, "pre":1, "post":2 };
   games.sort(function(a,b){
     var s = (order[a.state]||1) - (order[b.state]||1);
@@ -231,6 +292,11 @@ function renderList(cat, games, failed){
     return ta - tb;
   });
   games.forEach(function(g){ box.appendChild(buildCard(g)); });
+}
+function renderUpdated(){
+  var u = document.getElementById("updated");
+  if (!u) return;
+  u.textContent = lastUpdated ? (T("updated") + " " + lastUpdated.toLocaleTimeString(locale(), { hour:"numeric", minute:"2-digit", second:"2-digit" })) : "";
 }
 function loadCategory(cat){
   var paths = CATEGORIES[cat];
@@ -249,9 +315,10 @@ function loadCategory(cat){
       if (res.status === "fulfilled") { ok++; games = games.concat(res.value); }
     });
     loaded[cat] = true;
+    cache[cat] = { games: games, failed: ok === 0 };
     renderList(cat, games, ok === 0);
-    var u = document.getElementById("updated");
-    if (u) u.textContent = "Updated " + new Date().toLocaleTimeString([], { hour:"numeric", minute:"2-digit", second:"2-digit" });
+    lastUpdated = new Date();
+    renderUpdated();
   });
 }
 function loadAll(){
@@ -285,10 +352,11 @@ document.getElementById("tabs").addEventListener("click", function(e){
 /* Detail sheet */
 var sheet = document.getElementById("sheet"), sheetBg = document.getElementById("sheetBg");
 function openSheet(g){
+  lastSheetGame = g;
   document.getElementById("sheetTitle").textContent = g.title || g.rows.map(function(r){ return r.name; }).join(" vs ");
   var meta = [];
   if (g.league) meta.push(g.league);
-  if (g.state === "pre" && g.date) meta.push(g.date.toLocaleDateString([], { weekday:"short", month:"short", day:"numeric" }) + " · " + kickoffText(g));
+  if (g.state === "pre" && g.date) meta.push(g.date.toLocaleDateString(locale(), { weekday:"short", month:"short", day:"numeric" }) + " · " + kickoffText(g));
   meta.push(metaText(g));
   document.getElementById("sheetMeta").textContent = meta.join(" · ");
   document.getElementById("sheetScore").textContent = (g.state !== "pre") ? scoreLine(g) : "";
@@ -298,6 +366,56 @@ function closeSheet(){ sheet.classList.remove("open"); sheetBg.classList.remove(
 document.getElementById("sheetClose").addEventListener("click", closeSheet);
 sheetBg.addEventListener("click", closeSheet);
 
+/* ---------- language ---------- */
+function applyLanguage(){
+  document.documentElement.lang = locale();
+  document.getElementById("sub").textContent = T("sub");
+  var tabLabels = { soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), braziltv: T("tabBrazilTv") };
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) {
+    var key = tabs[i].getAttribute("data-tab");
+    if (tabLabels[key]) tabs[i].textContent = tabLabels[key];
+  }
+  document.getElementById("h-soccer").textContent = T("hSoccer");
+  document.getElementById("h-ufc").textContent = T("hUfc");
+  document.getElementById("h-nba").textContent = T("hNba");
+  document.getElementById("h-nfl").textContent = T("hNfl");
+  document.getElementById("h-braziltv").textContent = T("hBrazilTv");
+  document.getElementById("brazilNote").textContent = T("brazilNote");
+  document.getElementById("h-doors").textContent = T("watchDoors");
+  var notes = document.querySelectorAll(".door-note");
+  for (var j = 0; j < notes.length; j++) notes[j].textContent = T("doorNote");
+  document.getElementById("footer").textContent = T("footer");
+  document.getElementById("watchMax").textContent = T("watchOnMax");
+  document.getElementById("watchMais").textContent = T("watchOnMais");
+  document.getElementById("sheetPlain").textContent = T("sheetPlain");
+  document.getElementById("sheetClose").setAttribute("aria-label", T("close"));
+  var langs = document.querySelectorAll(".lang");
+  for (var k = 0; k < langs.length; k++) langs[k].classList.toggle("active", langs[k].getAttribute("data-lang") === lang);
+  Object.keys(CATEGORIES).forEach(function(cat){
+    if (cache[cat]) renderList(cat, cache[cat].games, cache[cat].failed);
+    else {
+      var box = document.getElementById("list-" + cat);
+      box.innerHTML = "";
+      box.appendChild(el("div", "msg", cat === "ufc" ? T("loadingEvents") : T("loadingGames")));
+    }
+  });
+  renderUpdated();
+  if (lastSheetGame && sheet.classList.contains("open")) openSheet(lastSheetGame);
+}
+function setLang(l){
+  if (!I18N[l]) return;
+  lang = l;
+  try { localStorage.setItem("cpw-lang", l); } catch (e) {}
+  applyLanguage();
+}
+document.getElementById("langbar").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".lang") : null;
+  if (!btn) return;
+  setLang(btn.getAttribute("data-lang"));
+});
+
+applyLanguage();
 loadAll();
 setInterval(loadAll, 60000);
 </script>
