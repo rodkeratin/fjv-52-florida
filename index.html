@@ -34,6 +34,11 @@
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px}
   .tab.active{background:#fff;color:#000;border-color:#fff}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips:empty{display:none}
+  .chip{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip.active{background:#fff;color:#000;border-color:#fff}
   h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;margin:20px 2px 10px;color:#e5e5e5}
   .msg{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center}
   .game{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;cursor:pointer;color:var(--text);appearance:none}
@@ -70,6 +75,21 @@
   .sheet .plain{color:var(--muted);font-size:13px;line-height:1.55;margin-top:14px}
   footer{color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
   .updated{color:var(--muted);font-size:12px;margin:6px 2px 0}
+
+  .applogo{width:54px;height:54px;border-radius:13px;flex:0 0 54px;object-fit:cover;display:block}
+  .priv{color:var(--muted);font-weight:500;font-size:14px}
+  h2,.tab,.chip{font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.4px}
+  .team{align-items:center}
+  .tleft{display:flex;align-items:center;gap:9px;min-width:0}
+  .shieldwrap{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px}
+  .tlogo{width:30px;height:30px;object-fit:contain;display:block}
+  .shield{width:27px;height:31px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;letter-spacing:.2px;clip-path:polygon(0 0,100% 0,100% 56%,50% 100%,0 56%);padding-bottom:5px}
+  .shieldwrap.big{width:48px;height:48px}
+  .shieldwrap.big .tlogo{width:48px;height:48px}
+  .shieldwrap.big .shield{width:43px;height:48px;font-size:13px}
+  .steams{margin:4px 0 8px}
+  .steam{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;padding:5px 0}
+  .steam .ss{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800}
   @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -80,8 +100,8 @@
   <button type="button" class="lang" data-lang="pt">PT</button>
 </div>
 <header>
-  <div class="cross" aria-hidden="true"></div>
-  <h1>COACH PRO <span>— Private</span></h1>
+  <img class="applogo" src="icon-512.png" alt="COACH PRO">
+  <span class="priv">— Private</span>
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
 <p class="sub" id="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
@@ -97,7 +117,7 @@
 </nav>
 
 <main>
-  <section id="panel-soccer"><h2 id="h-soccer">Soccer — Today</h2><div id="list-soccer"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-soccer"><h2 id="h-soccer">Soccer — Today</h2><div class="chips" id="leagueChips"></div><div id="list-soccer"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-ufc" hidden><h2 id="h-ufc">UFC — Today</h2><div id="list-ufc"><div class="msg">Loading today&rsquo;s events&hellip;</div></div></section>
   <section id="panel-nba" hidden><h2 id="h-nba">NBA — Today</h2><div id="list-nba"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-nfl" hidden><h2 id="h-nfl">NFL — Today</h2><div id="list-nfl"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
@@ -124,6 +144,7 @@
   <button type="button" class="close" id="sheetClose" aria-label="Close">&times;</button>
   <h3 id="sheetTitle"></h3>
   <div class="smeta" id="sheetMeta"></div>
+  <div class="steams" id="sheetTeams"></div>
   <div class="sscore" id="sheetScore"></div>
   <a class="watch max" id="watchMax" href="https://futemax.diamonds" target="_blank" rel="noopener">Watch on FuteMAX</a>
   <a class="watch mais" id="watchMais" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener">Watch on FuteMais</a>
@@ -146,7 +167,7 @@ en: {
   footer: "Private page for your own use. Only watch content you have the right to watch.",
   watchOnMax: "Watch on FuteMAX", watchOnMais: "Watch on FuteMais",
   sheetPlain: "These sites don’t give a direct link per game — the site opens at its live page, tap the game there.",
-  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh"
+  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh", chipAll: "All"
 },
 es: {
   sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
@@ -160,7 +181,7 @@ es: {
   footer: "Página privada para tu uso personal. Mira solo contenido que tengas derecho a ver.",
   watchOnMax: "Ver en FuteMAX", watchOnMais: "Ver en FuteMais",
   sheetPlain: "Estos sitios no dan un enlace directo por partido — el sitio se abre en su página en vivo, toca el partido allí.",
-  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar"
+  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar", chipAll: "Todos"
 },
 pt: {
   sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
@@ -174,7 +195,7 @@ pt: {
   footer: "Página privada para seu uso pessoal. Assista apenas ao conteúdo que você tem o direito de assistir.",
   watchOnMax: "Assistir no FuteMAX", watchOnMais: "Assistir no FuteMais",
   sheetPlain: "Esses sites não dão um link direto por jogo — o site abre na página ao vivo, toque no jogo lá.",
-  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar"
+  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar", chipAll: "Todos"
 }
 };
 var LOCALES = { en: "en-US", es: "es-ES", pt: "pt-BR" };
@@ -189,6 +210,18 @@ function locale(){ return LOCALES[lang] || "en-US"; }
 /* ---------- data ---------- */
 var API = "https://site.api.espn.com/apis/site/v2/sports/";
 var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","uefa.champions","uefa.europa"];
+var LEAGUE_LABELS = {
+  "bra.1": "Campeonato Brasileiro",
+  "eng.1": "Premier League",
+  "esp.1": "LaLiga",
+  "ita.1": "Serie A",
+  "ger.1": "Bundesliga",
+  "fra.1": "Ligue 1",
+  "usa.1": "MLS",
+  "uefa.champions": "Champions League",
+  "uefa.europa": "Europa League"
+};
+var soccerLeague = "all";
 var CATEGORIES = {
   soccer: SOCCER_LEAGUES.map(function(l){ return "soccer/" + l; }),
   ufc: ["mma/ufc"],
@@ -223,7 +256,7 @@ function competitorName(c){
   if (c.athlete && (c.athlete.displayName || c.athlete.fullName)) return c.athlete.displayName || c.athlete.fullName;
   return "";
 }
-function parseEvent(ev, leagueName, isMMA){
+function parseEvent(ev, leagueName, isMMA, leagueSlug){
   var comp = (ev.competitions && ev.competitions[0]) || {};
   var st = (ev.status && ev.status.type) || (comp.status && comp.status.type) || {};
   var competitors = comp.competitors || [];
@@ -234,14 +267,22 @@ function parseEvent(ev, leagueName, isMMA){
       return a.homeAway === "home" ? -1 : 1;
     });
     sorted.forEach(function(c){
-      rows.push({ name: competitorName(c), score: (c.score == null || c.score === "") ? null : String(c.score) });
+      var t = c.team || {};
+      rows.push({
+        name: competitorName(c),
+        score: (c.score == null || c.score === "") ? null : String(c.score),
+        logo: t.logo || "",
+        color: t.color || "",
+        abbr: (t.abbreviation || "").toUpperCase()
+      });
     });
   }
   return {
     id: String(ev.id || ev.name || ""),
     title: ev.name || "",
     rows: rows,
-    league: leagueName || "",
+    league: leagueSlug === "bra.1" ? "Campeonato Brasileiro" : (leagueName || ""),
+    leagueSlug: leagueSlug || "",
     date: ev.date ? new Date(ev.date) : null,
     state: st.state || "pre",
     detail: st.detail || "",
@@ -264,6 +305,43 @@ function scoreLine(g){
   g.rows.forEach(function(r){ if (r.score != null) parts.push(r.name + " " + r.score); });
   return parts.join("  —  ");
 }
+function initialsOf(r){
+  if (r.abbr) return r.abbr.slice(0, 3);
+  var parts = (r.name || "").replace(/[^A-Za-zÀ-ÿ ]/g, "").split(/\s+/).filter(Boolean);
+  var out = "";
+  for (var i = 0; i < parts.length && out.length < 3; i++) out += parts[i].charAt(0);
+  return (out || "?").toUpperCase();
+}
+function shieldTextColor(hex){
+  var h = String(hex || "").replace("#", "");
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return "#fff";
+  var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+  var lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+  return lum > 0.72 ? "#000" : "#fff";
+}
+function fallbackShield(r, big){
+  var sh = el("span", "shield", initialsOf(r));
+  sh.style.background = /^[0-9a-fA-F]{6}$/.test(r.color || "") ? ("#" + r.color) : "#333";
+  sh.style.color = shieldTextColor(r.color);
+  return sh;
+}
+function shieldEl(r, big){
+  var wrap = el("span", "shieldwrap" + (big ? " big" : ""));
+  if (r.logo) {
+    var img = document.createElement("img");
+    img.className = "tlogo";
+    img.src = r.logo;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener("error", function(){
+      if (img.parentNode) img.parentNode.replaceChild(fallbackShield(r, big), img);
+    });
+    wrap.appendChild(img);
+  } else {
+    wrap.appendChild(fallbackShield(r, big));
+  }
+  return wrap;
+}
 function buildCard(g){
   var card = el("button", "game"); card.type = "button";
   var lg = el("div", "league");
@@ -273,7 +351,10 @@ function buildCard(g){
   if (g.rows.length) {
     g.rows.forEach(function(r){
       var row = el("div", "team");
-      row.appendChild(el("span", null, r.name));
+      var left = el("span", "tleft");
+      left.appendChild(shieldEl(r, false));
+      left.appendChild(el("span", null, r.name));
+      row.appendChild(left);
       if (r.score != null && g.state !== "pre") row.appendChild(el("span", "score", r.score));
       card.appendChild(row);
     });
@@ -293,23 +374,60 @@ function emptyText(cat){
   if (cat === "hockey") return T("emptyHockey");
   return T("emptyGeneric");
 }
+function stateRank(s){ return s === "in" ? 0 : (s === "post" ? 2 : 1); }
+function presentLeagues(games){
+  var seen = {};
+  games.forEach(function(g){ if (g.leagueSlug) seen[g.leagueSlug] = true; });
+  return SOCCER_LEAGUES.filter(function(slug){ return !!seen[slug]; });
+}
+function buildChips(games){
+  var wrap = document.getElementById("leagueChips");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  var present = presentLeagues(games);
+  if (soccerLeague !== "all" && present.indexOf(soccerLeague) < 0) soccerLeague = "all";
+  var all = el("button", "chip" + (soccerLeague === "all" ? " active" : ""), T("chipAll"));
+  all.type = "button";
+  all.setAttribute("data-league", "all");
+  wrap.appendChild(all);
+  present.forEach(function(slug){
+    var chip = el("button", "chip" + (soccerLeague === slug ? " active" : ""), LEAGUE_LABELS[slug] || slug);
+    chip.type = "button";
+    chip.setAttribute("data-league", slug);
+    wrap.appendChild(chip);
+  });
+}
 function renderList(cat, games, failed){
   var box = document.getElementById("list-" + cat);
   box.innerHTML = "";
   if (failed) {
+    if (cat === "soccer") { var w = document.getElementById("leagueChips"); if (w) w.innerHTML = ""; }
     box.appendChild(el("div", "msg", T("loadError")));
     return;
   }
-  if (!games.length) { box.appendChild(el("div", "msg", emptyText(cat))); return; }
-  var order = { "in":0, "pre":1, "post":2 };
-  games.sort(function(a,b){
-    var s = (order[a.state]||1) - (order[b.state]||1);
+  var display = games;
+  if (cat === "soccer") {
+    buildChips(games);
+    if (soccerLeague !== "all") {
+      display = games.filter(function(g){ return g.leagueSlug === soccerLeague; });
+    }
+  }
+  if (!display.length) { box.appendChild(el("div", "msg", emptyText(cat))); return; }
+  display = display.slice();
+  display.sort(function(a,b){
+    var s = stateRank(a.state) - stateRank(b.state);
     if (s) return s;
     var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
     return ta - tb;
   });
-  games.forEach(function(g){ box.appendChild(buildCard(g)); });
+  display.forEach(function(g){ box.appendChild(buildCard(g)); });
 }
+document.getElementById("leagueChips").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".chip") : null;
+  if (!btn) return;
+  soccerLeague = btn.getAttribute("data-league") || "all";
+  if (cache.soccer) renderList("soccer", cache.soccer.games, cache.soccer.failed);
+});
 function renderUpdated(){
   var u = document.getElementById("updated");
   if (!u) return;
@@ -323,7 +441,8 @@ function loadCategory(cat){
       .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function(d){
         var leagueName = (d.leagues && d.leagues[0] && d.leagues[0].name) || "";
-        return (d.events || []).map(function(ev){ return parseEvent(ev, leagueName, isMMA); });
+        var slug = p.indexOf("soccer/") === 0 ? p.slice("soccer/".length) : "";
+        return (d.events || []).map(function(ev){ return parseEvent(ev, leagueName, isMMA, slug); });
       });
   });
   return Promise.allSettled(jobs).then(function(results){
@@ -394,7 +513,20 @@ function openSheet(g){
   if (g.state === "pre" && g.date) meta.push(g.date.toLocaleDateString(locale(), { weekday:"short", month:"short", day:"numeric" }) + " · " + kickoffText(g));
   meta.push(metaText(g));
   document.getElementById("sheetMeta").textContent = meta.join(" · ");
-  document.getElementById("sheetScore").textContent = (g.state !== "pre") ? scoreLine(g) : "";
+  var st = document.getElementById("sheetTeams");
+  st.innerHTML = "";
+  if (g.rows.length) {
+    g.rows.forEach(function(r){
+      var srow = el("div", "steam");
+      srow.appendChild(shieldEl(r, true));
+      srow.appendChild(el("span", null, r.name));
+      if (r.score != null && g.state !== "pre") srow.appendChild(el("span", "ss", r.score));
+      st.appendChild(srow);
+    });
+    document.getElementById("sheetScore").textContent = "";
+  } else {
+    document.getElementById("sheetScore").textContent = (g.state !== "pre") ? scoreLine(g) : "";
+  }
   sheet.classList.add("open"); sheetBg.classList.add("open");
 }
 function closeSheet(){ sheet.classList.remove("open"); sheetBg.classList.remove("open"); }
