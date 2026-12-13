@@ -322,6 +322,7 @@ en: {
   liveNow: "Live Now", emptyLive: "No games live right now",
   nextGame: "Next Game", upcoming: "Upcoming", recentResults: "Recent Results",
   vascoUnavailable: "Vasco schedule not available right now", vascoLoading: "Loading Vasco…",
+  nextSeasonPending: "Next season schedule not published yet",
   homeWord: "Home", awayWord: "Away", resW: "W", resD: "D", resL: "L",
   vascoNews: "Vasco News", newsInsiders: "Vasco insiders", newsSources: "News sources",
   filterAll: "All", filterMarket: "Market",
@@ -364,6 +365,7 @@ es: {
   liveNow: "En Vivo Ahora", emptyLive: "No hay partidos en vivo ahora",
   nextGame: "Próximo Partido", upcoming: "Próximos Partidos", recentResults: "Resultados Recientes",
   vascoUnavailable: "El calendario de Vasco no está disponible ahora", vascoLoading: "Cargando Vasco…",
+  nextSeasonPending: "El calendario de la próxima temporada aún no se publicó",
   homeWord: "Local", awayWord: "Visitante", resW: "V", resD: "E", resL: "D",
   vascoNews: "Noticias de Vasco", newsInsiders: "Fuentes del Vasco", newsSources: "Fuentes de noticias",
   filterAll: "Todas", filterMarket: "Mercado",
@@ -406,6 +408,7 @@ pt: {
   liveNow: "Ao Vivo Agora", emptyLive: "Nenhum jogo ao vivo agora",
   nextGame: "Próximo Jogo", upcoming: "Próximos Jogos", recentResults: "Resultados Recentes",
   vascoUnavailable: "A agenda do Vasco não está disponível agora", vascoLoading: "Carregando o Vasco…",
+  nextSeasonPending: "A tabela da próxima temporada ainda não foi publicada",
   homeWord: "Casa", awayWord: "Fora", resW: "V", resD: "E", resL: "D",
   vascoNews: "Notícias do Vasco", newsInsiders: "Setoristas do Vasco", newsSources: "Fontes de notícias",
   filterAll: "Todas", filterMarket: "Mercado",
@@ -923,7 +926,8 @@ function loadVascoTeam(){
       (s.leagues || []).forEach(function(l){
         (l.teams || []).forEach(function(t){
           var tm = t.team || {};
-          if (!found && (tm.displayName === "Vasco da Gama" || tm.name === "Vasco da Gama")) {
+          var nm = tm.displayName || tm.name || "";
+          if (!found && (String(tm.id || "") === "3454" || nm === "Vasco da Gama" || nm.indexOf("Vasco") === 0)) {
             found = {
               id: String(tm.id || ""),
               name: tm.displayName || tm.name || "Vasco da Gama",
@@ -936,9 +940,10 @@ function loadVascoTeam(){
       });
     });
     VASCO.team = found;
+    if (!found) VASCO.teamPromise = null; /* never cache a failed lookup — next tap retries */
     setVascoCrest();
     return found;
-  }).catch(function(){ return null; });
+  }).catch(function(){ VASCO.teamPromise = null; return null; });
   return VASCO.teamPromise;
 }
 function parseVascoEvent(ev){
@@ -1028,20 +1033,59 @@ function renderVasco(){
     }
   }
   if (results.length) {
+    if (!upcoming.length) body.appendChild(el("div", "msg", T("nextSeasonPending")));
     body.appendChild(el("h2", null, T("recentResults")));
     results.forEach(function(g){ body.appendChild(vascoCard(g)); });
   }
+}
+function fetchVascoSchedule(teamId, season){
+  var url = API + "soccer/bra.1/teams/" + teamId + "/schedule" + (season ? "?season=" + season : "");
+  return fetchJson(url).then(function(d){
+    return { season: season, events: d.events || [] };
+  }).catch(function(){
+    return { season: season, events: null };
+  });
+}
+function parseVascoSafe(ev){
+  try { return parseVascoEvent(ev); } catch (e) { return null; }
 }
 function loadVasco(){
   var body = document.getElementById("vascoBody");
   if (body) { body.innerHTML = ""; body.appendChild(el("div", "msg", T("vascoLoading"))); }
   loadVascoTeam().then(function(team){
     if (!team || !team.id) throw new Error("vasco team not found");
-    return fetchJson(API + "soccer/bra.1/teams/" + team.id + "/schedule");
-  }).then(function(d){
-    VASCO.data = (d.events || []).map(parseVascoEvent).filter(function(g){ return !!g; });
-    VASCO.failed = false;
-    renderVasco();
+    /* Query the current season, ESPN's default, last season and NEXT season.
+       Upcoming fixtures are merged from every response (earliest first), so
+       next season's fixtures appear automatically the moment ESPN publishes
+       them. Results come from the most recent season that has finished games.
+       Each request fails independently — one bad response can no longer
+       blank the whole view. */
+    var Y = new Date().getFullYear();
+    var seasons = [Y, null, Y - 1, Y + 1];
+    return Promise.all(seasons.map(function(s){ return fetchVascoSchedule(team.id, s); })).then(function(res){
+      var anyOk = false;
+      res.forEach(function(r){ if (r.events) anyOk = true; });
+      if (!anyOk) throw new Error("vasco schedule fetch failed");
+      var seen = {}, upcoming = [];
+      res.forEach(function(r){
+        (r.events || []).forEach(function(ev){
+          var g = parseVascoSafe(ev);
+          if (g && (g.state === "pre" || g.state === "in") && !seen[g.id]) { seen[g.id] = 1; upcoming.push(g); }
+        });
+      });
+      var results = [];
+      for (var i = 0; i < res.length && !results.length; i++) {
+        var bucket = [];
+        (res[i].events || []).forEach(function(ev){
+          var g = parseVascoSafe(ev);
+          if (g && g.state === "post") bucket.push(g);
+        });
+        if (bucket.length) results = bucket;
+      }
+      VASCO.data = upcoming.concat(results);
+      VASCO.failed = false;
+      renderVasco();
+    });
   }).catch(function(){
     VASCO.data = null;
     VASCO.failed = true;
