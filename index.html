@@ -14,49 +14,55 @@
   :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
   html{-webkit-text-size-adjust:100%}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 14px 28px;max-width:860px;margin:0 auto}
-  header{display:flex;align-items:center;gap:10px;padding:18px 2px 14px}
+  header{display:flex;align-items:center;gap:10px;padding:18px 2px 6px}
   .cross{position:relative;width:22px;height:22px;flex:0 0 22px}
   .cross::before,.cross::after{content:"";position:absolute;background:var(--red);border-radius:2px}
   .cross::before{left:8px;top:0;width:6px;height:22px}
   .cross::after{left:0;top:8px;width:22px;height:6px}
   h1{font-size:21px;letter-spacing:.5px}
   h1 span{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:0}
-  .sub{color:var(--muted);font-size:13px;margin:2px 2px 14px}
-  h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;margin:22px 2px 10px;color:#e5e5e5}
-  .player-wrap{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .player{position:relative;width:100%;aspect-ratio:16/9;background:#000}
-  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
-  .player .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:20px;line-height:1.5}
-  .now{padding:10px 12px;font-size:14px;background:var(--card);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .now b{color:#fff}
-  .now span{color:var(--muted)}
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  button,.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:600;padding:12px 14px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
-  button:active,.btn:active{transform:scale(.98)}
-  button.active{background:#fff;color:#000;border-color:#fff}
-  button:disabled{opacity:.4;cursor:default}
-  .btn-primary{background:var(--red);border-color:var(--red);color:#fff;flex:1}
-  .btn-open{flex:1}
-  .note{color:var(--muted);font-size:13px;line-height:1.55;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .sub{color:var(--muted);font-size:13px;margin:2px 2px 12px;line-height:1.5}
+  .tabs{position:sticky;top:0;z-index:20;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:46px}
+  .tab.active{background:#fff;color:#000;border-color:#fff}
+  h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;margin:20px 2px 10px;color:#e5e5e5}
+  .msg{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center}
+  .game{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;cursor:pointer;color:var(--text);appearance:none}
+  .game:active{transform:scale(.99)}
+  .league{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .live{background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:2px 8px;border-radius:999px;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .team{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:600;padding:2px 0}
+  .team .score{font-variant-numeric:tabular-nums;font-weight:800}
+  .title{font-size:16px;font-weight:700;line-height:1.35;padding:2px 0}
+  .meta{color:var(--muted);font-size:13px;margin-top:7px}
+  .meta b{color:#fca5a5;font-weight:700}
+  .channels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .channel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .channel b{display:block;font-size:16px;margin-bottom:10px}
+  .channel .row{display:flex;gap:8px}
+  .mini{flex:1;text-align:center;text-decoration:none;background:var(--card2);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:700;padding:10px 6px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .note{color:var(--muted);font-size:13px;line-height:1.55;margin:0 2px 12px}
   .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .door{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-align:left;width:100%}
+  .door{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-decoration:none;color:var(--text)}
   .door b{display:block;font-size:17px;margin-bottom:4px}
   .door span{color:var(--muted);font-size:13px}
-  .door.active{border-color:#fff}
-  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:10px}
-  label{font-size:13px;color:var(--muted);display:grid;gap:6px}
-  input{background:#0f0f0f;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:16px;padding:12px;width:100%}
-  input:focus{outline:2px solid var(--red);outline-offset:0;border-color:transparent}
-  .save{background:#fff;color:#000;border-color:#fff;width:100%}
-  .game{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;width:100%;text-align:left}
-  .game.active{border-color:var(--red)}
-  .game .info{flex:1;min-width:0}
-  .game b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .game span{color:var(--muted);font-size:13px}
-  .del{background:transparent;border-color:var(--line);color:#f87171;padding:10px 12px;min-height:44px;font-size:14px}
-  .empty{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center}
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#141414;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;transform:translateY(105%);transition:transform .25s ease}
+  .sheet.open{transform:translateY(0)}
+  .sheet-bg.open{display:block}
+  .sheet h3{font-size:19px;line-height:1.35;margin-bottom:6px;padding-right:44px}
+  .sheet .smeta{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:8px}
+  .sheet .sscore{font-size:17px;font-weight:800;margin-bottom:6px}
+  .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:19px;cursor:pointer}
+  .watch{display:block;width:100%;text-align:center;text-decoration:none;font-size:17px;font-weight:800;padding:16px;border-radius:12px;margin-top:10px;min-height:54px}
+  .watch.max{background:var(--red);color:#fff}
+  .watch.mais{background:#fff;color:#000}
+  .sheet .plain{color:var(--muted);font-size:13px;line-height:1.55;margin-top:14px}
   footer{color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
-  @media (max-width:480px){.doors{grid-template-columns:1fr 1fr}h1{font-size:19px}button,.btn{font-size:14px;padding:12px 10px}}
+  .updated{color:var(--muted);font-size:12px;margin:6px 2px 0}
+  @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -64,183 +70,236 @@
   <div class="cross" aria-hidden="true"></div>
   <h1>COACH PRO <span>— Private</span></h1>
 </header>
-<p class="sub">Your own watch page. Pick a game, watch here. Nobody else&rsquo;s directory, no signup.</p>
+<p class="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
 
-<div class="player-wrap">
-  <div class="player">
-    <div class="placeholder" id="placeholder">No game selected yet.<br>Tap a watch door below, or add a game in My Games.</div>
-    <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer" style="display:none"></iframe>
-  </div>
-  <div class="now" id="nowPlaying"><span>Now playing:</span> <b>Nothing selected</b></div>
-</div>
+<nav class="tabs" id="tabs">
+  <button type="button" class="tab active" data-tab="soccer">Soccer</button>
+  <button type="button" class="tab" data-tab="ufc">UFC</button>
+  <button type="button" class="tab" data-tab="nba">NBA</button>
+  <button type="button" class="tab" data-tab="nfl">NFL</button>
+  <button type="button" class="tab" data-tab="braziltv">Brazil TV</button>
+</nav>
 
-<div class="row">
-  <a class="btn btn-open" id="openSource" href="#" target="_blank" rel="noopener" style="pointer-events:none;opacity:.4">Open source &#8599;</a>
-  <button type="button" id="reloadBtn">Reload player</button>
-</div>
-
-<div class="row" role="group" aria-label="Source switcher">
-  <button type="button" class="src-btn" data-src="0" disabled>Source 1</button>
-  <button type="button" class="src-btn" data-src="1" disabled>Source 2</button>
-  <button type="button" class="src-btn" data-src="2" disabled>Source 3</button>
-</div>
-<p class="note">If one source flickers, tap Source 2 or Source 3 — it switches to the backup for the same game instantly, without leaving this page.<br><br>If the player stays black/blank, tap <b>Open source</b> — that source blocks playing inside other pages.</p>
+<main>
+  <section id="panel-soccer"><h2>Soccer — Today</h2><div id="list-soccer"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-ufc" hidden><h2>UFC — Today</h2><div id="list-ufc"><div class="msg">Loading today&rsquo;s events&hellip;</div></div></section>
+  <section id="panel-nba" hidden><h2>NBA — Today</h2><div id="list-nba"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-nfl" hidden><h2>NFL — Today</h2><div id="list-nfl"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-braziltv" hidden>
+    <h2>Brazil TV</h2>
+    <p class="note">Tap a channel, then pick your watch door.</p>
+    <div class="channels" id="channels"></div>
+  </section>
+  <p class="updated" id="updated"></p>
+</main>
 
 <h2>Watch Doors</h2>
-<div class="doors" id="doors"></div>
-
-<h2>My Games</h2>
-<form id="addForm">
-  <label>Game title
-    <input id="fTitle" type="text" placeholder="Vasco x Flamengo" required autocomplete="off">
-  </label>
-  <label>Date / time
-    <input id="fTime" type="text" placeholder="Today 7:30 PM" autocomplete="off">
-  </label>
-  <label>Source 1 URL (required)
-    <input id="fS1" type="url" placeholder="Paste the watch link" required autocomplete="off">
-  </label>
-  <label>Source 2 URL (optional backup)
-    <input id="fS2" type="url" placeholder="Backup link, if you have one" autocomplete="off">
-  </label>
-  <label>Source 3 URL (optional backup)
-    <input id="fS3" type="url" placeholder="Second backup link, if you have one" autocomplete="off">
-  </label>
-  <button type="submit" class="save">Save game</button>
-</form>
-
-<div id="gameList" style="margin-top:12px"></div>
-<div class="empty" id="emptyState">No games yet — add the first one.</div>
+<div class="doors">
+  <a class="door" href="https://futemax.diamonds" target="_blank" rel="noopener"><b>FuteMAX</b><span>Your bookmark — watch live</span></a>
+  <a class="door" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener"><b>FuteMais</b><span>Your bookmark — watch live</span></a>
+</div>
 
 <footer>Private page for your own use. Only watch content you have the right to watch.</footer>
 
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <button type="button" class="close" id="sheetClose" aria-label="Close">&times;</button>
+  <h3 id="sheetTitle"></h3>
+  <div class="smeta" id="sheetMeta"></div>
+  <div class="sscore" id="sheetScore"></div>
+  <a class="watch max" href="https://futemax.diamonds" target="_blank" rel="noopener">Watch on FuteMAX</a>
+  <a class="watch mais" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener">Watch on FuteMais</a>
+  <p class="plain">These sites don&rsquo;t give a direct link per game — the site opens at its live page, tap the game there.</p>
+</div>
+
 <script>
-(function(){
-  "use strict";
-  var DOORS = [
-    { name: "FuteMAX", desc: "Your bookmark — watch live", url: "https://futemax.diamonds" },
-    { name: "FuteMais", desc: "Your bookmark — watch live", url: "https://apk.futemais.net/app2/" }
-  ];
-  var KEY = "rodwatch-games-v1";
-  var player = document.getElementById("player");
-  var placeholder = document.getElementById("placeholder");
-  var nowPlaying = document.getElementById("nowPlaying");
-  var openSource = document.getElementById("openSource");
-  var srcBtns = Array.prototype.slice.call(document.querySelectorAll(".src-btn"));
-  var current = { title: "", sources: [], index: -1, id: null };
+"use strict";
+var API = "https://site.api.espn.com/apis/site/v2/sports/";
+var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","uefa.champions","uefa.europa"];
+var CATEGORIES = {
+  soccer: SOCCER_LEAGUES.map(function(l){ return "soccer/" + l; }),
+  ufc: ["mma/ufc"],
+  nba: ["basketball/nba"],
+  nfl: ["football/nfl"]
+};
+var EMPTY_TEXT = {
+  soccer: "No games today in this category.",
+  ufc: "No UFC events today.",
+  nba: "No games today in this category.",
+  nfl: "No games today in this category."
+};
+var CHANNELS = ["Globo","SporTV","Premiere","Band","SBT","Record","ESPN Brasil","CazéTV"];
+var DOOR_MAX = "https://futemax.diamonds";
+var DOOR_MAIS = "https://apk.futemais.net/app2/";
+var loaded = { soccer:false, ufc:false, nba:false, nfl:false };
+var activeTab = "soccer";
 
-  function loadGames(){
-    try { var g = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(g) ? g : []; }
-    catch(e){ return []; }
-  }
-  function saveGames(g){ localStorage.setItem(KEY, JSON.stringify(g)); }
-
-  function setSource(i){
-    if(i < 0 || i >= current.sources.length || !current.sources[i]) return;
-    current.index = i;
-    player.src = current.sources[i];
-    player.style.display = "block";
-    placeholder.style.display = "none";
-    openSource.href = current.sources[i];
-    openSource.style.pointerEvents = "auto";
-    openSource.style.opacity = "1";
-    srcBtns.forEach(function(b, idx){
-      b.classList.toggle("active", idx === i);
+function todayParam(){
+  var d = new Date();
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return "" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate());
+}
+function el(tag, cls, text){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function competitorName(c){
+  if (!c) return "";
+  if (c.team && (c.team.displayName || c.team.name)) return c.team.displayName || c.team.name;
+  if (c.athlete && (c.athlete.displayName || c.athlete.fullName)) return c.athlete.displayName || c.athlete.fullName;
+  return "";
+}
+function parseEvent(ev, leagueName, isMMA){
+  var comp = (ev.competitions && ev.competitions[0]) || {};
+  var st = (ev.status && ev.status.type) || (comp.status && comp.status.type) || {};
+  var competitors = comp.competitors || [];
+  var rows = [];
+  if (!isMMA) {
+    var sorted = competitors.slice().sort(function(a,b){
+      if (a.homeAway === b.homeAway) return 0;
+      return a.homeAway === "home" ? -1 : 1;
     });
-    nowPlaying.innerHTML = "";
-    var s = document.createElement("span"); s.textContent = "Now playing: ";
-    var b = document.createElement("b"); b.textContent = current.title + " — Source " + (i + 1);
-    nowPlaying.appendChild(s); nowPlaying.appendChild(b);
-    renderGames();
-    renderDoors();
-  }
-
-  function select(title, sources, id){
-    current = { title: title, sources: sources.filter(function(u){ return !!u; }), index: -1, id: id || null };
-    srcBtns.forEach(function(b, idx){ b.disabled = idx >= current.sources.length; });
-    if(current.sources.length){ setSource(0); }
-  }
-
-  function renderDoors(){
-    var wrap = document.getElementById("doors");
-    wrap.innerHTML = "";
-    DOORS.forEach(function(d){
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "door" + (current.id === "door:" + d.name ? " active" : "");
-      var b = document.createElement("b"); b.textContent = d.name;
-      var s = document.createElement("span"); s.textContent = d.desc;
-      btn.appendChild(b); btn.appendChild(s);
-      btn.addEventListener("click", function(){ select(d.name, [d.url], "door:" + d.name); });
-      wrap.appendChild(btn);
+    sorted.forEach(function(c){
+      rows.push({ name: competitorName(c), score: (c.score == null || c.score === "") ? null : String(c.score) });
     });
   }
-
-  function renderGames(){
-    var games = loadGames();
-    var list = document.getElementById("gameList");
-    var empty = document.getElementById("emptyState");
-    list.innerHTML = "";
-    empty.style.display = games.length ? "none" : "block";
-    games.forEach(function(g){
-      var row = document.createElement("div");
-      row.className = "game" + (current.id === g.id ? " active" : "");
-      var info = document.createElement("div"); info.className = "info";
-      var b = document.createElement("b"); b.textContent = g.title;
-      var s = document.createElement("span"); s.textContent = g.time || "";
-      info.appendChild(b); info.appendChild(s);
-      info.addEventListener("click", function(){ select(g.title, [g.s1, g.s2, g.s3], g.id); });
-      var del = document.createElement("button");
-      del.type = "button"; del.className = "del"; del.textContent = "Delete";
-      del.addEventListener("click", function(){
-        saveGames(loadGames().filter(function(x){ return x.id !== g.id; }));
-        if(current.id === g.id){
-          current = { title: "", sources: [], index: -1, id: null };
-          player.removeAttribute("src"); player.style.display = "none";
-          placeholder.style.display = "flex";
-          openSource.href = "#"; openSource.style.pointerEvents = "none"; openSource.style.opacity = ".4";
-          srcBtns.forEach(function(x){ x.disabled = true; x.classList.remove("active"); });
-          nowPlaying.innerHTML = "<span>Now playing:</span> <b>Nothing selected</b>";
-        }
-        renderGames(); renderDoors();
+  return {
+    id: String(ev.id || ev.name || ""),
+    title: ev.name || "",
+    rows: rows,
+    league: leagueName || "",
+    date: ev.date ? new Date(ev.date) : null,
+    state: st.state || "pre",
+    detail: st.detail || "",
+    shortDetail: st.shortDetail || "",
+    displayClock: (ev.status && ev.status.displayClock) || (comp.status && comp.status.displayClock) || ""
+  };
+}
+function kickoffText(g){
+  if (!g.date || isNaN(g.date.getTime())) return "";
+  return g.date.toLocaleTimeString([], { hour:"numeric", minute:"2-digit" });
+}
+function metaText(g){
+  if (g.state === "in") return (g.displayClock ? g.displayClock + " · " : "") + (g.shortDetail || g.detail || "Live");
+  if (g.state === "post") return g.shortDetail || g.detail || "Final";
+  var t = kickoffText(g);
+  return t ? ("Starts " + t) : (g.detail || "");
+}
+function scoreLine(g){
+  var parts = [];
+  g.rows.forEach(function(r){ if (r.score != null) parts.push(r.name + " " + r.score); });
+  return parts.join("  —  ");
+}
+function buildCard(g){
+  var card = el("button", "game"); card.type = "button";
+  var lg = el("div", "league");
+  lg.appendChild(el("span", null, g.league));
+  if (g.state === "in") lg.appendChild(el("span", "live", "LIVE"));
+  card.appendChild(lg);
+  if (g.rows.length) {
+    g.rows.forEach(function(r){
+      var row = el("div", "team");
+      row.appendChild(el("span", null, r.name));
+      if (r.score != null && g.state !== "pre") row.appendChild(el("span", "score", r.score));
+      card.appendChild(row);
+    });
+  } else {
+    card.appendChild(el("div", "title", g.title));
+  }
+  var meta = el("div", "meta");
+  if (g.state === "in") { var b = el("b", null, metaText(g)); meta.appendChild(b); }
+  else meta.textContent = metaText(g);
+  card.appendChild(meta);
+  card.addEventListener("click", function(){ openSheet(g); });
+  return card;
+}
+function renderList(cat, games, failed){
+  var box = document.getElementById("list-" + cat);
+  box.innerHTML = "";
+  if (failed) {
+    box.appendChild(el("div", "msg", "Couldn’t load today’s list — check connection and reload"));
+    return;
+  }
+  if (!games.length) { box.appendChild(el("div", "msg", EMPTY_TEXT[cat])); return; }
+  var order = { "in":0, "pre":1, "post":2 };
+  games.sort(function(a,b){
+    var s = (order[a.state]||1) - (order[b.state]||1);
+    if (s) return s;
+    var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
+    return ta - tb;
+  });
+  games.forEach(function(g){ box.appendChild(buildCard(g)); });
+}
+function loadCategory(cat){
+  var paths = CATEGORIES[cat];
+  var isMMA = (cat === "ufc");
+  var jobs = paths.map(function(p){
+    return fetch(API + p + "/scoreboard?dates=" + todayParam())
+      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(d){
+        var leagueName = (d.leagues && d.leagues[0] && d.leagues[0].name) || "";
+        return (d.events || []).map(function(ev){ return parseEvent(ev, leagueName, isMMA); });
       });
-      row.appendChild(info); row.appendChild(del);
-      list.appendChild(row);
+  });
+  return Promise.allSettled(jobs).then(function(results){
+    var games = [], ok = 0;
+    results.forEach(function(res){
+      if (res.status === "fulfilled") { ok++; games = games.concat(res.value); }
     });
-  }
-
-  srcBtns.forEach(function(b){
-    b.addEventListener("click", function(){ setSource(parseInt(b.getAttribute("data-src"), 10)); });
+    loaded[cat] = true;
+    renderList(cat, games, ok === 0);
+    var u = document.getElementById("updated");
+    if (u) u.textContent = "Updated " + new Date().toLocaleTimeString([], { hour:"numeric", minute:"2-digit", second:"2-digit" });
   });
-
-  document.getElementById("reloadBtn").addEventListener("click", function(){
-    if(current.index >= 0){ var i = current.index; player.src = ""; setSource(i); }
+}
+function loadAll(){
+  Object.keys(CATEGORIES).forEach(function(cat){ loadCategory(cat); });
+}
+/* Brazil TV channel cards */
+(function buildChannels(){
+  var wrap = document.getElementById("channels");
+  CHANNELS.forEach(function(name){
+    var card = el("div", "channel");
+    card.appendChild(el("b", null, name));
+    var row = el("div", "row");
+    var a1 = el("a", "mini", "FuteMAX"); a1.href = DOOR_MAX; a1.target = "_blank"; a1.rel = "noopener";
+    var a2 = el("a", "mini", "FuteMais"); a2.href = DOOR_MAIS; a2.target = "_blank"; a2.rel = "noopener";
+    row.appendChild(a1); row.appendChild(a2);
+    card.appendChild(row);
+    wrap.appendChild(card);
   });
-
-  document.getElementById("addForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var title = document.getElementById("fTitle").value.trim();
-    var s1 = document.getElementById("fS1").value.trim();
-    if(!title || !s1) return;
-    var games = loadGames();
-    var g = {
-      id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      title: title,
-      time: document.getElementById("fTime").value.trim(),
-      s1: s1,
-      s2: document.getElementById("fS2").value.trim(),
-      s3: document.getElementById("fS3").value.trim()
-    };
-    games.push(g);
-    saveGames(games);
-    e.target.reset();
-    renderGames();
-    select(g.title, [g.s1, g.s2, g.s3], g.id);
-  });
-
-  renderDoors();
-  renderGames();
 })();
+/* Tabs */
+document.getElementById("tabs").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".tab") : null;
+  if (!btn) return;
+  activeTab = btn.getAttribute("data-tab");
+  var tabs = document.querySelectorAll(".tab");
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === btn);
+  ["soccer","ufc","nba","nfl","braziltv"].forEach(function(t){
+    document.getElementById("panel-" + t).hidden = (t !== activeTab);
+  });
+});
+/* Detail sheet */
+var sheet = document.getElementById("sheet"), sheetBg = document.getElementById("sheetBg");
+function openSheet(g){
+  document.getElementById("sheetTitle").textContent = g.title || g.rows.map(function(r){ return r.name; }).join(" vs ");
+  var meta = [];
+  if (g.league) meta.push(g.league);
+  if (g.state === "pre" && g.date) meta.push(g.date.toLocaleDateString([], { weekday:"short", month:"short", day:"numeric" }) + " · " + kickoffText(g));
+  meta.push(metaText(g));
+  document.getElementById("sheetMeta").textContent = meta.join(" · ");
+  document.getElementById("sheetScore").textContent = (g.state !== "pre") ? scoreLine(g) : "";
+  sheet.classList.add("open"); sheetBg.classList.add("open");
+}
+function closeSheet(){ sheet.classList.remove("open"); sheetBg.classList.remove("open"); }
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+sheetBg.addEventListener("click", closeSheet);
+
+loadAll();
+setInterval(loadAll, 60000);
 </script>
 </body>
 </html>
