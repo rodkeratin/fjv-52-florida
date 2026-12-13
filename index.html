@@ -7,11 +7,11 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v14.2";
+var BUILD = "v14.8";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#5c5c5c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,7 +23,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 <title>FJV 52 Florida — Private</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
+  :root{--bg:#5c5c5c;--card:#6c6c6c;--card2:#787878;--line:#8c8c8c;--text:#f7f7f7;--muted:#e1e1e1;--red:#e30613;--radius:14px}
   html{-webkit-text-size-adjust:100%;max-width:100%}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 14px calc(106px + env(safe-area-inset-bottom,0px));max-width:860px;margin:0 auto;width:100%}
   img{max-width:100%}
@@ -48,6 +48,8 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .chip{flex:0 1 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
   .chip.active{background:#fff;color:#000;border-color:#fff}
   h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;margin:20px 2px 10px;color:#e5e5e5}
+  .grphead{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
+  .grphead:first-child{margin-top:2px}
   .msg{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center}
   .game{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;cursor:pointer;color:var(--text);appearance:none}
   .game:active{transform:scale(.99)}
@@ -59,7 +61,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .team .score{font-variant-numeric:tabular-nums;font-weight:800;flex:0 0 auto}
   .title{font-size:16px;font-weight:700;line-height:1.35;padding:2px 0}
   .meta{color:var(--muted);font-size:13px;margin-top:7px}
-  .meta b{color:#fca5a5;font-weight:700}
+  .meta b{color:#fecaca;font-weight:700}
   .channels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .channel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
   .channel b{display:block;font-size:16px;margin-bottom:10px}
@@ -71,7 +73,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .door b{display:block;font-size:17px;margin-bottom:4px}
   .door span{color:var(--muted);font-size:13px}
   .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:40;display:none}
-  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#141414;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;transform:translateY(105%);transition:transform .25s ease;max-height:92vh;overflow-y:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#646464;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;transform:translateY(105%);transition:transform .25s ease;max-height:92vh;overflow-y:auto}
   /* ---- live stadium field (soccer detail) — TRANSPLANTED VERBATIM from Coach Pro
      (coach-live.html): identical HTML structure, CSS and JS. Only the data
      wiring differs (ESPN summary instead of the Odds API). ---- */
@@ -191,7 +193,8 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   footer{color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
   .updated{color:var(--muted);font-size:12px;margin:6px 2px 0}
 
-  .applogo{width:54px;height:54px;border-radius:13px;flex:0 0 54px;object-fit:cover;display:block}
+  .applogo{width:54px;height:54px;border-radius:13px;flex:0 0 54px;object-fit:cover;display:block;cursor:pointer;transition:transform .12s ease,opacity .12s ease}
+  .applogo:active{transform:scale(.93);opacity:.85}
   .priv{color:var(--muted);font-weight:500;font-size:14px}
   h2,.tab,.chip,.appname{font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;letter-spacing:.4px}
   .appname{font-size:17px;line-height:1.18;flex:1 1 auto;min-width:0}
@@ -212,14 +215,24 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .vascohead{text-align:center;padding:16px 0 0}
   .vascobadge{width:84px;height:84px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 4px}
   .vascohead h2{margin-top:6px}
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:860px;margin:0 auto;height:calc(74px + env(safe-area-inset-bottom,0px));background:rgba(10,10,10,.97);border-top:1px solid var(--line)}
-  .dockbtn{position:absolute;bottom:calc(9px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:2px solid #777;appearance:none;cursor:pointer;background:radial-gradient(circle at 34% 28%,#ffffff,#d7d7d7 42%,#9a9a9a 76%,#747474);color:#111;font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:860px;margin:0 auto;height:calc(86px + env(safe-area-inset-bottom,0px));background:rgba(92,92,92,.97);border-top:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-evenly;padding-top:8px}
+  .dockbtn{flex:0 0 auto;width:70px;height:70px;border-radius:50%;border:2px solid #777;appearance:none;cursor:pointer;background:radial-gradient(circle at 34% 28%,#ffffff,#d7d7d7 42%,#9a9a9a 76%,#747474);color:#111;font-family:"Arial Black","Segoe UI",system-ui,-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
   .dockbtn .dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
-  #homeBtn{left:26px}
-  #liveBtn{right:26px}
-  .dockbtn.ball{left:50%;transform:translateX(-50%);bottom:calc(15px + env(safe-area-inset-bottom,0px));width:70px;height:70px;overflow:hidden;border-color:#888}
+  .dockbtn.ball{overflow:hidden;border-color:#888}
   .dockbtn.ball img{width:100%;height:100%;object-fit:cover;display:block}
-  .dockbtn.active{border-color:#fff;box-shadow:0 0 0 2px #0a0a0a,0 0 0 4.5px #fff}
+  .dockbtn.active{border-color:#fff;box-shadow:0 0 0 2px #5c5c5c,0 0 0 4.5px #fff}
+  /* v14.8 (Rodrigo correction): the gray belongs to the APP, not the
+     logo. Dark theme is rebuilt on his reference gray #666666 family
+     (page bg #5c5c5c, cards #6c6c6c / #787878, lines #8c8c8c, secondary
+     text lightened to #e1e1e1 so every label survives on the gray;
+     active pills stay white, red accents stay red). The watermark is
+     the REAL Familia USA badge again — true color, NO filter — simply
+     faded with plain opacity (dark .16 / light .14), large and fixed
+     behind everything, exactly the v14.4 treatment at the v14.7 size.
+     clip-path still trims the source PNG's opaque square corners to
+     the badge disc (disc = 92% of the frame). */
+  .bgmark{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(97vw,570px);height:auto;opacity:.16;z-index:-1;pointer-events:none;clip-path:circle(46% at 50% 50%)}
+  [data-theme="light"] .bgmark{opacity:.14}
   .res{font-size:11px;font-weight:800;letter-spacing:.4px;padding:2px 8px;border-radius:999px;color:#fff;text-transform:none}
   .res.resW{background:#15803d}
   .res.resD{background:#525252}
@@ -247,7 +260,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .brave-mini a{color:#fca5a5;font-weight:700}
   .xsheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:42;display:none}
   .xsheet-bg.open{display:block}
-  .xsheet{position:fixed;left:0;right:0;bottom:0;z-index:43;background:#141414;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;transform:translateY(105%);transition:transform .25s ease;max-height:86vh;overflow-y:auto}
+  .xsheet{position:fixed;left:0;right:0;bottom:0;z-index:43;background:#646464;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;transform:translateY(105%);transition:transform .25s ease;max-height:86vh;overflow-y:auto}
   .xsheet.open{transform:translateY(0)}
   .xsheet h3{font-size:19px;line-height:1.35;margin-bottom:10px;padding-right:44px}
   .xclose{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:19px;cursor:pointer}
@@ -259,7 +272,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .tsec{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
   .trow{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:11px 12px;margin-bottom:8px}
   .trow-top{display:flex;align-items:center;gap:8px}
-  .tstar{appearance:none;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:#666;padding:4px;min-width:40px;min-height:40px;flex:0 0 auto}
+  .tstar{appearance:none;background:none;border:none;font-size:24px;line-height:1;cursor:pointer;color:#d4d4d4;padding:4px;min-width:40px;min-height:40px;flex:0 0 auto}
   .tstar.on{color:#fbbf24}
   .tname{font-size:15.5px;font-weight:700;min-width:0;overflow-wrap:break-word}
   .tsport{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;flex:0 0 auto}
@@ -288,7 +301,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .themebtn{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.3px;white-space:nowrap}
   /* ================= v12: VASCO NEWS entry points + version stamp ================= */
   .vnews-btn{display:block;width:100%;margin:12px 0 2px}
-  .vnews-link{display:inline-block;color:var(--red);font-size:13.5px;font-weight:800;letter-spacing:.4px;margin-top:7px;cursor:pointer;text-transform:uppercase}
+  .vnews-link{display:inline-block;color:#ff7a82;font-size:13.5px;font-weight:800;letter-spacing:.4px;margin-top:7px;cursor:pointer;text-transform:uppercase}
   .verstamp{color:var(--muted);font-size:11px;text-align:center;margin-top:8px;letter-spacing:.6px}
   /* ===== VASCO NEWS — TRANSPLANTED VERBATIM from Coach Pro (coach-live.html):
      Coach's own CSS rules, scoped to this app's #panel-news view, with Coach's
@@ -393,6 +406,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </style>
 </head>
 <body>
+<img class="bgmark" src="logo-usa.png" alt="" aria-hidden="true">
 <div class="brave" id="braveBanner" hidden>
   <button type="button" class="brave-x" id="braveClose" aria-label="Close">&times;</button>
   <h3 id="braveTitle"></h3>
@@ -424,7 +438,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <button type="button" class="themebtn" id="themeBtn" aria-label="Theme"></button>
 </div>
 <header>
-  <img class="applogo" src="logo-usa.png" alt="FJV 52 Florida">
+  <img class="applogo" id="appLogo" src="logo-usa.png" alt="FJV 52 Florida" role="button" tabindex="0" aria-label="Vasco da Gama">
   <h1 class="appname">FJV 52 Florida <span class="priv">— Private</span></h1>
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
@@ -437,6 +451,8 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 <p class="brave-mini" id="braveMini" hidden><a id="braveMiniLink" href="https://brave.com/download/" target="_blank" rel="noopener"></a></p>
 
 <nav class="tabs" id="tabs">
+  <button type="button" class="tab" data-tab="all">All</button>
+  <button type="button" class="tab" data-tab="live">Live</button>
   <button type="button" class="tab active" data-tab="soccer">Soccer</button>
   <button type="button" class="tab" data-tab="ufc">UFC</button>
   <button type="button" class="tab" data-tab="nba">NBA</button>
@@ -447,6 +463,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </nav>
 
 <main>
+  <section id="panel-all" hidden><h2 id="h-all">All Sports — Today</h2><div id="list-all"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-soccer"><h2 id="h-soccer">Soccer — Today</h2><div class="chips" id="leagueChips"></div><div id="list-soccer"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-ufc" hidden><h2 id="h-ufc">UFC — Today</h2><div id="list-ufc"><div class="msg">Loading today&rsquo;s events&hellip;</div></div></section>
   <section id="panel-nba" hidden><h2 id="h-nba">NBA — Today</h2><div id="list-nba"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
@@ -454,7 +471,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <section id="panel-baseball" hidden><h2 id="h-baseball">Baseball — Today</h2><div id="list-baseball"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-hockey" hidden><h2 id="h-hockey">Hockey — Today</h2><div id="list-hockey"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-live" hidden><h2 id="h-live">Live Now</h2><div id="list-live"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
-  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="logo-usa.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><button type="button" class="actbtn vnews-btn" id="vascoNewsBtn"></button><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><button type="button" class="howlink" id="vascoAlertsNote"></button></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="logo-usa.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><button type="button" class="howlink" id="vascoAlertsNote"></button></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-news" hidden>
 <div class="newshead"><img class="newslogo" src="logo-usa.png" alt=""><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
   <div class="newssec" data-i18n="watchLive" style="margin-top:2px">Watch Live</div>
@@ -500,12 +517,12 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v14.2</p>
+<p class="verstamp" id="verStamp">v14.8</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
-  <button type="button" class="dockbtn ball" id="vascoBtn" aria-label="Vasco da Gama"><img src="logo-usa.png" alt=""></button>
   <button type="button" class="dockbtn" id="liveBtn"><span class="dot"></span><span>LIVE</span></button>
+  <button type="button" class="dockbtn" id="newsBtn"><span id="newsBtnLabel">NEWS</span></button>
 </nav>
 
 <div class="xsheet-bg" id="xBg"></div>
@@ -586,13 +603,13 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v14.2";
+var BUILD = "v14.8";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
   sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
-  tabSoccer: "Soccer", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Baseball", tabHockey: "Hockey", tabBrazilTv: "Brazil TV",
-  hSoccer: "Soccer — Today", hUfc: "UFC — Today", hNba: "NBA — Today", hNfl: "NFL — Today", hBaseball: "Baseball — Today", hHockey: "Hockey — Today", hBrazilTv: "Brazil TV",
+  tabAll: "All", tabLive: "Live", tabSoccer: "Soccer", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Baseball", tabHockey: "Hockey", tabBrazilTv: "Brazil TV",
+  hAll: "All Sports — Today", hSoccer: "Soccer — Today", hUfc: "UFC — Today", hNba: "NBA — Today", hNfl: "NFL — Today", hBaseball: "Baseball — Today", hHockey: "Hockey — Today", hBrazilTv: "Brazil TV",
   loadingGames: "Loading today’s games…", loadingEvents: "Loading today’s events…",
   emptyGeneric: "No games today in this category.", emptyUfc: "No UFC events today.", emptyBaseball: "No baseball games today.", emptyHockey: "No hockey games today.",
   loadError: "Couldn’t load today’s list — check connection and reload",
@@ -602,7 +619,7 @@ en: {
   watchOnMax: "Watch on FuteMAX", watchOnMais: "Watch on FuteMais",
   sheetPlain: "These sites don’t give a direct link per game — the site opens at its live page, tap the game there.",
   updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh", chipAll: "All",
-  liveNow: "Live Now", emptyLive: "No games live right now",
+  liveNow: "Live Now", emptyLive: "No games live right now", dockNews: "NEWS",
   nextGame: "Next Game", upcoming: "Upcoming", recentResults: "Recent Results",
   vascoUnavailable: "Vasco schedule not available right now", vascoLoading: "Loading Vasco…",
   nextSeasonPending: "Next season schedule not published yet",
@@ -670,8 +687,8 @@ en: {
 },
 es: {
   sub: "Los partidos de hoy, en vivo. Toca un partido y elige dónde verlo. Nada que configurar.",
-  tabSoccer: "Fútbol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Béisbol", tabHockey: "Hockey", tabBrazilTv: "TV Brasil",
-  hSoccer: "Fútbol — Hoy", hUfc: "UFC — Hoy", hNba: "NBA — Hoy", hNfl: "NFL — Hoy", hBaseball: "Béisbol — Hoy", hHockey: "Hockey — Hoy", hBrazilTv: "TV Brasil",
+  tabAll: "Todos", tabLive: "En vivo", tabSoccer: "Fútbol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Béisbol", tabHockey: "Hockey", tabBrazilTv: "TV Brasil",
+  hAll: "Todos los deportes — Hoy", hSoccer: "Fútbol — Hoy", hUfc: "UFC — Hoy", hNba: "NBA — Hoy", hNfl: "NFL — Hoy", hBaseball: "Béisbol — Hoy", hHockey: "Hockey — Hoy", hBrazilTv: "TV Brasil",
   loadingGames: "Cargando los partidos de hoy…", loadingEvents: "Cargando los eventos de hoy…",
   emptyGeneric: "Hoy no hay partidos en esta categoría.", emptyUfc: "Hoy no hay eventos de UFC.", emptyBaseball: "Hoy no hay partidos de béisbol.", emptyHockey: "Hoy no hay partidos de hockey.",
   loadError: "No se pudo cargar la lista de hoy — revisa tu conexión y recarga",
@@ -681,7 +698,7 @@ es: {
   watchOnMax: "Ver en FuteMAX", watchOnMais: "Ver en FuteMais",
   sheetPlain: "Estos sitios no dan un enlace directo por partido — el sitio se abre en su página en vivo, toca el partido allí.",
   updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar", chipAll: "Todos",
-  liveNow: "En Vivo Ahora", emptyLive: "No hay partidos en vivo ahora",
+  liveNow: "En Vivo Ahora", emptyLive: "No hay partidos en vivo ahora", dockNews: "NOTICIAS",
   nextGame: "Próximo Partido", upcoming: "Próximos Partidos", recentResults: "Resultados Recientes",
   vascoUnavailable: "El calendario de Vasco no está disponible ahora", vascoLoading: "Cargando Vasco…",
   nextSeasonPending: "El calendario de la próxima temporada aún no se publicó",
@@ -749,8 +766,8 @@ es: {
 },
 pt: {
   sub: "Os jogos de hoje, ao vivo. Toque em um jogo e escolha onde assistir. Nada para configurar.",
-  tabSoccer: "Futebol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Beisebol", tabHockey: "Hóquei", tabBrazilTv: "TV Brasil",
-  hSoccer: "Futebol — Hoje", hUfc: "UFC — Hoje", hNba: "NBA — Hoje", hNfl: "NFL — Hoje", hBaseball: "Beisebol — Hoje", hHockey: "Hóquei — Hoje", hBrazilTv: "TV Brasil",
+  tabAll: "Todos", tabLive: "Ao vivo", tabSoccer: "Futebol", tabUfc: "UFC", tabNba: "NBA", tabNfl: "NFL", tabBaseball: "Beisebol", tabHockey: "Hóquei", tabBrazilTv: "TV Brasil",
+  hAll: "Todos os esportes — Hoje", hSoccer: "Futebol — Hoje", hUfc: "UFC — Hoje", hNba: "NBA — Hoje", hNfl: "NFL — Hoje", hBaseball: "Beisebol — Hoje", hHockey: "Hóquei — Hoje", hBrazilTv: "TV Brasil",
   loadingGames: "Carregando os jogos de hoje…", loadingEvents: "Carregando os eventos de hoje…",
   emptyGeneric: "Hoje não há jogos nesta categoria.", emptyUfc: "Hoje não há eventos do UFC.", emptyBaseball: "Hoje não há jogos de beisebol.", emptyHockey: "Hoje não há jogos de hóquei.",
   loadError: "Não foi possível carregar a lista de hoje — verifique a conexão e recarregue",
@@ -760,7 +777,7 @@ pt: {
   watchOnMax: "Assistir no FuteMAX", watchOnMais: "Assistir no FuteMais",
   sheetPlain: "Esses sites não dão um link direto por jogo — o site abre na página ao vivo, toque no jogo lá.",
   updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar", chipAll: "Todos",
-  liveNow: "Ao Vivo Agora", emptyLive: "Nenhum jogo ao vivo agora",
+  liveNow: "Ao Vivo Agora", emptyLive: "Nenhum jogo ao vivo agora", dockNews: "NOTÍCIAS",
   nextGame: "Próximo Jogo", upcoming: "Próximos Jogos", recentResults: "Resultados Recentes",
   vascoUnavailable: "A agenda do Vasco não está disponível agora", vascoLoading: "Carregando o Vasco…",
   nextSeasonPending: "A tabela da próxima temporada ainda não foi publicada",
@@ -1107,6 +1124,7 @@ function loadCategory(cat){
     loaded[cat] = true;
     cache[cat] = { games: games, failed: ok === 0 };
     renderList(cat, games, ok === 0);
+    renderAllTab();
     renderLive();
     lastUpdated = new Date();
     renderUpdated();
@@ -2106,12 +2124,13 @@ function applyLanguage(){
   var rbtn = document.getElementById("refreshBtn");
   if (rbtn && !refreshing) rbtn.textContent = "⟳ " + T("refresh");
   document.getElementById("sub").textContent = T("sub");
-  var tabLabels = { soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), baseball: T("tabBaseball"), hockey: T("tabHockey"), braziltv: T("tabBrazilTv") };
+  var tabLabels = { all: T("tabAll"), live: T("tabLive"), soccer: T("tabSoccer"), ufc: T("tabUfc"), nba: T("tabNba"), nfl: T("tabNfl"), baseball: T("tabBaseball"), hockey: T("tabHockey"), braziltv: T("tabBrazilTv") };
   var tabs = document.querySelectorAll(".tab");
   for (var i = 0; i < tabs.length; i++) {
     var key = tabs[i].getAttribute("data-tab");
     if (tabLabels[key]) tabs[i].textContent = tabLabels[key];
   }
+  document.getElementById("h-all").textContent = T("hAll");
   document.getElementById("h-soccer").textContent = T("hSoccer");
   document.getElementById("h-ufc").textContent = T("hUfc");
   document.getElementById("h-nba").textContent = T("hNba");
@@ -2194,13 +2213,14 @@ function applyLanguage(){
       box.appendChild(el("div", "msg", cat === "ufc" ? T("loadingEvents") : T("loadingGames")));
     }
   });
+  renderAllTab();
   renderLive();
   if (VASCO.data || VASCO.failed || VASCO.loading) renderVasco();
   if (typeof renderNews === "function") renderNews();
   var n18 = document.querySelectorAll("#panel-news [data-i18n]");
   for (var ni = 0; ni < n18.length; ni++) n18[ni].textContent = T(n18[ni].getAttribute("data-i18n"));
-  var vnb = document.getElementById("vascoNewsBtn"); if (vnb) vnb.textContent = T("vascoNews");
   var vnl = document.getElementById("vascoNewsLink"); if (vnl) vnl.textContent = T("vascoNews");
+  var dnb = document.getElementById("newsBtnLabel"); if (dnb) dnb.textContent = T("dockNews");
   if (typeof applyThemeLabel === "function") applyThemeLabel();
   stickTop();
   if (typeof renderPushBtn === "function") renderPushBtn();
@@ -2240,7 +2260,7 @@ window.addEventListener("resize", stickTop);
 /* ---------- LIVE view + VASCO view ---------- */
 var currentView = "soccer";
 var VASCO = { team: null, teamPromise: null, data: null, failed: false, loading: false, updatedAt: 0 };
-var VIEW_NAMES = ["soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco","news"];
+var VIEW_NAMES = ["all","soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco","news"];
 function showView(v){
   currentView = v;
   VIEW_NAMES.forEach(function(t){
@@ -2248,7 +2268,7 @@ function showView(v){
     if (p) p.hidden = (t !== v);
   });
   document.getElementById("liveBtn").classList.toggle("active", v === "live");
-  document.getElementById("vascoBtn").classList.toggle("active", v === "vasco");
+  document.getElementById("newsBtn").classList.toggle("active", v === "news");
   document.getElementById("homeBtn").classList.toggle("active", v !== "live" && v !== "vasco" && v !== "news");
   var tabs = document.querySelectorAll(".tab");
   for (var i = 0; i < tabs.length; i++) {
@@ -2256,28 +2276,58 @@ function showView(v){
   }
   if (v === "news" && typeof openNews === "function") openNews();
 }
-function renderLive(){
-  var box = document.getElementById("list-live");
+/* v14.3: combined lists behind the All + Live tabs — same per-sport caches
+   and the same buildCard/openSheet path as the sport tabs, grouped under
+   small sport headings. A sport whose feed failed (or has not loaded yet)
+   is skipped; it never blanks the whole combined list. The Live panel is
+   shared with the dock LIVE button, so both show this same grouped list. */
+var COMBINED_ORDER = ["soccer","ufc","nba","nfl","baseball","hockey"];
+var SPORT_HEAD_KEYS = { soccer: "tabSoccer", ufc: "tabUfc", nba: "tabNba", nfl: "tabNfl", baseball: "tabBaseball", hockey: "tabHockey" };
+function renderCombined(boxId, liveOnly){
+  var box = document.getElementById(boxId);
   if (!box) return;
   box.innerHTML = "";
-  var games = [];
-  Object.keys(CATEGORIES).forEach(function(cat){
-    if (cache[cat] && !cache[cat].failed) games = games.concat(cache[cat].games);
+  var anyLoaded = false, anyFailed = false, total = 0;
+  var groups = [];
+  COMBINED_ORDER.forEach(function(cat){
+    if (!cache[cat]) return;
+    if (cache[cat].failed) { anyFailed = true; return; }
+    anyLoaded = true;
+    var gs = cache[cat].games.filter(function(g){ return !liveOnly || g.state === "in"; });
+    if (gs.length) { groups.push({ cat: cat, games: gs }); total += gs.length; }
   });
-  games = games.filter(function(g){ return g.state === "in"; });
-  games.sort(function(a,b){
-    var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
-    return ta - tb;
+  if (!anyLoaded) {
+    box.appendChild(el("div", "msg", anyFailed ? T("loadError") : T("loadingGames")));
+    return;
+  }
+  if (!total) {
+    box.appendChild(el("div", "msg", liveOnly ? T("emptyLive") : T("emptyGeneric")));
+    return;
+  }
+  groups.forEach(function(gr){
+    box.appendChild(el("div", "grphead", T(SPORT_HEAD_KEYS[gr.cat])));
+    var gs = gr.games.slice();
+    gs.sort(function(a,b){
+      var s = stateRank(a.state) - stateRank(b.state);
+      if (s) return s;
+      var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
+      return ta - tb;
+    });
+    gs.forEach(function(g){ box.appendChild(buildCard(g)); });
   });
-  if (!games.length) { box.appendChild(el("div", "msg", T("emptyLive"))); return; }
-  games.forEach(function(g){ box.appendChild(buildCard(g)); });
 }
+function renderAllTab(){ renderCombined("list-all", false); }
+function renderLive(){ renderCombined("list-live", true); }
 document.getElementById("liveBtn").addEventListener("click", function(){
   if (currentView === "live") showView(activeTab);
   else { showView("live"); renderLive(); }
 });
 document.getElementById("homeBtn").addEventListener("click", function(){
   showView(activeTab);
+});
+document.getElementById("newsBtn").addEventListener("click", function(){
+  if (currentView === "news") showView(activeTab);
+  else showView("news");
 });
 function fetchJson(url){
   return fetch(url).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); });
@@ -3100,11 +3150,15 @@ document.getElementById("teamsPushBtn").addEventListener("click", function(){
 favsLoad();
 renderMyTeamsBtn();
 
-document.getElementById("vascoNewsBtn").addEventListener("click", function(){ showView("news"); });
 document.getElementById("vascoNewsLink").addEventListener("click", function(){ showView("news"); });
-document.getElementById("vascoBtn").addEventListener("click", function(){
+/* v14.4: the Vasco view moved from the dock badge to the header logo. */
+function toggleVasco(){
   if (currentView === "vasco") showView(activeTab);
   else { showView("vasco"); loadVasco(); }
+}
+document.getElementById("appLogo").addEventListener("click", toggleVasco);
+document.getElementById("appLogo").addEventListener("keydown", function(e){
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleVasco(); }
 });
 setVascoCrest();
 loadVascoTeam();
