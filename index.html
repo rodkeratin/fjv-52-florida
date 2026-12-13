@@ -419,6 +419,7 @@ en: {
   nextGame: "Next Game", upcoming: "Upcoming", recentResults: "Recent Results",
   vascoUnavailable: "Vasco schedule not available right now", vascoLoading: "Loading Vasco…",
   nextSeasonPending: "Next season schedule not published yet",
+  vascoLoadingLine: "Loading Vasco schedule…",
   homeWord: "Home", awayWord: "Away", resW: "W", resD: "D", resL: "L",
   vascoNews: "Vasco News", newsInsiders: "Vasco insiders", newsSources: "News sources",
   filterAll: "All", filterMarket: "Market",
@@ -475,6 +476,7 @@ es: {
   nextGame: "Próximo Partido", upcoming: "Próximos Partidos", recentResults: "Resultados Recientes",
   vascoUnavailable: "El calendario de Vasco no está disponible ahora", vascoLoading: "Cargando Vasco…",
   nextSeasonPending: "El calendario de la próxima temporada aún no se publicó",
+  vascoLoadingLine: "Cargando el calendario de Vasco…",
   homeWord: "Local", awayWord: "Visitante", resW: "V", resD: "E", resL: "D",
   vascoNews: "Noticias de Vasco", newsInsiders: "Fuentes del Vasco", newsSources: "Fuentes de noticias",
   filterAll: "Todas", filterMarket: "Mercado",
@@ -531,6 +533,7 @@ pt: {
   nextGame: "Próximo Jogo", upcoming: "Próximos Jogos", recentResults: "Resultados Recentes",
   vascoUnavailable: "A agenda do Vasco não está disponível agora", vascoLoading: "Carregando o Vasco…",
   nextSeasonPending: "A tabela da próxima temporada ainda não foi publicada",
+  vascoLoadingLine: "Carregando a tabela do Vasco…",
   homeWord: "Casa", awayWord: "Fora", resW: "V", resD: "E", resL: "D",
   vascoNews: "Notícias do Vasco", newsInsiders: "Setoristas do Vasco", newsSources: "Fontes de notícias",
   filterAll: "Todas", filterMarket: "Mercado",
@@ -1368,7 +1371,7 @@ function applyLanguage(){
     }
   });
   renderLive();
-  if (VASCO.data || VASCO.failed) renderVasco();
+  if (VASCO.data || VASCO.failed || VASCO.loading) renderVasco();
   if (typeof renderVascoNews === "function") renderVascoNews();
   if (typeof renderPushBtn === "function") renderPushBtn();
   renderUpdated();
@@ -1388,7 +1391,7 @@ document.getElementById("langbar").addEventListener("click", function(e){
 
 /* ---------- LIVE view + VASCO view ---------- */
 var currentView = "soccer";
-var VASCO = { team: null, teamPromise: null, data: null, failed: false };
+var VASCO = { team: null, teamPromise: null, data: null, failed: false, loading: false, updatedAt: 0 };
 var VIEW_NAMES = ["soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco"];
 function showView(v){
   currentView = v;
@@ -1457,7 +1460,7 @@ function setVascoCrest(){
 function loadVascoTeam(){
   if (VASCO.team) return Promise.resolve(VASCO.team);
   if (VASCO.teamPromise) return VASCO.teamPromise;
-  VASCO.teamPromise = fetchJson(API + "soccer/bra.1/teams").then(function(d){
+  VASCO.teamPromise = vascoFetchJson(API + "soccer/bra.1/teams").then(function(d){
     var found = null;
     (d.sports || []).forEach(function(s){
       (s.leagues || []).forEach(function(l){
@@ -1553,8 +1556,12 @@ function renderVasco(){
   var body = document.getElementById("vascoBody");
   if (!body) return;
   body.innerHTML = "";
-  if (VASCO.failed || !VASCO.data || !VASCO.data.length) {
-    body.appendChild(el("div", "msg", T("vascoUnavailable")));
+  if (!VASCO.data || !VASCO.data.length) {
+    /* Loading and failure are DIFFERENT states: while a load (or its
+       retries) is still running, show the loading line — never the
+       failure text. The failure text may appear only after the full
+       retry budget is spent with nothing (not even a cache) to show. */
+    body.appendChild(el("div", "msg", (VASCO.loading && !VASCO.failed) ? T("vascoLoadingLine") : T("vascoUnavailable")));
     return;
   }
   var upcoming = VASCO.data.filter(function(g){ return g.state === "pre" || g.state === "in"; })
@@ -1575,9 +1582,38 @@ function renderVasco(){
     results.forEach(function(g){ body.appendChild(vascoCard(g)); });
   }
 }
+/* ---------- Vasco schedule loading — hardened ----------
+   Failure history (Dec 13): the old loader made ONE attempt, fired the
+   teams request plus FOUR schedule requests in a parallel burst, had no
+   timeout anywhere (a stalled request hung the chain forever) and no
+   cache, and renderVasco showed the same "not available" text for the
+   never-loaded, empty and failed states alike. One transient failure
+   blanked the view, and nothing in the session could recover it except
+   a lucky manual retry. This loader removes that whole class:
+   - every Vasco request has an 8s AbortController timeout;
+   - a load retries up to 3 attempts (immediate, +2s, +5s) before the
+     failure text may show;
+   - requests are sequential and minimal: seasons [default, current
+     year] first; [year-1, year+1] only if those yield zero events;
+   - every success is cached in localStorage (cpw-vasco-cache); on view
+     open a cache renders INSTANTLY and refreshes in the background, so
+     after one success an empty Vasco page is impossible. */
+var VASCO_CACHE_KEY = "cpw-vasco-cache";
+var VASCO_REQ_TIMEOUT = 8000;
+var VASCO_RETRY_DELAYS = [0, 2000, 5000]; /* delay before attempts 1, 2, 3 */
+function vascoFetchJson(url){
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, VASCO_REQ_TIMEOUT) : null;
+  var opts = ctrl ? { signal: ctrl.signal } : {};
+  return fetch(url, opts).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+}
 function fetchVascoSchedule(teamId, season){
   var url = API + "soccer/bra.1/teams/" + teamId + "/schedule" + (season ? "?season=" + season : "");
-  return fetchJson(url).then(function(d){
+  return vascoFetchJson(url).then(function(d){
     return { season: season, events: d.events || [] };
   }).catch(function(){
     return { season: season, events: null };
@@ -1586,48 +1622,133 @@ function fetchVascoSchedule(teamId, season){
 function parseVascoSafe(ev){
   try { return parseVascoEvent(ev); } catch (e) { return null; }
 }
-function loadVasco(){
-  var body = document.getElementById("vascoBody");
-  if (body) { body.innerHTML = ""; body.appendChild(el("div", "msg", T("vascoLoading"))); }
-  loadVascoTeam().then(function(team){
+function vascoSerialize(g){
+  return {
+    id: g.id, title: g.title, league: g.league, leagueSlug: g.leagueSlug,
+    date: (g.date instanceof Date) ? g.date.toISOString() : (g.date || null),
+    state: g.state, detail: g.detail, shortDetail: g.shortDetail,
+    displayClock: g.displayClock || "",
+    vascoHome: !!g.vascoHome, resKey: g.resKey || null,
+    rows: (g.rows || []).map(function(r){
+      return { name: r.name, score: (r.score == null ? null : String(r.score)), logo: r.logo || "", color: r.color || "", abbr: r.abbr || "", homeAway: r.homeAway || "" };
+    })
+  };
+}
+function vascoDeserialize(o){
+  if (!o || !o.rows || !o.rows.length) return null;
+  var g = vascoSerialize(o); /* normalize through the same shape */
+  g.date = o.date ? new Date(o.date) : null;
+  return g;
+}
+function vascoCacheSave(){
+  try {
+    if (!VASCO.data || !VASCO.data.length) return;
+    localStorage.setItem(VASCO_CACHE_KEY, JSON.stringify({ v: 1, savedAt: Date.now(), games: VASCO.data.map(vascoSerialize) }));
+  } catch (e) {}
+}
+function vascoCacheLoad(){
+  try {
+    var raw = localStorage.getItem(VASCO_CACHE_KEY);
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    if (!obj || !obj.games || !obj.games.length) return null;
+    var games = [];
+    obj.games.forEach(function(o){ var g = vascoDeserialize(o); if (g) games.push(g); });
+    return games.length ? { games: games, savedAt: obj.savedAt || 0 } : null;
+  } catch (e) { return null; }
+}
+function vascoMergeResults(resList){
+  var seen = {}, upcoming = [];
+  resList.forEach(function(r){
+    (r.events || []).forEach(function(ev){
+      var g = parseVascoSafe(ev);
+      if (g && (g.state === "pre" || g.state === "in") && !seen[g.id]) { seen[g.id] = 1; upcoming.push(g); }
+    });
+  });
+  var results = [];
+  for (var i = 0; i < resList.length && !results.length; i++) {
+    var bucket = [];
+    (resList[i].events || []).forEach(function(ev){
+      var g = parseVascoSafe(ev);
+      if (g && g.state === "post") bucket.push(g);
+    });
+    if (bucket.length) results = bucket;
+  }
+  return upcoming.concat(results);
+}
+function vascoAttempt(){
+  return loadVascoTeam().then(function(team){
     if (!team || !team.id) throw new Error("vasco team not found");
-    /* Query the current season, ESPN's default, last season and NEXT season.
-       Upcoming fixtures are merged from every response (earliest first), so
-       next season's fixtures appear automatically the moment ESPN publishes
-       them. Results come from the most recent season that has finished games.
-       Each request fails independently — one bad response can no longer
-       blank the whole view. */
     var Y = new Date().getFullYear();
-    var seasons = [Y, null, Y - 1, Y + 1];
-    return Promise.all(seasons.map(function(s){ return fetchVascoSchedule(team.id, s); })).then(function(res){
-      var anyOk = false;
-      res.forEach(function(r){ if (r.events) anyOk = true; });
-      if (!anyOk) throw new Error("vasco schedule fetch failed");
-      var seen = {}, upcoming = [];
-      res.forEach(function(r){
-        (r.events || []).forEach(function(ev){
-          var g = parseVascoSafe(ev);
-          if (g && (g.state === "pre" || g.state === "in") && !seen[g.id]) { seen[g.id] = 1; upcoming.push(g); }
+    /* Sequential and minimal: ESPN default season first, then the
+       current year. The wider pair [year-1, year+1] is requested ONLY
+       if both come back with zero events between them — so next
+       season's fixtures still appear automatically when published. */
+    return fetchVascoSchedule(team.id, null).then(function(rDef){
+      return fetchVascoSchedule(team.id, Y).then(function(rYear){
+        var first = [rDef, rYear], total = 0, anyOk = false;
+        first.forEach(function(r){ if (r.events) { anyOk = true; total += r.events.length; } });
+        if (anyOk && total > 0) return first;
+        return fetchVascoSchedule(team.id, Y - 1).then(function(rPrev){
+          return fetchVascoSchedule(team.id, Y + 1).then(function(rNext){
+            return first.concat([rPrev, rNext]);
+          });
         });
       });
-      var results = [];
-      for (var i = 0; i < res.length && !results.length; i++) {
-        var bucket = [];
-        (res[i].events || []).forEach(function(ev){
-          var g = parseVascoSafe(ev);
-          if (g && g.state === "post") bucket.push(g);
-        });
-        if (bucket.length) results = bucket;
-      }
-      VASCO.data = upcoming.concat(results);
+    }).then(function(resList){
+      var anyOk = false;
+      resList.forEach(function(r){ if (r.events) anyOk = true; });
+      if (!anyOk) throw new Error("vasco schedule fetch failed");
+      var merged = vascoMergeResults(resList);
+      if (!merged.length) throw new Error("vasco schedule empty");
+      return merged;
+    });
+  });
+}
+function loadVasco(){
+  var body = document.getElementById("vascoBody");
+  /* Instant render from cache (if any) while the network refresh runs
+     in the background — December results don't change, so a cached list
+     is always a better first paint than a spinner, and a failed
+     background refresh can never blank it again. */
+  if (!VASCO.data || !VASCO.data.length) {
+    var cached = vascoCacheLoad();
+    if (cached) {
+      VASCO.data = cached.games;
+      VASCO.updatedAt = cached.savedAt || VASCO.updatedAt;
       VASCO.failed = false;
       renderVasco();
+    }
+  }
+  VASCO.loading = true;
+  if (VASCO.data && VASCO.data.length) VASCO.failed = false;
+  if (body && (!VASCO.data || !VASCO.data.length)) {
+    body.innerHTML = "";
+    body.appendChild(el("div", "msg", T("vascoLoadingLine")));
+  }
+  var attempt = 0;
+  function run(){
+    attempt++;
+    return vascoAttempt().then(function(games){
+      VASCO.data = games;
+      VASCO.failed = false;
+      VASCO.loading = false;
+      VASCO.updatedAt = Date.now();
+      vascoCacheSave();
+      renderVasco();
+    }).catch(function(){
+      if (attempt < VASCO_RETRY_DELAYS.length) {
+        return new Promise(function(res){ setTimeout(res, VASCO_RETRY_DELAYS[attempt]); }).then(run);
+      }
+      VASCO.loading = false;
+      /* Failure text ONLY when there is nothing at all to show; with
+         data (fresh or cached) the view simply keeps what it has. */
+      if (!VASCO.data || !VASCO.data.length) VASCO.failed = true;
+      renderVasco();
+      return null;
     });
-  }).catch(function(){
-    VASCO.data = null;
-    VASCO.failed = true;
-    renderVasco();
-  });
+  }
+  return run();
 }
 /* ---------- VASCO NEWS — mirrored from Coach Pro (same feeds, same fetch path) ---------- */
 var NEWS_FEEDS = [
