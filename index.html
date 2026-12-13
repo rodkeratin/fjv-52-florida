@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v15.2";
+var BUILD = "v15.3";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -628,7 +628,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v15.2</p>
+<p class="verstamp" id="verStamp">v15.3</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -731,7 +731,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v15.2";
+var BUILD = "v15.3";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -1613,7 +1613,11 @@ function vpMove(wrap,st,x,y,dur,stp){
   ball.style.transitionDuration=(dur/1000)+'s,'+(dur/1000)+'s';
   ball.style.transform='translate(-50%,-50%) rotate('+st.rot+'deg)';
   const m=vpMap(x,y);
-  if(st.px!=null&&st.py!=null) trajDraw(st.px,st.py,m.x,m.y,dur);
+  /* v15.3 (Coach Pro engine port): during the ambient drift loop the
+     trajectory line stays OFF — Coach's engine has no line, and a line
+     redrawn every drift leg would just be noise. The line still draws
+     for data-driven segments (anchor moves, one-shot event scenes). */
+  if(st.px!=null&&st.py!=null&&!st.noTraj) trajDraw(st.px,st.py,m.x,m.y,dur);
   st.px=m.x; st.py=m.y;
   ball.style.left=m.x+'%'; ball.style.top=m.y+'%';
   const chip=wrap.querySelector('.pchip');
@@ -1624,10 +1628,15 @@ function vpMove(wrap,st,x,y,dur,stp){
 function vpRunSteps(wrap,g,sc,done){
   const key=g.key, st=_vpState[key]; if(!st) return;
   const steps=vpSteps(sc); let i=0;
+  /* v15.3: generation guard — stopFieldDrift() bumps st.gen, which kills
+     a mid-flight step chain instantly (Coach deletes the whole state;
+     FJV keeps the state object across polls, so the chain needs its own
+     kill switch or a stopped drift would run beside the next scene). */
+  const gen=st.gen||0;
   const keep=wrap.querySelector('.pkeep'), card=wrap.querySelector('.pcardmk'), flash=wrap.querySelector('.pflash');
   if(keep) keep.classList.remove('on'); if(card) card.classList.remove('on');
   const next=function(){
-    if(!wrap.isConnected||!_vpState[key]||_vpState[key]!==st){ return; }
+    if(!wrap.isConnected||!_vpState[key]||_vpState[key]!==st||(st.gen||0)!==gen){ return; }
     if(i>=steps.length){ if(done) done(); return; }
     const stp=steps[i++];
     if(sc.type==='save'){ if(keep){ const R=sc.side!=='a'; const km=vpMap(R?100.3:-0.3,50); keep.style.left=km.x+'%'; keep.style.top=km.y+'%'; keep.classList.add('on'); } }
@@ -1713,9 +1722,10 @@ function stopField(){
   fieldGame = null;
   fieldPrev = null;
 }
-/* v15.0: ONE segment to the possessing team's anchor (attacking third,
-   ball with that team), then the ball HOLDS there until the feed brings
-   a new play — the Globo tracker dynamic from Rodrigo's video. */
+/* ONE segment to the possessing team's anchor (attacking third, ball
+   with that team) whenever possession changes — a data-driven move with
+   its trajectory line. v15.3: startFieldDrift() then keeps the ball in
+   Coach-style continuous travel on that side until the next data beat. */
 function soccerAnchor(e, fg, side, team, opp, carrier, st){
   var sc = { type: "attack", side: side || "", team: team || "", opp: opp || "" };
   vpSetScene(e.wrap, fg, sc, carrier);
@@ -1725,6 +1735,42 @@ function soccerAnchor(e, fg, side, team, opp, carrier, st){
   vpMove(e.wrap, st, tx, ty, 1300, null);
   var m = vpMap(tx, ty);
   trajPing(m.x, m.y);
+}
+/* ---------- v15.3: COACH PRO ENGINE PORT — the perpetual drift loop ----
+   Rodrigo's order (2026-12-13): "Do what you did on Coach Pro, on FJV 52
+   Florida. Put the same codes." This is Coach Pro's startVp/driftWith
+   mechanism, ported onto FJV's surfaces and ESPN wiring: once a live
+   scene is set, its full waypoint choreography (vpSteps — the same step
+   tables Coach uses) plays to the end, rests 800ms, and PLAYS AGAIN,
+   forever, until the sheet closes or the next poll changes the scene.
+   The ball is therefore in real travel ~90% of the time, exactly like
+   Coach Pro. What the loop plays is still derived ONLY from the feed:
+   the attacking side is the real possession leader (or the last event's
+   team), and the chip carrier is the real last-event athlete of that
+   side (or the team's own name — never an invented player). The v15.0
+   "ball holds between plays" rule is superseded by this order for
+   MOTION; the anchors and the chip remain data-true. */
+function startFieldDrift(e, fg, sc, st){
+  if (VP_RM || !e.wrap) return;
+  st.drifting = true;
+  st.driftSide = sc.side || "";
+  st.noTraj = true;
+  var drift = function(){
+    if (!fieldGame || fieldGame.id !== st.gameId || _vpState[fg.key] !== st || !st.drifting) return;
+    if (!e.wrap.isConnected) return;
+    vpRunSteps(e.wrap, fg, sc, function(){
+      if (_vpState[fg.key] !== st || !st.drifting) return;
+      st.timer = setTimeout(drift, 800);
+    });
+  };
+  drift();
+}
+function stopFieldDrift(st){
+  if (!st) return;
+  st.drifting = false;
+  st.noTraj = false;
+  st.gen = (st.gen || 0) + 1;
+  if (st.timer) { clearTimeout(st.timer); st.timer = null; }
 }
 /* v12 scorebug: painted from the scoreboard data the page already holds
    (abbreviations, scores, displayClock/status) — no extra fetch. Painted in
@@ -1922,36 +1968,58 @@ function renderField(g, d){
   var carrier = undefined;
   if (g.state === "in" && atkSide && (!lastAthlete || lastSide !== atkSide)) carrier = { name: atkTeam, side: atkSide };
   /* the ball's spot PERSISTS between polls of the same game — segments
-     are drawn from where the last play left it, never a teleport home */
+     are drawn from where the last play left it, never a teleport home.
+     v15.3: the state object (and its running drift loop) also persists —
+     stopFieldVp() now runs only when the game actually changed, so a
+     poll that brings nothing new no longer freezes the scene. */
   var prevSt = (fieldPrev && fieldPrev.id === g.id) ? _vpState[fg.key] : null;
-  stopFieldVp();
+  if (!prevSt) stopFieldVp();
   var cm0 = vpMap(50, 50);
   _vpState[fg.key] = prevSt || { x: 50, y: 50, hist: [], timer: null, px: cm0.x, py: cm0.y };
   var stNow = _vpState[fg.key];
+  stNow.gameId = g.id;
   e.pill.style.visibility = "";
+  var atkSc = { type: "attack", side: atkSide || "", team: atkTeam, opp: defTeam };
   if (g.state === "in") {
     setBreathe(true);
-    if (VP_RM) { vpStatic(e.wrap, fg, sc); if (carrier) vpSetScene(e.wrap, fg, sc, carrier); }
+    if (VP_RM) { stopFieldDrift(stNow); vpStatic(e.wrap, fg, sc); if (carrier) vpSetScene(e.wrap, fg, sc, carrier); }
+    else if (clkIsBreak(g)) {
+      /* halftime / break: Coach parks the ball at center — no drift */
+      stopFieldDrift(stNow);
+      vpStatic(e.wrap, fg, { type: "halftime", side: "", team: "", opp: "" });
+    }
     else if (freshGoal || freshEvent) {
+      stopFieldDrift(stNow);
       vpSetScene(e.wrap, fg, sc, carrier);
       vpRunSteps(e.wrap, fg, sc, function(){
         if (!fieldGame || _vpState[fg.key] !== stNow) return;
         if (sc.type === "goal") {
-          /* natural reset: kickoff at center, then hold with possession */
+          /* natural reset: kickoff at center, then the drift takes over */
           vpRunSteps(e.wrap, fg, { type: "kickoff", side: "", team: "", opp: "" }, function(){
             if (!fieldGame || _vpState[fg.key] !== stNow) return;
             soccerAnchor(e, fg, atkSide, atkTeam, defTeam, carrier, stNow);
+            startFieldDrift(e, fg, atkSc, stNow);
           });
+        } else {
+          /* penalty / red card played out — settle into the drift */
+          startFieldDrift(e, fg, atkSc, stNow);
         }
-        /* penalty / red card: the ball stays at the play's spot */
       });
-    } else if (!stNow.anchored || (fieldPrev && fieldPrev.atkSide !== (atkSide || ""))) {
-      soccerAnchor(e, fg, atkSide, atkTeam, defTeam, carrier, stNow);
     } else {
-      /* nothing new in the feed: refresh texts/chip only — ball holds */
-      vpSetScene(e.wrap, fg, sc, carrier);
+      /* steady state — Coach Pro behavior: the attack choreography for
+         the possessing side LOOPS. Refresh texts/chip every poll, but
+         only (re)start the loop when it is stopped or the possessing
+         side changed; a quiet poll leaves the running loop untouched. */
+      vpSetScene(e.wrap, fg, atkSc, carrier);
+      var wantSide = atkSide || "";
+      if (!stNow.drifting || stNow.driftSide !== wantSide) {
+        stopFieldDrift(stNow);
+        if (!stNow.anchored || (fieldPrev && fieldPrev.atkSide !== wantSide)) soccerAnchor(e, fg, atkSide, atkTeam, defTeam, carrier, stNow);
+        startFieldDrift(e, fg, atkSc, stNow);
+      }
     }
   } else {
+    stopFieldDrift(stNow);
     setBreathe(false);
     vpStatic(e.wrap, fg, { type: "fulltime", side: "", team: "", opp: "" });
   }
@@ -2189,8 +2257,13 @@ var MLB_PTS = { home: [50.0, 72.4], mound: [50.0, 56.9], b1: [64.1, 55.4], b2: [
 var SPORT_PATH = { nba: "basketball/nba", nfl: "football/nfl", baseball: "baseball/mlb", hockey: "hockey/nhl" };
 var SPORT_CLASS = { nba: "nba", nfl: "nfl", baseball: "mlb", hockey: "nhl", ufc: "ufc" };
 var spTimer = null, spPrev = null, spPos = { x: 50, y: 50 };
+/* v15.3 (Coach Pro engine port): ambient drift state for the arena
+   surfaces — same mechanism as the soccer drift: a token identifies the
+   running loop so a poll that changes nothing leaves it untouched. */
+var spDrift = null, spNoTraj = false, mlbCycle = null;
 function spStop(){
   if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+  spDrift = null; mlbCycle = null; spNoTraj = false;
   spPrev = null;
   var m = document.getElementById("octMark"); if (m) m.classList.remove("on");
   ["base1", "base2", "base3"].forEach(function(id){ var b = document.getElementById(id); if (b) b.classList.remove("on"); });
@@ -2216,9 +2289,11 @@ function spPlace(g, x, y, dur, raw){
     mk.style.transitionDuration = (dur / 1000) + "s," + (dur / 1000) + "s";
     mk.style.left = m.x + "%"; mk.style.top = m.y + "%";
   }
-  /* v15.0: the trajectory line traces the ball's latest segment */
+  /* v15.0: the trajectory line traces the ball's latest segment.
+     v15.3: suppressed during ambient drift loops (Coach has no line;
+     a line per drift leg would be noise) — data segments keep it. */
   if (g.sport !== "ufc") {
-    if (spLinePrev && dur > 0) trajDraw(spLinePrev.x, spLinePrev.y, m.x, m.y, dur);
+    if (spLinePrev && dur > 0 && !spNoTraj) trajDraw(spLinePrev.x, spLinePrev.y, m.x, m.y, dur);
     spLinePrev = { x: m.x, y: m.y };
   }
   var chip = e.wrap.querySelector(".pchip");
@@ -2252,10 +2327,46 @@ function spRun(g, steps, done){
   };
   next();
 }
-/* v15.0: the old free-wandering drift is GONE. Per Rodrigo's Globo
-   reference, motion is text-driven only: a new play moves the ball in
-   one segment to that play's spot (line drawn, chip on the player),
-   then the ball HOLDS with him until the feed brings the next play. */
+/* ---------- v15.3: COACH PRO ENGINE PORT — arena drift loop ----------
+   The same perpetual-sequencer pattern as Coach Pro's soccer engine,
+   applied to the NBA/NFL/NHL surfaces: a multi-waypoint path with
+   Coach-length legs (1.4–1.75s) plays to the end, rests 800ms, and
+   loops until the next poll changes the play or the sheet closes.
+   The path stays in the possessing team's half — the side comes from
+   the real feed (possession / last play), the chip stays on the real
+   player of the last play; the loop is ambient motion BETWEEN data
+   beats, exactly the role Coach's attack drift plays. */
+function spDriftSteps(g, side){
+  var R = side !== "a";
+  var X = function(x){ return R ? x : 100 - x; };
+  return [ { x: X(60), y: 40, d: 1500 }, { x: X(72), y: 60, d: 1650 }, { x: X(84), y: 46, d: 1500 },
+           { x: X(74), y: 32, d: 1400 }, { x: X(62), y: 52, d: 1750 }, { x: X(70), y: 44, d: 1500 } ];
+}
+function spStopDrift(){
+  spDrift = null;
+  spNoTraj = false;
+  if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+}
+function spStartDrift(g, side){
+  spStopDrift();
+  if (VP_RM || !fieldGame || fieldGame !== g || g.state !== "in") return;
+  var token = spDrift = { id: g.id, side: side || "" };
+  spNoTraj = true;
+  var loop = function(){
+    if (spDrift !== token || fieldGame !== g) return;
+    spRun(g, spDriftSteps(g, token.side), function(){
+      if (spDrift !== token || fieldGame !== g) return;
+      spTimer = setTimeout(loop, 800);
+    });
+  };
+  loop();
+}
+/* v15.0–v15.2: motion was text-driven only (one segment per play, then
+   the ball held). v15.3 SUPERSEDES that for ambient motion per Rodrigo's
+   Coach Pro order: data still drives every anchor, chip and one-shot
+   scoring run, but between data beats the Coach-style drift loop
+   (spStartDrift / startFieldDrift) keeps the ball in continuous travel
+   on the possessing side — the same division of labor as Coach Pro. */
 function spScoreSteps(g, side){
   var R = side !== "a";
   var X = function(x){ return R ? x : 100 - x; };
@@ -2512,31 +2623,41 @@ function applySportScene(g, scene){
   var sideFlip = !!(sameGame && (scene.side || "") !== (spPrev.side || ""));
   var wasAnchored = !!(sameGame && spPrev.anchored);
   spPrev = { id: g.id, playKey: scene.playKey || null, side: scene.side || "", anchored: wasAnchored };
-  if (spTimer) { clearTimeout(spTimer); spTimer = null; }
-  if (VP_RM) { spPlace(g, scene.parkX != null ? scene.parkX : 50, scene.parkY != null ? scene.parkY : 50, 0, scene.raw); return; }
+  if (VP_RM) { spStopDrift(); spPlace(g, scene.parkX != null ? scene.parkX : 50, scene.parkY != null ? scene.parkY : 50, 0, scene.raw); return; }
   if (g.state === "in") {
     setBreathe(true);
     spShade(SP_BOX[SPORT_CLASS[g.sport]], scene.side || "");
     if (fresh && scene.scoreSteps) {
       /* scoring play: the run ends IN the hoop/goal, then a natural
-         reset to center — and the ball holds there for the next play */
+         reset to center — then (v15.3) the Coach drift takes over */
+      spStopDrift();
       var fl = e.wrap.querySelector(".pflash");
       if (fl) { fl.classList.remove("on"); void fl.offsetWidth; fl.classList.add("on"); }
-      spRun(g, scene.scoreSteps, null);
+      spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spStartDrift(g, scene.side || ""); });
       spPrev.anchored = true;
     } else if (scene.anchor && (fresh || sideFlip || !wasAnchored)) {
-      /* the current play's real spot: one segment, line, pulse, hold.
-         v15.1: 1.25s travel so the eye actually sees the ball move. */
-      spPlace(g, scene.anchor[0], scene.anchor[1], 1250, scene.raw);
+      /* the current play's real spot: one segment with its line and
+         pulse (1.25s, v15.1), then the drift loops from there */
+      spStopDrift();
+      spRun(g, [ { x: scene.anchor[0], y: scene.anchor[1], d: 1250, raw: scene.raw } ],
+        function(){ if (fieldGame === g) spStartDrift(g, scene.side || ""); });
       if (spLinePrev) trajPing(spLinePrev.x, spLinePrev.y);
       spPrev.anchored = true;
     } else if (!wasAnchored) {
-      spPlace(g, scene.side === "a" ? 30 : 70, 50, 1250, scene.raw);
+      spStopDrift();
+      spRun(g, [ { x: scene.side === "a" ? 30 : 70, y: 50, d: 1250, raw: scene.raw } ],
+        function(){ if (fieldGame === g) spStartDrift(g, scene.side || ""); });
       spPrev.anchored = true;
+    } else if (!spDrift || spDrift.id !== g.id || spDrift.side !== (scene.side || "")) {
+      /* nothing new in the feed — Coach behavior: the possessing side's
+         ambient loop keeps running; (re)start it only if it is stopped
+         or the possessing side changed. A quiet poll must not restart
+         the path (that was v15.2's freeze-frame feel in reverse). */
+      spStartDrift(g, scene.side || "");
     }
-    /* otherwise: nothing new in the feed — the ball holds with the
-       player of the last play */
+    /* else: drift already running for this side — leave it untouched */
   } else if (g.state === "post") {
+    spStopDrift();
     setBreathe(false);
     spShade(SP_BOX[SPORT_CLASS[g.sport]], "");
     if (scene.scoreSteps) spRun(g, scene.scoreSteps, function(){ if (fieldGame === g) spPlace(g, 50, 50, 900, scene.raw); });
@@ -2758,6 +2879,25 @@ function mlbAthleteMap(d){
   });
   return map;
 }
+/* v15.3 (Coach Pro engine pattern, adapted): baseball's ambient loop is
+   the pitch rhythm — ball on the mound with the real pitcher, a pitch
+   to the plate, back to the mound, rest, repeat. It runs between data
+   beats exactly like Coach's attack drift; a fresh play from the feed
+   interrupts it, plays out, and the cycle resumes. */
+function startMlbCycle(g){
+  if (VP_RM || !fieldGame || fieldGame !== g || g.state !== "in") return;
+  var token = mlbCycle = { id: g.id };
+  spNoTraj = true;
+  var M = MLB_PTS.mound, B = MLB_PTS.batter;
+  var loop = function(){
+    if (mlbCycle !== token || fieldGame !== g) return;
+    spRun(g, [ { x: B[0], y: B[1], d: 480, raw: 1 }, { x: M[0], y: M[1], d: 620, raw: 1 } ], function(){
+      if (mlbCycle !== token || fieldGame !== g) return;
+      spTimer = setTimeout(loop, 1400);
+    });
+  };
+  loop();
+}
 function renderMlb(g, d, maps){
   var e = fieldEls(); if (!e.wrap) return;
   var plays = d.plays || [];
@@ -2783,17 +2923,20 @@ function renderMlb(g, d, maps){
   spShade(null, "");
   var batter = nameOf(partOf(lastPlay, "batter"));
   var pitcher = nameOf(partOf(lastPlay, "pitcher"));
-  /* v15.0 text-driven motion: the ball lives on the MOUND with the
-     pitcher (his name on the chip). Each NEW play moves it once: a
-     pitch = mound -> plate -> mound; a ball in play = mound -> plate
-     -> where the play resolves (outfield on a fly/liner/hit, first
-     base on a grounder); a score = ... -> home, then back to the
-     mound. Between plays the ball holds on the mound. No loop. */
+  /* Text-driven motion: the ball lives on the MOUND with the pitcher
+     (his name on the chip). Each NEW play moves it once: a pitch =
+     mound -> plate -> mound; a ball in play = mound -> plate -> where
+     the play resolves (outfield on a fly/liner/hit, first base on a
+     grounder); a score = ... -> home, then back to the mound.
+     v15.3: between plays the pitch cycle (startMlbCycle) loops the
+     mound -> plate -> mound rhythm instead of parking the ball. */
   var lastAny = plays.length ? plays[plays.length - 1] : null;
   var playKey = lastAny ? "mlb:" + (lastAny.id || (plays.length + ":" + (lastAny.text || ""))) : null;
   var fresh = !!(g.state === "in" && spPrev && spPrev.id === g.id && playKey && spPrev.playKey && playKey !== spPrev.playKey);
   spPrev = { id: g.id, playKey: playKey, side: "", anchored: true };
-  if (spTimer) { clearTimeout(spTimer); spTimer = null; }
+  /* v15.3: a quiet poll must not kill the running pitch cycle — only a
+     fresh play (or the game ending) interrupts it */
+  if (fresh || g.state !== "in") { mlbCycle = null; spNoTraj = false; if (spTimer) { clearTimeout(spTimer); spTimer = null; } }
   var isPitch = !!(lastAny && /^Pitch\b/.test(lastAny.text || ""));
   var chipName = "";
   if (lastScoring && lastAny === lastScoring) chipName = nameOf(partOf(lastScoring, "batter"));
@@ -2821,11 +2964,12 @@ function renderMlb(g, d, maps){
         steps = [ { x: B[0], y: B[1], d: 450, raw: 1 }, { x: F[0], y: F[1], d: 650, raw: 1, hold: 350 },
                   { x: M[0], y: M[1], d: 850, raw: 1 } ];
       }
-      spRun(g, steps, null);
+      spRun(g, steps, function(){ startMlbCycle(g); });
       if (spLinePrev) trajPing(spLinePrev.x, spLinePrev.y);
     } else if (!VP_RM) {
-      /* not fresh: the ball parks on the mound with the pitcher */
-      spPlace(g, MLB_PTS.mound[0], MLB_PTS.mound[1], 0, 1);
+      /* not fresh: the pitch cycle keeps the scene alive between plays
+         (v15.3) — start it if this poll found it stopped */
+      if (!mlbCycle) startMlbCycle(g);
     }
   } else {
     setBreathe(false);
