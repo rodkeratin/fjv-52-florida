@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="COACH PRO">
+<title>COACH PRO — Private</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#0a0a0a;--card:#171717;--card2:#1f1f1f;--line:#2c2c2c;--text:#f5f5f5;--muted:#a3a3a3;--red:#e30613;--radius:14px}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:0 14px 28px;max-width:860px;margin:0 auto}
+  header{display:flex;align-items:center;gap:10px;padding:18px 2px 14px}
+  .cross{position:relative;width:22px;height:22px;flex:0 0 22px}
+  .cross::before,.cross::after{content:"";position:absolute;background:var(--red);border-radius:2px}
+  .cross::before{left:8px;top:0;width:6px;height:22px}
+  .cross::after{left:0;top:8px;width:22px;height:6px}
+  h1{font-size:21px;letter-spacing:.5px}
+  h1 span{color:var(--muted);font-weight:500;font-size:14px;letter-spacing:0}
+  .sub{color:var(--muted);font-size:13px;margin:2px 2px 14px}
+  h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;margin:22px 2px 10px;color:#e5e5e5}
+  .player-wrap{background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .player{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .player .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:20px;line-height:1.5}
+  .now{padding:10px 12px;font-size:14px;background:var(--card);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .now b{color:#fff}
+  .now span{color:var(--muted)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button,.btn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:15px;font-weight:600;padding:12px 14px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
+  button:active,.btn:active{transform:scale(.98)}
+  button.active{background:#fff;color:#000;border-color:#fff}
+  button:disabled{opacity:.4;cursor:default}
+  .btn-primary{background:var(--red);border-color:var(--red);color:#fff;flex:1}
+  .btn-open{flex:1}
+  .note{color:var(--muted);font-size:13px;line-height:1.55;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .door{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;text-align:left;width:100%}
+  .door b{display:block;font-size:17px;margin-bottom:4px}
+  .door span{color:var(--muted);font-size:13px}
+  .door.active{border-color:#fff}
+  form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:10px}
+  label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+  input{background:#0f0f0f;border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:16px;padding:12px;width:100%}
+  input:focus{outline:2px solid var(--red);outline-offset:0;border-color:transparent}
+  .save{background:#fff;color:#000;border-color:#fff;width:100%}
+  .game{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;width:100%;text-align:left}
+  .game.active{border-color:var(--red)}
+  .game .info{flex:1;min-width:0}
+  .game b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .game span{color:var(--muted);font-size:13px}
+  .del{background:transparent;border-color:var(--line);color:#f87171;padding:10px 12px;min-height:44px;font-size:14px}
+  .empty{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center}
+  footer{color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
+  @media (max-width:480px){.doors{grid-template-columns:1fr 1fr}h1{font-size:19px}button,.btn{font-size:14px;padding:12px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="cross" aria-hidden="true"></div>
+  <h1>COACH PRO <span>— Private</span></h1>
+</header>
+<p class="sub">Your own watch page. Pick a game, watch here. Nobody else&rsquo;s directory, no signup.</p>
+
+<div class="player-wrap">
+  <div class="player">
+    <div class="placeholder" id="placeholder">No game selected yet.<br>Tap a watch door below, or add a game in My Games.</div>
+    <iframe id="player" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="no-referrer" style="display:none"></iframe>
+  </div>
+  <div class="now" id="nowPlaying"><span>Now playing:</span> <b>Nothing selected</b></div>
+</div>
+
+<div class="row">
+  <a class="btn btn-open" id="openSource" href="#" target="_blank" rel="noopener" style="pointer-events:none;opacity:.4">Open source &#8599;</a>
+  <button type="button" id="reloadBtn">Reload player</button>
+</div>
+
+<div class="row" role="group" aria-label="Source switcher">
+  <button type="button" class="src-btn" data-src="0" disabled>Source 1</button>
+  <button type="button" class="src-btn" data-src="1" disabled>Source 2</button>
+  <button type="button" class="src-btn" data-src="2" disabled>Source 3</button>
+</div>
+<p class="note">If one source flickers, tap Source 2 or Source 3 — it switches to the backup for the same game instantly, without leaving this page.<br><br>If the player stays black/blank, tap <b>Open source</b> — that source blocks playing inside other pages.</p>
+
+<h2>Watch Doors</h2>
+<div class="doors" id="doors"></div>
+
+<h2>My Games</h2>
+<form id="addForm">
+  <label>Game title
+    <input id="fTitle" type="text" placeholder="Vasco x Flamengo" required autocomplete="off">
+  </label>
+  <label>Date / time
+    <input id="fTime" type="text" placeholder="Today 7:30 PM" autocomplete="off">
+  </label>
+  <label>Source 1 URL (required)
+    <input id="fS1" type="url" placeholder="Paste the watch link" required autocomplete="off">
+  </label>
+  <label>Source 2 URL (optional backup)
+    <input id="fS2" type="url" placeholder="Backup link, if you have one" autocomplete="off">
+  </label>
+  <label>Source 3 URL (optional backup)
+    <input id="fS3" type="url" placeholder="Second backup link, if you have one" autocomplete="off">
+  </label>
+  <button type="submit" class="save">Save game</button>
+</form>
+
+<div id="gameList" style="margin-top:12px"></div>
+<div class="empty" id="emptyState">No games yet — add the first one.</div>
+
+<footer>Private page for your own use. Only watch content you have the right to watch.</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DOORS = [
+    { name: "FuteMAX", desc: "Your bookmark — watch live", url: "https://futemax.diamonds" },
+    { name: "FuteMais", desc: "Your bookmark — watch live", url: "https://apk.futemais.net/app2/" }
+  ];
+  var KEY = "rodwatch-games-v1";
+  var player = document.getElementById("player");
+  var placeholder = document.getElementById("placeholder");
+  var nowPlaying = document.getElementById("nowPlaying");
+  var openSource = document.getElementById("openSource");
+  var srcBtns = Array.prototype.slice.call(document.querySelectorAll(".src-btn"));
+  var current = { title: "", sources: [], index: -1, id: null };
+
+  function loadGames(){
+    try { var g = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(g) ? g : []; }
+    catch(e){ return []; }
+  }
+  function saveGames(g){ localStorage.setItem(KEY, JSON.stringify(g)); }
+
+  function setSource(i){
+    if(i < 0 || i >= current.sources.length || !current.sources[i]) return;
+    current.index = i;
+    player.src = current.sources[i];
+    player.style.display = "block";
+    placeholder.style.display = "none";
+    openSource.href = current.sources[i];
+    openSource.style.pointerEvents = "auto";
+    openSource.style.opacity = "1";
+    srcBtns.forEach(function(b, idx){
+      b.classList.toggle("active", idx === i);
+    });
+    nowPlaying.innerHTML = "";
+    var s = document.createElement("span"); s.textContent = "Now playing: ";
+    var b = document.createElement("b"); b.textContent = current.title + " — Source " + (i + 1);
+    nowPlaying.appendChild(s); nowPlaying.appendChild(b);
+    renderGames();
+    renderDoors();
+  }
+
+  function select(title, sources, id){
+    current = { title: title, sources: sources.filter(function(u){ return !!u; }), index: -1, id: id || null };
+    srcBtns.forEach(function(b, idx){ b.disabled = idx >= current.sources.length; });
+    if(current.sources.length){ setSource(0); }
+  }
+
+  function renderDoors(){
+    var wrap = document.getElementById("doors");
+    wrap.innerHTML = "";
+    DOORS.forEach(function(d){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "door" + (current.id === "door:" + d.name ? " active" : "");
+      var b = document.createElement("b"); b.textContent = d.name;
+      var s = document.createElement("span"); s.textContent = d.desc;
+      btn.appendChild(b); btn.appendChild(s);
+      btn.addEventListener("click", function(){ select(d.name, [d.url], "door:" + d.name); });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderGames(){
+    var games = loadGames();
+    var list = document.getElementById("gameList");
+    var empty = document.getElementById("emptyState");
+    list.innerHTML = "";
+    empty.style.display = games.length ? "none" : "block";
+    games.forEach(function(g){
+      var row = document.createElement("div");
+      row.className = "game" + (current.id === g.id ? " active" : "");
+      var info = document.createElement("div"); info.className = "info";
+      var b = document.createElement("b"); b.textContent = g.title;
+      var s = document.createElement("span"); s.textContent = g.time || "";
+      info.appendChild(b); info.appendChild(s);
+      info.addEventListener("click", function(){ select(g.title, [g.s1, g.s2, g.s3], g.id); });
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "Delete";
+      del.addEventListener("click", function(){
+        saveGames(loadGames().filter(function(x){ return x.id !== g.id; }));
+        if(current.id === g.id){
+          current = { title: "", sources: [], index: -1, id: null };
+          player.removeAttribute("src"); player.style.display = "none";
+          placeholder.style.display = "flex";
+          openSource.href = "#"; openSource.style.pointerEvents = "none"; openSource.style.opacity = ".4";
+          srcBtns.forEach(function(x){ x.disabled = true; x.classList.remove("active"); });
+          nowPlaying.innerHTML = "<span>Now playing:</span> <b>Nothing selected</b>";
+        }
+        renderGames(); renderDoors();
+      });
+      row.appendChild(info); row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+
+  srcBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setSource(parseInt(b.getAttribute("data-src"), 10)); });
+  });
+
+  document.getElementById("reloadBtn").addEventListener("click", function(){
+    if(current.index >= 0){ var i = current.index; player.src = ""; setSource(i); }
+  });
+
+  document.getElementById("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title = document.getElementById("fTitle").value.trim();
+    var s1 = document.getElementById("fS1").value.trim();
+    if(!title || !s1) return;
+    var games = loadGames();
+    var g = {
+      id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      title: title,
+      time: document.getElementById("fTime").value.trim(),
+      s1: s1,
+      s2: document.getElementById("fS2").value.trim(),
+      s3: document.getElementById("fS3").value.trim()
+    };
+    games.push(g);
+    saveGames(games);
+    e.target.reset();
+    renderGames();
+    select(g.title, [g.s1, g.s2, g.s3], g.id);
+  });
+
+  renderDoors();
+  renderGames();
+})();
+</script>
+</body>
+</html>
