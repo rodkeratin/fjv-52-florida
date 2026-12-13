@@ -3,6 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* v12 — saved theme applied before first paint (no flash of the wrong theme),
+   plus a one-time update guard: a phone stuck on a cached older build reloads
+   itself once when the stored version differs from BUILD. */
+var BUILD = "v12";
+try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
+try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
+</script>
 <meta name="theme-color" content="#0a0a0a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,11 +126,11 @@
   .mbar.up i{bottom:50%}
   .mbar.dn i{top:50%}
   .mbar.now i{opacity:1;box-shadow:0 0 6px rgba(255,255,255,.55)}
-  .vp-wrap .pitch.stad{height:auto;aspect-ratio:2/1;border:none;border-radius:0;
+  .vp-wrap .pitch.stad{height:auto;aspect-ratio:800/940;border:none;border-radius:0;
     margin-left:-18px;margin-right:-18px;
-    background:#0A0F0A url("stadium-wide.jpg") 50% 40%/109% 109% no-repeat;
+    background:#0B0D0B url("stadium-v12.png") 50% 50%/100% 100% no-repeat;
     box-shadow:inset 0 0 0 1px var(--line)}
-  .stad .pkeep{z-index:5}
+  .stad .pkeep{z-index:5;width:30px;height:7px}
   @media(prefers-reduced-motion:reduce){
     .vp-wrap .pball,.pchip{transition:none!important}
     .pflash.on{animation:none}
@@ -131,6 +139,15 @@
   @media(max-width:640px){
     .vp-wrap .pitch.stad{margin-left:-12px;margin-right:-12px}
   }
+  /* v12 scorebug — broadcast-style score + clock ON the stadium image,
+     pinned to the field's top-left over the stands/roof (never over play);
+     the attacking pill stays above the field, the bug lives inside it. */
+  .scorebug{position:absolute;top:8px;left:10px;z-index:7;display:none;align-items:center;gap:7px;background:rgba(8,8,8,.78);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:5px 10px;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .scorebug.on{display:inline-flex}
+  .scorebug .sb-dot{width:7px;height:7px;border-radius:50%;background:#ff4655;flex:none;animation:pulse 1.6s infinite}
+  .scorebug .sb-dot.off{display:none}
+  .scorebug .sb-clock{color:#ff4655;font-weight:800}
+  .scorebug .sb-clock.plain{color:#fff;font-weight:700}
   .sheet.open{transform:translateY(0)}
   .sheet-bg.open{display:block}
   .sheet h3{font-size:19px;line-height:1.35;margin-bottom:6px;padding-right:44px}
@@ -177,49 +194,6 @@
   .res.resW{background:#15803d}
   .res.resD{background:#525252}
   .res.resL{background:#b91c1c}
-  /* ===== VASCO NEWS (mirrored from Coach Pro) ===== */
-  .newssec{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin:18px 2px 10px}
-  .socialrow{display:flex;flex-wrap:wrap;gap:14px 6px;padding:4px 2px}
-  .socialdoor{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--muted);width:60px;min-width:0}
-  .socialball{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.18);flex:0 0 auto}
-  .socialball svg{width:26px;height:26px}
-  .socialdoor>span:last-child{font-size:11.5px;font-weight:600;text-align:center;line-height:1.2;overflow-wrap:break-word}
-  .sb-ig{background:radial-gradient(circle at 30% 110%,#FEDA75 0%,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5 100%)}
-  .sb-tt{background:#000}
-  .sb-fb{background:linear-gradient(180deg,#2D88FF,#0064D1)}
-  .sb-yt{background:#242424}
-  .sb-x{background:#000}
-  .sb-of{background:radial-gradient(circle at 34% 28%,#ffffff,#d7d7d7 42%,#9a9a9a 76%,#747474)}
-  .insidrow{display:flex;flex-wrap:wrap;gap:8px}
-  .insider{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none;min-height:40px}
-  .insider svg{width:14px;height:14px;flex:none}
-  .newschips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
-  .nchip{appearance:none;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
-  .nchip.on{background:#fff;border-color:#fff;color:#000}
-  .newsmeta{display:flex;align-items:center;gap:12px;margin:2px 2px 10px;min-height:20px}
-  .newsmeta .nupd{font-size:12.5px;color:var(--muted)}
-  .ncard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:10px;cursor:pointer;color:var(--text);text-decoration:none}
-  .ncard:active{transform:scale(.99)}
-  .ncard-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-  .ndot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
-  .ncard-src{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--text);min-width:0;overflow-wrap:break-word}
-  .ncard-time{margin-left:auto;font-size:12px;color:var(--muted);flex:0 0 auto}
-  .ntag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.8px;padding:4px 9px;border-radius:4px;color:#fff;margin-bottom:8px;text-transform:uppercase}
-  .ntag-signing{background:#B8860B}
-  .ntag-renewal{background:#2E7D32}
-  .ntag-market{background:#B8860B}
-  .ntag-exit{background:#616161}
-  .ntag-injury{background:#8E24AA}
-  .ntag-match{background:#1565C0}
-  .ncard h3{font-size:15.5px;line-height:1.45;font-weight:700;margin:0;overflow-wrap:break-word}
-  .newsstatus{color:var(--muted);font-size:14px;line-height:1.6;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:18px 14px;text-align:center;margin-bottom:10px}
-  .doorchips{display:flex;flex-wrap:wrap;gap:8px}
-  .vidcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;cursor:pointer;color:var(--text);text-decoration:none}
-  .vidcard .vplay{width:38px;height:38px;flex:0 0 auto;border-radius:50%;background:#2B2B2B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
-  .vidcard .vtxt{min-width:0}
-  .vidcard h4{font-size:14.5px;line-height:1.4;margin:0;font-weight:700;overflow-wrap:break-word}
-  .vidcard .vdate{font-size:12px;color:var(--muted)}
-  .newstap{color:var(--muted);font-size:12.5px;line-height:1.55;margin:2px 2px 10px}
   .alertsbox{text-align:center;padding:12px 0 2px}
   .alertsbtn{appearance:none;border:1px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-weight:800;padding:13px 20px;border-radius:999px;cursor:pointer;min-height:50px;max-width:100%}
   .alertsbtn.on{background:#14532d;border-color:#22c55e}
@@ -263,6 +237,99 @@
   .tchip{appearance:none;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:38px}
   .tchip.on{background:#fff;border-color:#fff;color:#000}
   .tpush{width:100%;margin-top:14px}
+
+  /* ================= v12: DAY/DARK THEME =================
+     Dark is the :root default above. Day overrides the same variables;
+     every core surface (cards, sheets, dock, chips, buttons) reads them. */
+  [data-theme="light"]{--bg:#f4f4f1;--card:#ffffff;--card2:#e9e9e5;--line:#d5d5cf;--text:#131313;--muted:#5f5f5f}
+  [data-theme="light"] .sheet,[data-theme="light"] .xsheet{background:var(--card)}
+  [data-theme="light"] .dock{background:rgba(247,247,244,.97)}
+  [data-theme="light"] .dockbtn.active{box-shadow:0 0 0 2px #f4f4f1,0 0 0 4.5px #131313}
+  [data-theme="light"] .lang.active,[data-theme="light"] .tab.active,[data-theme="light"] .chip.active,[data-theme="light"] .tchip.on{background:#131313;color:#fff;border-color:#131313}
+  [data-theme="light"] .watch.mais{background:#131313;color:#fff}
+  [data-theme="light"] .brave-btn.alt{border-color:#131313;color:#131313}
+  [data-theme="light"] .sheet-bg,[data-theme="light"] .xsheet-bg{background:rgba(20,20,20,.45)}
+  [data-theme="light"] .meta b{color:#b91c1c}
+  [data-theme="light"] .brave-mini a{color:#b91c1c}
+  h2{color:var(--text)}
+  /* ================= v12: STICKY HEADER ================= */
+  .topbar{position:sticky;top:0;z-index:26;background:var(--bg);margin:0 -14px;padding:0 14px 2px}
+  .tabs{top:var(--topH,0px)}
+  .themebtn{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px;letter-spacing:.3px;white-space:nowrap}
+  /* ================= v12: VASCO NEWS entry points + version stamp ================= */
+  .vnews-btn{display:block;width:100%;margin:12px 0 2px}
+  .vnews-link{display:inline-block;color:var(--red);font-size:13.5px;font-weight:800;letter-spacing:.4px;margin-top:7px;cursor:pointer;text-transform:uppercase}
+  .verstamp{color:var(--muted);font-size:11px;text-align:center;margin-top:8px;letter-spacing:.6px}
+  /* ===== VASCO NEWS — TRANSPLANTED VERBATIM from Coach Pro (coach-live.html):
+     Coach's own CSS rules, scoped to this app's #panel-news view, with Coach's
+     palette defined on the view (dark = Coach :root values; light = Coach's
+     [data-theme="light"] values). Stadium field, images and team colors are
+     not theme variables and stay as they are. ===== */
+  #panel-news{--surface:#1E1E1E;--surface-2:#282828;--line:#8F8F8F;--line-2:#B5B5B5;--ink:#FFFFFF;--ink-2:#E3E3E3;--ink-3:#C9C9C9;--gold-line:rgba(255,255,255,.45);--live:#FF4655;--ball:radial-gradient(circle at 32% 28%,#FFFFFF,#DCDCDC 55%,#AFAFAF);--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+  [data-theme="light"] #panel-news{--surface:#FFFFFF;--surface-2:#F0F0F0;--line:#CFCFCF;--line-2:#9A9A9A;--ink:#0D0D0D;--ink-2:#3D3D3D;--ink-3:#5C5C5C;--gold-line:rgba(0,0,0,.35);--live:#E0001E;--ball:radial-gradient(circle at 32% 28%,#4A4A4A,#141414 60%,#000000)}
+  #panel-news .livedot{width:7px;height:7px;border-radius:50%;background:var(--live);display:inline-block;animation:pulse 1.6s infinite}
+  #panel-news .newshead{display:flex;align-items:center;gap:12px;padding:6px 2px 14px}
+  #panel-news .newshead .newstitle{font-family:var(--sans);font-weight:800;font-size:1.35rem;letter-spacing:.14em;color:var(--ink)}
+  #panel-news .newslive{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--ink-2);font-size:.85rem;font-weight:700;letter-spacing:.18em}
+  #panel-news .newssec{font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin:16px 2px 10px}
+  #panel-news .watchdoors{display:flex;gap:10px}
+  #panel-news .watchdoor{flex:1;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--gold-line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+  #panel-news .watchdoor .wd-play{width:40px;height:40px;flex:none;border-radius:50%;background:#2B2B2B;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  #panel-news .watchdoor .wd-name{font-size:1.05rem;font-weight:800;letter-spacing:.04em;display:block}
+  #panel-news .watchdoor .wd-sub{font-size:.8rem;color:var(--ink-3);display:block}
+  #panel-news .newstip{font-size:.85rem;color:var(--ink-3);margin:10px 2px 0;line-height:1.5}
+  #panel-news .socialrow{display:flex;flex-wrap:wrap;gap:14px 8px;padding:4px 2px}
+  #panel-news .socialdoor{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink-2);width:64px}
+  #panel-news .socialball{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.18)}
+  #panel-news .socialball svg{width:28px;height:28px}
+  #panel-news .socialdoor>span{font-size:.74rem;font-weight:600;text-align:center;line-height:1.2}
+  #panel-news .sb-ig{background:radial-gradient(circle at 30% 110%,#FEDA75 0%,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5 100%)}
+  #panel-news .sb-tt{background:#000}
+  #panel-news .sb-fb{background:linear-gradient(180deg,#2D88FF,#0064D1)}
+  #panel-news .sb-yt{background:#242424}
+  #panel-news .sb-x{background:#000}
+  #panel-news .sb-of{background:var(--ball)}
+  #panel-news .insidrow{display:flex;flex-wrap:wrap;gap:8px}
+  #panel-news .insider{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:.85rem;font-weight:700;text-decoration:none}
+  #panel-news .insider svg{width:15px;height:15px;flex:none}
+  #panel-news .newschips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+  #panel-news .nchip{background:transparent;border:1.5px solid var(--line-2);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;font-family:var(--sans)}
+  #panel-news .nchip.on{background:#EDEDED;border-color:#EDEDED;color:#111111}
+  #panel-news .newsmeta{display:flex;align-items:center;gap:12px;margin:2px 2px 12px;min-height:38px}
+  #panel-news .newsmeta .nupd{font-size:.82rem;color:var(--ink-3)}
+  #panel-news .newsrefresh{margin-left:auto;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 16px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:var(--sans)}
+  #panel-news .ncard{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;cursor:pointer}
+  #panel-news .ncard-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  #panel-news .ncard-dot{width:11px;height:11px;border-radius:50%;flex:none}
+  #panel-news .ncard-src{font-size:.82rem;font-weight:800;letter-spacing:.16em;color:var(--ink)}
+  #panel-news .ncard-time{margin-left:auto;font-size:.82rem;color:var(--ink-3)}
+  #panel-news .ntag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.12em;padding:5px 10px;border-radius:4px;color:#fff;margin-bottom:10px}
+  #panel-news .ntag-signing{background:#B8860B}
+  #panel-news .ntag-renewal{background:#2E7D32}
+  #panel-news .ntag-market{background:#B8860B}
+  #panel-news .ntag-exit{background:#616161}
+  #panel-news .ntag-injury{background:#8E24AA}
+  #panel-news .ntag-match{background:#1565C0}
+  #panel-news .ncard h3{font-size:1.06rem;line-height:1.45;font-weight:700;color:var(--ink);margin:0}
+  #panel-news .newsstatus{font-size:.9rem;color:var(--ink-2);line-height:1.6;padding:14px 2px}
+  #panel-news .doorchips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+  #panel-news .doorchips .nchip{display:inline-flex;align-items:center}
+  #panel-news .vidcard{display:flex;gap:12px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;cursor:pointer}
+  #panel-news .vidcard .vplay{width:38px;height:38px;flex:none;border-radius:50%;background:#2B2B2B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+  #panel-news .vidcard h4{font-size:.95rem;line-height:1.4;margin:0;color:var(--ink);font-weight:700}
+  #panel-news .vidcard .vdate{font-size:.8rem;color:var(--ink-3)}
+  #panel-news .newstap{font-size:.85rem;color:var(--ink-3);line-height:1.55;margin-top:4px}
+  @media(max-width:640px){
+  #panel-news .newshead{flex-wrap:wrap;gap:8px}
+  #panel-news .newshead .newstitle{font-size:1.02rem;letter-spacing:.1em}
+  #panel-news .newslive{margin-left:0}
+  #panel-news .watchdoors{flex-wrap:wrap}
+  #panel-news .watchdoor{flex:1 1 140px;padding:12px}
+  #panel-news .watchdoor .wd-name{font-size:.92rem}
+  #panel-news .ncard{padding:13px}
+  #panel-news .ncard-time{margin-left:0}
+  #panel-news .ncard-top{flex-wrap:wrap}
+  }
   @media (max-width:480px){h1{font-size:19px}.channels{grid-template-columns:1fr 1fr}.tab{font-size:14px;padding:10px 13px;min-height:44px}.refresh{padding:12px 14px;font-size:15px}}
 </style>
 </head>
@@ -290,16 +357,19 @@
     <p class="bnote" id="hsCardNote"></p>
   </div>
 </div>
+<div class="topbar" id="topbar">
 <div class="langbar" id="langbar" role="group" aria-label="Language">
   <button type="button" class="lang active" data-lang="en">EN</button>
   <button type="button" class="lang" data-lang="es">ES</button>
   <button type="button" class="lang" data-lang="pt">PT</button>
+  <button type="button" class="themebtn" id="themeBtn" aria-label="Theme"></button>
 </div>
 <header>
   <img class="applogo" src="icon-512.png" alt="COACH PRO GAME">
   <h1 class="appname">COACH PRO GAME <span class="priv">— Private</span></h1>
   <button type="button" class="refresh" id="refreshBtn">&#10227; Refresh</button>
 </header>
+</div>
 <p class="sub" id="sub">Today&rsquo;s games, live. Tap a game, pick your watch door. Nothing to set up.</p>
 <div class="actrow">
   <button type="button" class="actbtn" id="hsBtn"></button>
@@ -325,7 +395,37 @@
   <section id="panel-baseball" hidden><h2 id="h-baseball">Baseball — Today</h2><div id="list-baseball"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-hockey" hidden><h2 id="h-hockey">Hockey — Today</h2><div id="list-hockey"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
   <section id="panel-live" hidden><h2 id="h-live">Live Now</h2><div id="list-live"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
-  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="vasco-familia.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2></div><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><p class="alertsnote" id="vascoAlertsNote"></p></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div><div id="vascoNews"></div></section>
+  <section id="panel-vasco" hidden><div class="vascohead"><img class="vascobadge" src="vasco-familia.png" alt="" onerror="this.style.display='none'"><h2>VASCO DA GAMA</h2><a class="vnews-link" id="vascoNewsLink" role="button" tabindex="0"></a></div><button type="button" class="actbtn vnews-btn" id="vascoNewsBtn"></button><div class="alertsbox"><button type="button" class="alertsbtn" id="vascoAlertsBtn">&#128276; <span id="vascoAlertsLabel">Turn on Vasco alerts</span></button><p class="alertsnote" id="vascoAlertsNote"></p></div><div id="vascoBody"><div class="msg">Loading today&rsquo;s games&hellip;</div></div></section>
+  <section id="panel-news" hidden>
+<div class="newshead"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg><span class="newstitle">VASCO NEWS</span><span class="newslive"><span class="livedot"></span><span data-i18n="newsLive">LIVE</span></span></div>
+  <div class="newssec" data-i18n="watchLive" style="margin-top:2px">Watch Live</div>
+  <div class="watchdoors">
+    <a class="watchdoor" href="https://futemax.diamonds" target="_blank" rel="noopener"><span class="wd-play">▶</span><span><span class="wd-name">FuteMAX</span><span class="wd-sub" data-i18n="watchInBrowser">Watch in the browser</span></span></a>
+    <a class="watchdoor" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener"><span class="wd-play">▶</span><span><span class="wd-name">FuteMais</span><span class="wd-sub" data-i18n="androidApp">Android app</span></span></a>
+  </div>
+  <p class="newstip" data-i18n="braveTip">Tip: open in the Brave browser to watch without pop-ups.</p>
+  <div class="socialrow">
+    <a class="socialdoor" href="https://www.instagram.com/vascodagama" target="_blank" rel="noopener"><span class="socialball sb-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff" stroke="none"/></svg></span><span>Instagram</span></a>
+    <a class="socialdoor" href="https://www.tiktok.com/@vasco" target="_blank" rel="noopener"><span class="socialball sb-tt"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3h3.1z"/></svg></span><span>TikTok</span></a>
+    <a class="socialdoor" href="https://www.facebook.com/vascodagama" target="_blank" rel="noopener"><span class="socialball sb-fb"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.6l.5-3.5H13V9c0-.6.4-1 1-1z"/></svg></span><span>Facebook</span></a>
+    <a class="socialdoor" href="https://www.youtube.com/@vascodagama2108" target="_blank" rel="noopener"><span class="socialball sb-yt"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3z"/></svg></span><span>VascoTV</span></a>
+    <a class="socialdoor" href="https://x.com/vascodagama" target="_blank" rel="noopener"><span class="socialball sb-x"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg></span><span>X</span></a>
+    <a class="socialdoor" href="https://vasco.com.br" target="_blank" rel="noopener"><span class="socialball sb-of"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span><span>Vasco Oficial</span></a>
+  </div>
+  <div class="newssec" data-i18n="insiders">Vasco insiders</div>
+  <div class="insidrow">
+    <a class="insider" href="https://x.com/venecasagrande" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>Venê Casagrande</a>
+    <a class="insider" href="https://x.com/ge_vasco" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>ge Vasco</a>
+    <a class="insider" href="https://x.com/joaoguerrac" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>João Guerra</a>
+    <a class="insider" href="https://x.com/Colina_1927" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>Colina 1927</a>
+    <a class="insider" href="https://x.com/pedrocobalea_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>Pedro Cobalea</a>
+    <a class="insider" href="https://x.com/newscolina" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>NewsColina</a>
+  </div>
+  <div class="newschips" id="newsChips" style="margin-top:16px"></div>
+  <div class="newsmeta"><span class="nupd" id="newsUpd"></span><button class="newsrefresh" id="newsRefresh" data-i18n="newsRefresh">Refresh</button></div>
+  <div id="newsList"></div>
+  <div id="newsVideos"></div>
+  </section>
   <section id="panel-braziltv" hidden>
     <h2 id="h-braziltv">Brazil TV</h2>
     <p class="note" id="brazilNote">Tap a channel, then pick your watch door.</p>
@@ -341,6 +441,7 @@
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
+<p class="verstamp" id="verStamp">v12</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -383,10 +484,11 @@
     <div class="vp-wrap" data-vp="watch">
       <div class="vpill"><span class="vpill-in"><span class="vdot"></span><span class="vpill-t"></span></span></div>
       <div class="pitch stad">
+        <div class="scorebug" id="scoreBug"><span class="sb-dot"></span><span class="sb-main"></span><span class="sb-clock"></span></div>
         <div class="pflash"></div>
         <div class="pchip"><span class="pchip-n"></span><span class="pchip-av"></span></div>
         <div class="pkeep"></div><div class="pcardmk"></div>
-        <div class="pball" style="left:50.1%;top:54.7%"></div></div>
+        <div class="pball" style="left:50%;top:55.3%"></div></div>
       <div class="brief"><div class="brief-h"><span class="bdot"></span><span class="brief-h-t"></span></div><div class="brief-t"></div></div>
       <div class="atkrow"><span class="atk-t atk-h"></span><span class="atkLbl"></span><span class="atk-t atk-a"></span></div>
       <div class="momtitle" style="display:none"></div>
@@ -400,6 +502,7 @@
 
 <script>
 "use strict";
+var BUILD = "v12";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -422,6 +525,7 @@ en: {
   vascoLoadingLine: "Loading Vasco schedule…",
   homeWord: "Home", awayWord: "Away", resW: "W", resD: "D", resL: "L",
   vascoNews: "Vasco News", newsInsiders: "Vasco insiders", newsSources: "News sources",
+  newsLive: "LIVE",   watchLive: "Watch Live",   watchInBrowser: "Watch in the browser",   androidApp: "Android app",   braveTip: "Tip: open in the Brave browser to watch without pop-ups.",   insiders: "Vasco insiders",   newsRefresh: "Refresh",   day: "☀ Day",   night: "🌙 Night",
   filterAll: "All", filterMarket: "Market",
   tag_signing: "SIGNING", tag_renewal: "RENEWAL", tag_market: "MARKET", tag_exit: "EXIT", tag_injury: "INJURY", tag_match: "MATCH",
   newsUpdated: "Updated {t}", newsLoading: "Loading live news…", newsFail: "Vasco news not available right now",
@@ -479,6 +583,7 @@ es: {
   vascoLoadingLine: "Cargando el calendario de Vasco…",
   homeWord: "Local", awayWord: "Visitante", resW: "V", resD: "E", resL: "D",
   vascoNews: "Noticias de Vasco", newsInsiders: "Fuentes del Vasco", newsSources: "Fuentes de noticias",
+  newsLive: "EN VIVO",   watchLive: "Ver en vivo",   watchInBrowser: "Ver en el navegador",   androidApp: "App de Android",   braveTip: "Consejo: ábrelo en el navegador Brave para verlo sin ventanas emergentes.",   insiders: "Fuentes del Vasco",   newsRefresh: "Actualizar",   day: "☀ Día",   night: "🌙 Noche",
   filterAll: "Todas", filterMarket: "Mercado",
   tag_signing: "FICHAJE", tag_renewal: "RENOVACIÓN", tag_market: "MERCADO", tag_exit: "SALIDA", tag_injury: "LESIÓN", tag_match: "PARTIDO",
   newsUpdated: "Actualizado {t}", newsLoading: "Cargando noticias en vivo…", newsFail: "Las noticias del Vasco no están disponibles ahora",
@@ -536,6 +641,7 @@ pt: {
   vascoLoadingLine: "Carregando a tabela do Vasco…",
   homeWord: "Casa", awayWord: "Fora", resW: "V", resD: "E", resL: "D",
   vascoNews: "Notícias do Vasco", newsInsiders: "Setoristas do Vasco", newsSources: "Fontes de notícias",
+  newsLive: "AO VIVO",   watchLive: "Assistir ao vivo",   watchInBrowser: "Assistir no navegador",   androidApp: "App Android",   braveTip: "Dica: abra no navegador Brave para assistir sem pop-ups.",   insiders: "Setoristas do Vasco",   newsRefresh: "Atualizar",   day: "☀ Dia",   night: "🌙 Noite",
   filterAll: "Todas", filterMarket: "Mercado",
   tag_signing: "CONTRATAÇÃO", tag_renewal: "RENOVAÇÃO", tag_market: "MERCADO", tag_exit: "SAÍDA", tag_injury: "LESÃO", tag_match: "JOGO",
   newsUpdated: "Atualizado {t}", newsLoading: "Carregando notícias ao vivo…", newsFail: "As notícias do Vasco não estão disponíveis agora",
@@ -851,7 +957,8 @@ function refreshNow(){
     renderUpdated();
     btn.disabled = false;
     btn.textContent = "⟳ " + T("refresh");
-    if (currentView === "vasco") { loadVasco(); loadVascoNews(); }
+    if (currentView === "vasco") { loadVasco(); }
+    if (currentView === "news" && typeof loadNews === "function") loadNews();
   }
   loadAll().then(done, done);
 }
@@ -940,12 +1047,13 @@ document.addEventListener("click", function(ev){
 /* ---------- live stadium field (soccer detail) ---------- — TRANSPLANTED FROM COACH PRO (see CSS note) */
 const VP_RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const _vpState = {};
-const VP_BOX = {tlx:23.65, trx:76.62, blx:20.93, brx:79.07, ty:33.27, by:76.15}
+const VP_BOX = {tlx:33.63, trx:66.38, blx:33.63, brx:66.38, ty:33.40, by:77.23}
 function vpMap(x,y){
-  const fx=x/100, fy=y/100;
-  const tx=VP_BOX.tlx+(VP_BOX.trx-VP_BOX.tlx)*fx;
-  const bx=VP_BOX.blx+(VP_BOX.brx-VP_BOX.blx)*fx;
-  return {x:tx+(bx-tx)*fy, y:VP_BOX.ty+(VP_BOX.by-VP_BOX.ty)*fy};
+  const along=x/100, across=y/100;
+  const cy=VP_BOX.by+(VP_BOX.ty-VP_BOX.by)*along;
+  const lx=VP_BOX.blx+(VP_BOX.tlx-VP_BOX.blx)*along;
+  const rx=VP_BOX.brx+(VP_BOX.trx-VP_BOX.brx)*along;
+  return {x:lx+(rx-lx)*across, y:cy};
 }
 function vpClampStep(x,y,stp){
   const out=stp&&stp.out, pin=stp&&stp.pin;
@@ -1137,12 +1245,46 @@ function fieldDrift(fg, sc){
   };
   step();
 }
+/* v12 scorebug: painted from the scoreboard data the page already holds
+   (abbreviations, scores, displayClock/status) — no extra fetch. Painted in
+   setupField for every soccer state and refreshed by renderField whenever
+   the summary updates the sheet (and on the 60s cycle through it). */
+function renderScorebug(g){
+  var bug = document.getElementById("scoreBug");
+  if (!bug) return;
+  if (!isSoccerGame(g)) { bug.classList.remove("on"); return; }
+  var h = g.rows[0] || {}, a = g.rows[1] || {};
+  var ha = (h.abbr || initialsOf(h) || "").toUpperCase(), aa = (a.abbr || initialsOf(a) || "").toUpperCase();
+  var main = bug.querySelector(".sb-main"), clk = bug.querySelector(".sb-clock"), dot = bug.querySelector(".sb-dot");
+  var hs = h.score != null ? String(h.score) : "", as = a.score != null ? String(a.score) : "";
+  dot.classList.remove("off");
+  clk.classList.remove("plain");
+  if (g.state === "pre") {
+    main.textContent = ha + " v " + aa;
+    var when = g.date ? g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) : "";
+    clk.textContent = (when ? when + " · " : "") + kickoffText(g);
+    clk.classList.add("plain");
+    dot.classList.add("off");
+  } else if (g.state === "post") {
+    main.textContent = ha + " " + hs + " \u2013 " + as + " " + aa;
+    clk.textContent = "FT";
+    clk.classList.add("plain");
+    dot.classList.add("off");
+  } else {
+    main.textContent = ha + " " + hs + " \u2013 " + as + " " + aa;
+    var isHT = /half/i.test(g.detail || "") || (g.shortDetail || "") === "HT";
+    clk.textContent = isHT ? "HT" : (g.displayClock || g.shortDetail || g.detail || "");
+    if (isHT) dot.classList.add("off");
+  }
+  bug.classList.add("on");
+}
 function setupField(g){
   stopField();
   var e = fieldEls();
   if (!isSoccerGame(g)) { e.outer.style.display = "none"; return; }
   fieldGame = g;
   e.outer.style.display = "";
+  renderScorebug(g);
   e.briefH.textContent = T("liveBrief");
   e.atkH.textContent = initialsOf(g.rows[0]);
   e.atkA.textContent = initialsOf(g.rows[1]);
@@ -1158,7 +1300,17 @@ function setupField(g){
     e.briefT.textContent = (g.rows[0].name || "") + " vs " + (g.rows[1].name || "") + " — " + when;
     return;
   }
-  e.briefT.textContent = T("briefLoading");
+  /* v12 hardening: paint the field NOW, in its static state (ball parked at
+     the center spot, pill + brief filled), before the summary is even
+     requested. The ESPN summary fetch may only UPDATE this picture — a slow
+     or failed summary can never leave the sheet without the stadium. */
+  var fg0 = { key: "watch-" + g.id, home: g.rows[0].name || "", away: g.rows[1].name || "",
+              ha: initialsOf(g.rows[0]), aa: initialsOf(g.rows[1]),
+              hc: "#5B8DB8", ac: "#B84A5B", score: scoreLine(g) || "", scorers: [] };
+  _vpState[fg0.key] = { x: 50, y: 50, hist: [], timer: null };
+  e.pill.style.visibility = "";
+  if (g.state === "post") vpStatic(e.wrap, fg0, { type: "fulltime", side: "", team: "", opp: "" });
+  else vpStatic(e.wrap, fg0, { type: "attack", side: "", team: "", opp: "" });
   loadFieldSummary(g);
   if (g.state === "in") {
     fieldRefresh = setInterval(function(){
@@ -1187,6 +1339,7 @@ function loadFieldSummary(g){
     });
 }
 function renderField(g, d){
+  renderScorebug(g);
   var e = fieldEls(); if (!e.wrap) return;
   var comp = (d.header && d.header.competitions && d.header.competitions[0]) || {};
   var byHA = {}, byId = {};
@@ -1372,7 +1525,13 @@ function applyLanguage(){
   });
   renderLive();
   if (VASCO.data || VASCO.failed || VASCO.loading) renderVasco();
-  if (typeof renderVascoNews === "function") renderVascoNews();
+  if (typeof renderNews === "function") renderNews();
+  var n18 = document.querySelectorAll("#panel-news [data-i18n]");
+  for (var ni = 0; ni < n18.length; ni++) n18[ni].textContent = T(n18[ni].getAttribute("data-i18n"));
+  var vnb = document.getElementById("vascoNewsBtn"); if (vnb) vnb.textContent = "\u271A " + T("vascoNews");
+  var vnl = document.getElementById("vascoNewsLink"); if (vnl) vnl.textContent = "\u271A " + T("vascoNews");
+  if (typeof applyThemeLabel === "function") applyThemeLabel();
+  stickTop();
   if (typeof renderPushBtn === "function") renderPushBtn();
   renderUpdated();
   if (lastSheetGame && sheet.classList.contains("open")) openSheet(lastSheetGame);
@@ -1389,10 +1548,28 @@ document.getElementById("langbar").addEventListener("click", function(e){
   setLang(btn.getAttribute("data-lang"));
 });
 
+/* ---------- THEME (day/dark) + sticky header measure ---------- */
+function currentTheme(){ return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+function applyThemeLabel(){ var b = document.getElementById("themeBtn"); if (b) b.textContent = T(currentTheme() === "light" ? "night" : "day"); }
+function stickTop(){ var tb = document.getElementById("topbar"); if (tb) document.documentElement.style.setProperty("--topH", tb.offsetHeight + "px"); }
+function applyTheme(){
+  applyThemeLabel();
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", currentTheme() === "light" ? "#f4f4f1" : "#0a0a0a");
+  stickTop();
+}
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var next = currentTheme() === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("cpw-theme", next); } catch (e) {}
+  applyTheme();
+});
+window.addEventListener("resize", stickTop);
+
 /* ---------- LIVE view + VASCO view ---------- */
 var currentView = "soccer";
 var VASCO = { team: null, teamPromise: null, data: null, failed: false, loading: false, updatedAt: 0 };
-var VIEW_NAMES = ["soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco"];
+var VIEW_NAMES = ["soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco","news"];
 function showView(v){
   currentView = v;
   VIEW_NAMES.forEach(function(t){
@@ -1401,11 +1578,12 @@ function showView(v){
   });
   document.getElementById("liveBtn").classList.toggle("active", v === "live");
   document.getElementById("vascoBtn").classList.toggle("active", v === "vasco");
-  document.getElementById("homeBtn").classList.toggle("active", v !== "live" && v !== "vasco");
+  document.getElementById("homeBtn").classList.toggle("active", v !== "live" && v !== "vasco" && v !== "news");
   var tabs = document.querySelectorAll(".tab");
   for (var i = 0; i < tabs.length; i++) {
     tabs[i].classList.toggle("active", tabs[i].getAttribute("data-tab") === activeTab);
   }
+  if (v === "news" && typeof openNews === "function") openNews();
 }
 function renderLive(){
   var box = document.getElementById("list-live");
@@ -1528,7 +1706,7 @@ function parseVascoEvent(ev){
     title: ev.name || "",
     rows: rows,
     league: league,
-    leagueSlug: (ev.league && ev.league.slug) || "",
+    leagueSlug: (ev.league && ev.league.slug) || "bra.1",
     date: ev.date ? new Date(ev.date) : null,
     state: st.state || "pre",
     detail: st.detail || "",
@@ -1750,207 +1928,139 @@ function loadVasco(){
   }
   return run();
 }
-/* ---------- VASCO NEWS — mirrored from Coach Pro (same feeds, same fetch path) ---------- */
-var NEWS_FEEDS = [
-  { id:"vasconoticias", name:"VASCO NOTÍCIAS", color:"#7BC47F", url:"https://vasconoticias.com.br/feed" },
-  { id:"supervasco", name:"SUPERVASCO", color:"#4FC3F7", url:"https://supervasco.com/feed" },
-  { id:"vasconet", name:"VASCONET", color:"#FFB74D", url:"https://vasconet.com.br/feed" }
+/* ---------- VASCO NEWS — TRANSPLANTED VERBATIM from Coach Pro (coach-live.html) ----------
+   Coach's NEWS-CORE + feed loading + rendering: Coach's own code and sources,
+   unchanged. Only adaptations: the localStorage cache key is this app's
+   cpw-news-cache, and the markup lives in this app's #panel-news view. */
+const NEWS_FEEDS=[
+ {id:'vasconoticias',name:'VASCO NOTÍCIAS',color:'#7BC47F',url:'https://vasconoticias.com.br/feed'},
+ {id:'supervasco',name:'SUPERVASCO',color:'#4FC3F7',url:'https://supervasco.com/feed'},
+ {id:'vasconet',name:'VASCONET',color:'#FFB74D',url:'https://vasconet.com.br/feed'}
 ];
-var NEWS_YT_FEED = { id:"vascotv", name:"VascoTV", color:"#FF3B30", url:"https://www.youtube.com/feeds/videos.xml?channel_id=UCZD5qcen7lbLPFTjfvdLFcw" };
-var NEWS_DOORS = [
-  { name:"GE GLOBO", color:"#E0001E", url:"https://ge.globo.com/futebol/times/vasco/" },
-  { name:"NETVASCO", color:"#FFC107", url:"https://www.netvasco.com.br" },
-  { name:"SUPERVASCO", color:"#4FC3F7", url:"https://www.supervasco.com" },
-  { name:"VASCO NOTÍCIAS", color:"#7BC47F", url:"https://vasconoticias.com.br" },
-  { name:"VASCONET", color:"#FFB74D", url:"https://vasconet.com.br" },
-  { name:"VASCO OFICIAL", color:"#FFFFFF", url:"https://vasco.com.br" }
+const NEWS_TAG_RULES=[
+ ['signing',/\b(contrata|contratação|contratações|reforço|reforços|assina|assinou|assinatura|anuncia|anunciou|oficializa|oficializou|acerta|acertou|acertado|contratado|contratada)\b/i],
+ ['renewal',/\b(renova|renovação|renovações|renovou|renovado|estende|estendeu|prorroga|prorrogou)\b/i],
+ ['market',/\b(mercado|negocia|negociação|negociações|negociando|proposta|propostas|sonda|sondagem|sondou|interesse|interessado|monitora|monitorando|alvo|oferece|ofereceu|empréstimo|emprestado)\b/i],
+ ['exit',/\b(demite|demissão|demitido|demitida|deixa o|deixou o|sai do|saiu do|saída|rescinde|rescindiu|rescisão|dispensa|dispensado|exonerado)\b/i],
+ ['injury',/\b(lesão|lesões|lesionado|lesionada|desfalque|desfalques|contundido|contundida|vetado|vetada)\b/i],
+ ['match',/\b(jogo|jogos|partida|partidas|escalação|escalado|escalada|enfrenta|enfrentou|vence|venceu|derrota|derrotado|empata|empatou|goleia|goleou|classificado|classificação)\b/i]
 ];
-var X_SVG = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>';
-var NEWS_SOCIAL = [
-  { label:"Instagram", cls:"sb-ig", url:"https://www.instagram.com/vascodagama", svg:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff" stroke="none"/></svg>' },
-  { label:"TikTok", cls:"sb-tt", url:"https://www.tiktok.com/@vasco", svg:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3h3.1z"/></svg>' },
-  { label:"Facebook", cls:"sb-fb", url:"https://www.facebook.com/vascodagama", svg:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.6l.5-3.5H13V9c0-.6.4-1 1-1z"/></svg>' },
-  { label:"VascoTV", cls:"sb-yt", url:"https://www.youtube.com/@vascodagama2108", svg:'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2zM10 15V9l5.2 3z"/></svg>' },
-  { label:"X", cls:"sb-x", url:"https://x.com/vascodagama", svg:X_SVG },
-  { label:"Vasco Oficial", cls:"sb-of", url:"https://vasco.com.br", svg:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg>' }
-];
-var NEWS_INSIDERS = [
-  { name:"Venê Casagrande", url:"https://x.com/venecasagrande" },
-  { name:"ge Vasco", url:"https://x.com/ge_vasco" },
-  { name:"João Guerra", url:"https://x.com/joaoguerrac" },
-  { name:"Colina 1927", url:"https://x.com/Colina_1927" },
-  { name:"Pedro Cobalea", url:"https://x.com/pedrocobalea_" },
-  { name:"NewsColina", url:"https://x.com/newscolina" }
-];
-var NEWS_TAG_RULES = [
-  ["signing", /\b(contrata|contratação|contratações|reforço|reforços|assina|assinou|assinatura|anuncia|anunciou|oficializa|oficializou|acerta|acertou|acertado|contratado|contratada)\b/i],
-  ["renewal", /\b(renova|renovação|renovações|renovou|renovado|estende|estendeu|prorroga|prorrogou)\b/i],
-  ["market", /\b(mercado|negocia|negociação|negociações|negociando|proposta|propostas|sonda|sondagem|sondou|interesse|interessado|monitora|monitorando|alvo|oferece|ofereceu|empréstimo|emprestado)\b/i],
-  ["exit", /\b(demite|demissão|demitido|demitida|deixa o|deixou o|sai do|saiu do|saída|rescinde|rescindiu|rescisão|dispensa|dispensado|exonerado)\b/i],
-  ["injury", /\b(lesão|lesões|lesionado|lesionada|desfalque|desfalques|contundido|contundida|vetado|vetada)\b/i],
-  ["match", /\b(jogo|jogos|partida|partidas|escalação|escalado|escalada|enfrenta|enfrentou|vence|venceu|derrota|derrotado|empata|empatou|goleia|goleou|classificado|classificação)\b/i]
-];
-var NEWS = { items: [], vids: [], filter: "all", updated: 0, loading: false, tried: false };
-function newsEsc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-function newsNormTitle(t){ return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
-function newsTagFor(title){ var t = " " + (title || "").toLowerCase() + " "; for (var i = 0; i < NEWS_TAG_RULES.length; i++) { if (NEWS_TAG_RULES[i][1].test(t)) return NEWS_TAG_RULES[i][0]; } return ""; }
-function newsChildText(elm, tag){ var n = elm.getElementsByTagName(tag); return n && n.length ? (n[0].textContent || "").trim() : ""; }
-function parseFeedXml(xmlText, feed){
-  var doc;
-  try { doc = new DOMParser().parseFromString(xmlText, "text/xml"); } catch (e) { return []; }
-  if (!doc || doc.getElementsByTagName("parsererror").length) return [];
-  var out = [], i, j;
-  var items = doc.getElementsByTagName("item");
-  if (items.length) {
-    for (i = 0; i < items.length; i++) {
-      var it = items[i];
-      var title = newsChildText(it, "title"), link = newsChildText(it, "link");
-      var d = newsChildText(it, "pubDate") || newsChildText(it, "dc:date");
-      if (title && link) out.push({ title: title.replace(/\s+/g, " "), link: link, ts: Date.parse(d) || 0, source: feed.name, color: feed.color, sid: feed.id });
-    }
-    return out;
-  }
-  var entries = doc.getElementsByTagName("entry");
-  for (i = 0; i < entries.length; i++) {
-    var en = entries[i];
-    var etitle = newsChildText(en, "title"), elink = "";
-    var links = en.getElementsByTagName("link");
-    for (j = 0; j < links.length; j++) { var rel = links[j].getAttribute("rel"); if (!rel || rel === "alternate") { elink = links[j].getAttribute("href") || ""; if (elink) break; } }
-    var ed = newsChildText(en, "published") || newsChildText(en, "updated");
-    if (etitle && elink) out.push({ title: etitle.replace(/\s+/g, " "), link: elink, ts: Date.parse(ed) || 0, source: feed.name, color: feed.color, sid: feed.id });
-  }
+function newsNormTitle(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+function newsTagFor(title){ const t=' '+(title||'').toLowerCase()+' '; for(const r of NEWS_TAG_RULES){ if(r[1].test(t)) return r[0]; } return ''; }
+function newsChildText(el,tag){ const n=el.getElementsByTagName(tag); return n&&n.length?(n[0].textContent||'').trim():''; }
+function parseFeedXml(xmlText,feed){
+  let doc; try{ doc=new DOMParser().parseFromString(xmlText,'text/xml'); }catch(e){ return []; }
+  if(!doc||doc.getElementsByTagName('parsererror').length) return [];
+  const out=[];
+  const items=doc.getElementsByTagName('item');
+  if(items.length){ for(let i=0;i<items.length;i++){ const it=items[i];
+    const title=newsChildText(it,'title'), link=newsChildText(it,'link');
+    const d=newsChildText(it,'pubDate')||newsChildText(it,'dc:date');
+    if(title&&link) out.push({title:title.replace(/\s+/g,' '),link,ts:Date.parse(d)||0,source:feed.name,color:feed.color,sid:feed.id}); }
+    return out; }
+  const entries=doc.getElementsByTagName('entry');
+  for(let i=0;i<entries.length;i++){ const en=entries[i];
+    const title=newsChildText(en,'title'); let link='';
+    const links=en.getElementsByTagName('link');
+    for(let j=0;j<links.length;j++){ const rel=links[j].getAttribute('rel'); if(!rel||rel==='alternate'){ link=links[j].getAttribute('href')||''; if(link) break; } }
+    const d=newsChildText(en,'published')||newsChildText(en,'updated');
+    if(title&&link) out.push({title:title.replace(/\s+/g,' '),link,ts:Date.parse(d)||0,source:feed.name,color:feed.color,sid:feed.id}); }
   return out;
 }
 function mergeNewsItems(lists){
-  var seen = {}, out = [];
-  lists.forEach(function(list){
-    (list || []).forEach(function(it){
-      var k = newsNormTitle(it.title);
-      if (!k || seen[k]) return;
-      seen[k] = true;
-      out.push({ title: it.title, link: it.link, ts: it.ts || 0, source: it.source, color: it.color, sid: it.sid, tag: newsTagFor(it.title) });
-    });
-  });
-  out.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
-  return out.slice(0, 30);
+  const seen=new Set(), out=[];
+  lists.forEach(list=>(list||[]).forEach(it=>{ const k=newsNormTitle(it.title); if(!k||seen.has(k)) return; seen.add(k);
+    out.push({title:it.title,link:it.link,ts:it.ts||0,source:it.source,color:it.color,sid:it.sid,tag:newsTagFor(it.title)}); }));
+  out.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return out.slice(0,30);
 }
 function newsRelTime(ts){
-  if (!ts) return "";
-  var s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-  if (s < 90) return T("relNow");
-  var m = Math.floor(s / 60); if (m < 60) return T("relMin").replace("{n}", m);
-  var h = Math.floor(m / 60); if (h < 24) return T("relH").replace("{n}", h);
-  return T("relDay").replace("{n}", Math.floor(h / 24));
+  if(!ts) return '';
+  const s=Math.max(0,Math.floor((Date.now()-ts)/1000));
+  if(s<90) return T('relNow');
+  const m=Math.floor(s/60); if(m<60) return T('relMin').replace('{n}',m);
+  const h=Math.floor(m/60); if(h<24) return T('relH').replace('{n}',h);
+  return T('relDay').replace('{n}',Math.floor(h/24));
 }
-function newsFetchItems(feed){
-  return fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(feed.url), { cache: "no-store" })
-    .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.text(); })
-    .then(function(txt){
-      var items = parseFeedXml(txt, feed);
-      if (items.length) return items;
-      throw new Error("empty feed");
-    })
-    .catch(function(){
-      return fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(feed.url))
-        .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-        .then(function(j){
-          if (j && j.status === "ok" && Array.isArray(j.items)) {
-            return j.items.filter(function(i){ return i.title && i.link; }).map(function(i){
-              return { title: i.title, link: i.link, ts: Date.parse((i.pubDate || "").replace(" ", "T") + "Z") || Date.parse(i.pubDate) || 0, source: feed.name, color: feed.color, sid: feed.id };
-            });
-          }
-          return [];
-        })
-        .catch(function(){ return []; });
-    });
+/* NEWS-CORE-END */
+const NEWS_YT_FEED={id:'vascotv',name:'VascoTV',color:'#FF3B30',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCZD5qcen7lbLPFTjfvdLFcw'};
+const NEWS_DOORS=[
+ {name:'GE GLOBO',color:'#E0001E',url:'https://ge.globo.com/futebol/times/vasco/'},
+ {name:'NETVASCO',color:'#FFC107',url:'https://www.netvasco.com.br'},
+ {name:'SUPERVASCO',color:'#4FC3F7',url:'https://www.supervasco.com'},
+ {name:'VASCO NOTÍCIAS',color:'#7BC47F',url:'https://vasconoticias.com.br'},
+ {name:'VASCONET',color:'#FFB74D',url:'https://vasconet.com.br'},
+ {name:'VASCO OFICIAL',color:'#FFFFFF',url:'https://vasco.com.br'}
+];
+let newsItems=[], newsVids=[], newsFilter='all', newsUpdated=0, newsLoading=false, newsTried=false;
+function newsEsc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+async function newsFetchItems(feed){
+  try{ const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed.url),{cache:'no-store'});
+    if(r.ok){ const items=parseFeedXml(await r.text(),feed); if(items.length) return items; } }catch(e){}
+  try{ const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed.url));
+    if(r.ok){ const j=await r.json();
+      if(j&&j.status==='ok'&&Array.isArray(j.items)) return j.items.filter(i=>i.title&&i.link).map(i=>({title:i.title,link:i.link,ts:Date.parse((i.pubDate||'').replace(' ','T')+'Z')||Date.parse(i.pubDate)||0,source:feed.name,color:feed.color,sid:feed.id})); } }catch(e){}
+  return [];
 }
-function loadVascoNews(){
-  if (NEWS.loading) return;
-  NEWS.loading = true;
-  renderVascoNews();
-  var jobs = NEWS_FEEDS.map(function(f){ return newsFetchItems(f); });
-  jobs.push(newsFetchItems(NEWS_YT_FEED));
-  Promise.all(jobs).then(function(lists){
-    var vids = lists.pop() || [];
-    NEWS.items = mergeNewsItems(lists);
-    NEWS.vids = vids.slice().sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); }).slice(0, 4);
-    NEWS.updated = Date.now();
-    NEWS.tried = true;
-    NEWS.loading = false;
-    try { localStorage.setItem("cpw-news-cache", JSON.stringify({ ts: NEWS.updated, items: NEWS.items, vids: NEWS.vids })); } catch (e) {}
-    renderVascoNews();
-  });
+async function loadNews(){
+  if(newsLoading) return; newsLoading=true; renderNewsMeta(); renderNews();
+  const lists=await Promise.all(NEWS_FEEDS.map(f=>newsFetchItems(f)));
+  const vids=await newsFetchItems(NEWS_YT_FEED);
+  newsItems=mergeNewsItems(lists);
+  newsVids=vids.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,4);
+  newsUpdated=Date.now(); newsTried=true; newsLoading=false;
+  try{ localStorage.setItem('cpw-news-cache',JSON.stringify({ts:newsUpdated,items:newsItems,vids:newsVids})); }catch(e){}
+  renderNews();
 }
-function openVascoNews(){
-  if (!NEWS.items.length) {
-    try {
-      var c = JSON.parse(localStorage.getItem("cpw-news-cache") || "null");
-      if (c && c.items && c.items.length) { NEWS.items = c.items; NEWS.vids = c.vids || []; NEWS.updated = c.ts || 0; NEWS.tried = true; }
-    } catch (e) {}
-  }
-  renderVascoNews();
-  if (!NEWS.updated || Date.now() - NEWS.updated > 10 * 60 * 1000) loadVascoNews();
+function openNews(){
+  if(!newsItems.length){ try{ const c=JSON.parse(localStorage.getItem('cpw-news-cache')||'null');
+    if(c&&c.items&&c.items.length){ newsItems=c.items; newsVids=c.vids||[]; newsUpdated=c.ts||0; newsTried=true; } }catch(e){} }
+  renderNews();
+  if(!newsUpdated||Date.now()-newsUpdated>10*60*1000) loadNews();
 }
-function renderVascoNews(){
-  var box = document.getElementById("vascoNews");
-  if (!box) return;
-  var h = "";
-  h += '<h2>' + newsEsc(T("vascoNews")) + '</h2>';
-  h += '<div class="socialrow">' + NEWS_SOCIAL.map(function(s){
-    return '<a class="socialdoor" href="' + s.url + '" target="_blank" rel="noopener"><span class="socialball ' + s.cls + '">' + s.svg + '</span><span>' + newsEsc(s.label) + '</span></a>';
-  }).join("") + '</div>';
-  h += '<div class="newssec">' + newsEsc(T("newsInsiders")) + '</div>';
-  h += '<div class="insidrow">' + NEWS_INSIDERS.map(function(p){
-    return '<a class="insider" href="' + p.url + '" target="_blank" rel="noopener">' + X_SVG + newsEsc(p.name) + '</a>';
-  }).join("") + '</div>';
-  var present = [];
-  NEWS.items.forEach(function(i){ if (present.indexOf(i.sid) < 0) present.push(i.sid); });
-  h += '<div class="newschips">';
-  h += '<button type="button" class="nchip' + (NEWS.filter === "all" ? " on" : "") + '" data-f="all">' + newsEsc(T("filterAll")) + '</button>';
-  NEWS_FEEDS.forEach(function(f){
-    if (present.indexOf(f.id) >= 0) h += '<button type="button" class="nchip' + (NEWS.filter === f.id ? " on" : "") + '" data-f="' + f.id + '">' + newsEsc(f.name) + '</button>';
-  });
-  h += '<button type="button" class="nchip' + (NEWS.filter === "mercado" ? " on" : "") + '" data-f="mercado">' + newsEsc(T("filterMarket")) + '</button>';
-  h += '</div>';
-  h += '<div class="newsmeta"><span class="nupd">' + (NEWS.loading ? newsEsc(T("newsLoading")) : (NEWS.updated ? newsEsc(T("newsUpdated").replace("{t}", new Date(NEWS.updated).toLocaleTimeString(locale(), { hour:"2-digit", minute:"2-digit" }))) : "")) + '</span></div>';
-  if (!NEWS.items.length) {
-    if (NEWS.tried && !NEWS.loading) h += '<div class="newsstatus">' + newsEsc(T("newsFail")) + '</div>';
-    else h += '<div class="newsstatus">' + newsEsc(T("newsLoading")) + '</div>';
-  } else {
-    var items = NEWS.items.filter(function(it){
-      return NEWS.filter === "all" ? true : (NEWS.filter === "mercado" ? ["market","signing","renewal"].indexOf(it.tag) >= 0 : it.sid === NEWS.filter);
-    });
-    if (items.length) {
-      h += items.map(function(it){
-        return '<a class="ncard" href="' + newsEsc(it.link) + '" target="_blank" rel="noopener">' +
-          '<span class="ncard-top"><span class="ndot" style="background:' + it.color + '"></span><span class="ncard-src">' + newsEsc(it.source) + '</span><span class="ncard-time">' + newsEsc(newsRelTime(it.ts)) + '</span></span>' +
-          (it.tag ? '<span class="ntag ntag-' + it.tag + '">' + newsEsc(T("tag_" + it.tag)) + '</span>' : '') +
-          '<h3>' + newsEsc(it.title) + '</h3></a>';
-      }).join("");
-      h += '<p class="newstap">' + newsEsc(T("newsTapHint")) + '</p>';
+function renderNewsMeta(){
+  const el=document.getElementById('newsUpd'); if(!el) return;
+  el.textContent=newsLoading?T('newsLoading'):(newsUpdated?T('newsUpdated').replace('{t}',new Date(newsUpdated).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})):'');
+}
+function renderNewsChips(){
+  const box=document.getElementById('newsChips'); if(!box) return;
+  const present=[]; newsItems.forEach(i=>{ if(!present.includes(i.sid)) present.push(i.sid); });
+  let h='<button class="nchip'+(newsFilter==='all'?' on':'')+'" data-f="all">'+newsEsc(T('filterAll'))+'</button>';
+  NEWS_FEEDS.forEach(f=>{ if(present.includes(f.id)) h+='<button class="nchip'+(newsFilter===f.id?' on':'')+'" data-f="'+f.id+'">'+newsEsc(f.name)+'</button>'; });
+  h+='<button class="nchip'+(newsFilter==='mercado'?' on':'')+'" data-f="mercado">'+newsEsc(T('filterMarket'))+'</button>';
+  box.innerHTML=h;
+  box.querySelectorAll('.nchip').forEach(b=>b.addEventListener('click',()=>{ newsFilter=b.dataset.f; renderNews(); }));
+}
+function renderNewsVideos(){
+  const box=document.getElementById('newsVideos'); if(!box) return;
+  if(!newsVids.length){ box.innerHTML=''; return; }
+  box.innerHTML='<div class="newssec">'+newsEsc(T('newsVideos'))+'</div>'+newsVids.map(v=>
+    '<div class="vidcard" data-link="'+newsEsc(v.link)+'"><span class="vplay">▶</span><span><h4>'+newsEsc(v.title)+'</h4><span class="vdate">'+newsEsc(newsRelTime(v.ts))+'</span></span></div>').join('');
+  box.querySelectorAll('.vidcard').forEach(c=>c.addEventListener('click',()=>window.open(c.dataset.link,'_blank')));
+}
+function renderNews(){
+  const list=document.getElementById('newsList'); if(!list) return;
+  renderNewsMeta(); renderNewsChips(); renderNewsVideos();
+  if(!newsItems.length){
+    if(newsTried&&!newsLoading){
+      list.innerHTML='<div class="newsstatus">'+newsEsc(T('newsFail'))+'</div><div class="doorchips">'+NEWS_DOORS.map(d=>'<button class="nchip" data-door="'+newsEsc(d.url)+'"><span class="ncard-dot" style="background:'+d.color+'"></span>'+newsEsc(d.name)+'</button>').join('')+'</div>';
+      list.querySelectorAll('[data-door]').forEach(b=>b.addEventListener('click',()=>window.open(b.dataset.door,'_blank')));
     } else {
-      h += '<div class="newsstatus">' + newsEsc(T("newsNone")) + '</div>';
+      list.innerHTML='<div class="newsstatus">'+newsEsc(T('newsLoading'))+'</div>';
     }
+    return;
   }
-  if (NEWS.vids.length) {
-    h += '<div class="newssec">' + newsEsc(T("newsVideos")) + '</div>';
-    h += NEWS.vids.map(function(v){
-      return '<a class="vidcard" href="' + newsEsc(v.link) + '" target="_blank" rel="noopener"><span class="vplay">▶</span><span class="vtxt"><h4>' + newsEsc(v.title) + '</h4><span class="vdate">' + newsEsc(newsRelTime(v.ts)) + '</span></span></a>';
-    }).join("");
-  }
-  h += '<div class="newssec">' + newsEsc(T("newsSources")) + '</div>';
-  h += '<div class="doorchips">' + NEWS_DOORS.map(function(d){
-    return '<a class="nchip" href="' + d.url + '" target="_blank" rel="noopener"><span class="ndot" style="background:' + d.color + '"></span>' + newsEsc(d.name) + '</a>';
-  }).join("") + '</div>';
-  box.innerHTML = h;
-  var chips = box.querySelectorAll(".newschips .nchip");
-  for (var i = 0; i < chips.length; i++) {
-    chips[i].addEventListener("click", function(){
-      NEWS.filter = this.getAttribute("data-f") || "all";
-      renderVascoNews();
-    });
-  }
+  const items=newsItems.filter(it=>newsFilter==='all'?true:(newsFilter==='mercado'?['market','signing','renewal'].includes(it.tag):it.sid===newsFilter));
+  list.innerHTML=(items.length?items.map(it=>
+    '<article class="ncard" data-link="'+newsEsc(it.link)+'">'+
+    '<div class="ncard-top"><span class="ncard-dot" style="background:'+it.color+'"></span><span class="ncard-src">'+newsEsc(it.source)+'</span><span class="ncard-time">'+newsEsc(newsRelTime(it.ts))+'</span></div>'+
+    (it.tag?'<span class="ntag ntag-'+it.tag+'">'+newsEsc(T('tag_'+it.tag))+'</span>':'')+
+    '<h3>'+newsEsc(it.title)+'</h3></article>').join('')
+    :'<div class="newsstatus">'+newsEsc(T('newsNone'))+'</div>')
+    +'<p class="newstap">'+newsEsc(T('newsTapHint'))+'</p>';
+  list.querySelectorAll('.ncard').forEach(c=>c.addEventListener('click',()=>window.open(c.dataset.link,'_blank')));
 }
+const _newsRb=document.getElementById('newsRefresh'); if(_newsRb) _newsRb.addEventListener('click',()=>loadNews());
 
 /* ---------- VASCO PUSH ALERTS — same free Web Push system as Coach Pro ---------- */
 var VAPID_PUBLIC = "BMoLguC3D5f_3MFztZE7fX8ErBm30HwPGGrOjhdzcgS_oAnMcqTVfwOD1uKg9XsRts933g-OCKeC3dX3cgYoh2M";
@@ -2223,9 +2333,11 @@ document.getElementById("teamsPushBtn").addEventListener("click", function(){
 favsLoad();
 renderMyTeamsBtn();
 
+document.getElementById("vascoNewsBtn").addEventListener("click", function(){ showView("news"); });
+document.getElementById("vascoNewsLink").addEventListener("click", function(){ showView("news"); });
 document.getElementById("vascoBtn").addEventListener("click", function(){
   if (currentView === "vasco") showView(activeTab);
-  else { showView("vasco"); loadVasco(); openVascoNews(); }
+  else { showView("vasco"); loadVasco(); }
 });
 setVascoCrest();
 loadVascoTeam();
@@ -2234,7 +2346,7 @@ applyLanguage();
 loadAll();
 setInterval(function(){
   loadAll();
-  if (currentView === "vasco") { loadVasco(); openVascoNews(); }
+  if (currentView === "vasco") { loadVasco(); }
 }, 60000);
 </script>
 </body>
