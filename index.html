@@ -315,6 +315,16 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
     margin-left:-18px;margin-right:-18px;
     background:#0B0D0B url("stadium-wide-jv.jpg") 50% 50%/100% 100% no-repeat;
     box-shadow:inset 0 0 0 1px var(--line)}
+/* ================= HOME STADIUM MOTION (2026-12-13, ported from v15-8 2026-12-14) =================
+   One shared light treatment for per-club stadium art (manifest motion
+   spec): a slow push-in zoom on the photo, then a soft floodlight glow
+   breathing over it. Background-size / box-shadow only. Disabled under
+   prefers-reduced-motion. */
+@keyframes stadPushIn { from { background-size:100% 100%; } to { background-size:107% 107%; } }
+@keyframes stadGlowPulse { 0%,100% { box-shadow:inset 0 0 0 1px var(--line), inset 0 0 52px rgba(255,244,214,0); } 50% { box-shadow:inset 0 0 0 1px var(--line), inset 0 0 52px rgba(255,244,214,.15); } }
+.pitch.stad.stad-live { animation:stadPushIn 6s ease-out forwards, stadGlowPulse 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pitch.stad.stad-live { animation:none; } }
+  .stad-cap{font-size:12.5px;color:var(--muted);padding:6px 2px 0;text-align:center}
   /* horizontal goals (left/right): the keeper bar stands VERTICAL in front
      of the goal — the base .pkeep skin (7x30) already is vertical. */
   .stad .pkeep{z-index:5}
@@ -817,6 +827,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
         <div class="pmark" id="octMark"></div>
         <div class="pbase" id="base1"></div><div class="pbase" id="base2"></div><div class="pbase" id="base3"></div>
         <div class="pball" id="sheetBall" style="left:48%;top:51.8%"></div></div>
+      <div class="stad-cap" id="sheetStadiumCap" style="display:none"></div>
       <div class="brief"><div class="brief-h"><span class="bdot"></span><span class="brief-h-t"></span></div><div class="brief-t"></div></div>
       <div class="atkrow"><span class="atk-t atk-h"></span><span class="atkLbl"></span><span class="atk-t atk-a"></span></div>
       <div class="momtitle" style="display:none"></div>
@@ -1746,8 +1757,263 @@ function sheetRefreshNow(){
   }
 }
 document.getElementById("sheetRefresh").addEventListener("click", sheetRefreshNow);
+/* ================= HOME STADIUM MAP (2026-12-13; ported to the n-series 2026-12-14) =================
+   Per-club stadium art from Rodrigo's stadium project, mapped in
+   stadium-integration-manifest.md (goal: l-foot-2027). When a match's
+   HOME team is in this map, the match view shows that club's real
+   stadium image; unmapped teams keep the default stadium art.
+   Regionais/Copa borrowed-stadium assignments from the manifest are
+   included. NOT wired (pending, fall back to default art): Marseille,
+   Monaco, Lille, Lyon, Al-Nassr, Al-Hilal, Al-Ittihad, Al-Ahli,
+   Al-Ettifaq. Keys = normalized team names (lowercase, no accents). */
+var STAD_IMG = {
+  'ac milan': ['san-siro.webp', 'San Siro'],
+  'agua santa': ['primeiro-de-maio.webp', 'Primeiro de Maio'],
+  'aguia de maraba': ['baenao.webp', 'Baenão'],
+  'alianza lima': ['matute.webp', 'Matute'],
+  'america mg': ['independencia.webp', 'Independência'],
+  'america mineiro': ['independencia.webp', 'Independência'],
+  'anapolis': ['serrinha.webp', 'Serrinha'],
+  'aparecidense': ['oba.webp', 'OBA'],
+  'arsenal': ['emirates.webp', 'Emirates Stadium'],
+  'arsenal fc': ['emirates.webp', 'Emirates Stadium'],
+  'as roma': ['olimpico.webp', 'Stadio Olimpico'],
+  'asa': ['rei-pele.webp', 'Rei Pelé'],
+  'athletic': ['arena-sicredi.webp', 'Arena Sicredi'],
+  'athletic club': ['arena-sicredi.webp', 'Arena Sicredi'],
+  'athletic club mg': ['arena-sicredi.webp', 'Arena Sicredi'],
+  'athletic mg': ['arena-sicredi.webp', 'Arena Sicredi'],
+  'athletico': ['arena-da-baixada.webp', 'Arena da Baixada'],
+  'athletico paranaense': ['arena-da-baixada.webp', 'Arena da Baixada'],
+  'athletico pr': ['arena-da-baixada.webp', 'Arena da Baixada'],
+  'atletico': ['metropolitano.webp', 'Metropolitano (Madrid)'],
+  'atletico de alagoinhas': ['fonte-nova.webp', 'Arena Fonte Nova'],
+  'atletico de madrid': ['metropolitano.webp', 'Metropolitano (Madrid)'],
+  'atletico go': ['antonio-accioly.webp', 'Antônio Accioly'],
+  'atletico goianiense': ['antonio-accioly.webp', 'Antônio Accioly'],
+  'atletico junior': ['metropolitano-junior.webp', 'Metropolitano (Barranquilla)'],
+  'atletico madrid': ['metropolitano.webp', 'Metropolitano (Madrid)'],
+  'atletico mg': ['arena-mrv.webp', 'Arena MRV'],
+  'atletico mineiro': ['arena-mrv.webp', 'Arena MRV'],
+  'atletico nacional': ['atanasio-girardot.webp', 'Atanasio Girardot'],
+  'avai': ['ressacada.webp', 'Ressacada'],
+  'avai fc': ['ressacada.webp', 'Ressacada'],
+  'azuriz': ['germano-kruger.webp', 'Germano Krüger'],
+  'bahia': ['fonte-nova.webp', 'Arena Fonte Nova'],
+  'bahia de feira': ['fonte-nova.webp', 'Arena Fonte Nova'],
+  'bangu': ['sao-januario.jpg', 'São Januário'],
+  'barca': ['camp-nou.webp', 'Camp Nou'],
+  'barcelona': ['camp-nou.webp', 'Camp Nou'],
+  'barcelona sc': ['monumental-barcelona-sc.webp', 'Monumental (Guayaquil)'],
+  'barcelona sporting club': ['monumental-barcelona-sc.webp', 'Monumental (Guayaquil)'],
+  'bayer 04 leverkusen': ['bayarena.webp', 'BayArena'],
+  'bayer leverkusen': ['bayarena.webp', 'BayArena'],
+  'bayern': ['allianz-arena.webp', 'Allianz Arena'],
+  'bayern munchen': ['allianz-arena.webp', 'Allianz Arena'],
+  'bayern munich': ['allianz-arena.webp', 'Allianz Arena'],
+  'boavista': ['maracana.webp', 'Maracanã'],
+  'boca juniors': ['bombonera.webp', 'La Bombonera'],
+  'bolivar': ['hernando-siles.webp', 'Hernando Siles'],
+  'borussia dortmund': ['signal-iduna.webp', 'Signal Iduna Park'],
+  'botafogo': ['nilton-santos.webp', 'Estádio Nilton Santos'],
+  'botafogo fc sp': ['santa-cruz-sp.webp', 'Santa Cruz (Ribeirão Preto)'],
+  'botafogo rj': ['nilton-santos.webp', 'Estádio Nilton Santos'],
+  'botafogo sp': ['santa-cruz-sp.webp', 'Santa Cruz (Ribeirão Preto)'],
+  'bragantino': ['nabi-abi-chedid.webp', 'Nabi Abi Chedid'],
+  'brasil de pelotas': ['arena-do-gremio.webp', 'Arena do Grêmio'],
+  'brusque': ['ressacada.webp', 'Ressacada'],
+  'bvb': ['signal-iduna.webp', 'Signal Iduna Park'],
+  'ca boca juniors': ['bombonera.webp', 'La Bombonera'],
+  'ca independiente': ['libertadores-de-america.webp', 'Libertadores de América'],
+  'ca penarol': ['campeon-del-siglo.webp', 'Campeón del Siglo'],
+  'ca river plate': ['monumental-river.webp', 'Monumental (Buenos Aires)'],
+  'ca velez sarsfield': ['jose-amalfitani.webp', 'José Amalfitani'],
+  'cascavel': ['estadio-do-cafe.webp', 'Estádio do Café'],
+  'castanhal': ['baenao.webp', 'Baenão'],
+  'caxias': ['alfredo-jaconi.webp', 'Alfredo Jaconi'],
+  'ceara': ['castelao.webp', 'Arena Castelão'],
+  'ceara sc': ['castelao.webp', 'Arena Castelão'],
+  'central': ['aflitos.webp', 'Estádio dos Aflitos'],
+  'cerro porteno': ['nueva-olla.webp', 'La Nueva Olla'],
+  'chapecoense': ['arena-conda.webp', 'Arena Condá'],
+  'chelsea': ['stamford-bridge.webp', 'Stamford Bridge'],
+  'chelsea fc': ['stamford-bridge.webp', 'Stamford Bridge'],
+  'cianorte': ['estadio-do-cafe.webp', 'Estádio do Café'],
+  'club alianza lima': ['matute.webp', 'Matute'],
+  'club bolivar': ['hernando-siles.webp', 'Hernando Siles'],
+  'club cerro porteno': ['nueva-olla.webp', 'La Nueva Olla'],
+  'club nacional de football': ['gran-parque-central.webp', 'Gran Parque Central'],
+  'club olimpia': ['defensores-del-chaco.webp', 'Defensores del Chaco'],
+  'club universidad de chile': ['nacional-u-chile.webp', 'Estadio Nacional (Santiago)'],
+  'clube de regatas brasil': ['rei-pele.webp', 'Rei Pelé'],
+  'clube do remo': ['baenao.webp', 'Baenão'],
+  'colo colo': ['monumental-colo-colo.webp', 'Monumental (Santiago)'],
+  'corinthians': ['neo-quimica.webp', 'Neo Química Arena'],
+  'coritiba': ['couto-pereira.webp', 'Couto Pereira'],
+  'crb': ['rei-pele.webp', 'Rei Pelé'],
+  'criciuma': ['heriberto-hulse.webp', 'Heriberto Hülse'],
+  'criciuma ec': ['heriberto-hulse.webp', 'Heriberto Hülse'],
+  'cruzeiro': ['mineirao.webp', 'Mineirão'],
+  'csa': ['rei-pele.webp', 'Rei Pelé'],
+  'cse': ['rei-pele.webp', 'Rei Pelé'],
+  'cuiaba': ['arena-pantanal.webp', 'Arena Pantanal'],
+  'cuiaba ec': ['arena-pantanal.webp', 'Arena Pantanal'],
+  'democrata': ['independencia.webp', 'Independência'],
+  'democrata gv': ['independencia.webp', 'Independência'],
+  'dortmund': ['signal-iduna.webp', 'Signal Iduna Park'],
+  'ec bahia': ['fonte-nova.webp', 'Arena Fonte Nova'],
+  'ec caxias': ['alfredo-jaconi.webp', 'Alfredo Jaconi'],
+  'ec juventude': ['alfredo-jaconi.webp', 'Alfredo Jaconi'],
+  'ec vitoria': ['barradao.webp', 'Barradão'],
+  'england': ['wembley.webp', 'Wembley'],
+  'estudiantes': ['uno.webp', 'Estadio UNO'],
+  'estudiantes de la plata': ['uno.webp', 'Estadio UNO'],
+  'fc barcelona': ['camp-nou.webp', 'Camp Nou'],
+  'fc bayern': ['allianz-arena.webp', 'Allianz Arena'],
+  'fc bayern munich': ['allianz-arena.webp', 'Allianz Arena'],
+  'fc cascavel': ['estadio-do-cafe.webp', 'Estádio do Café'],
+  'fc internazionale': ['san-siro.webp', 'San Siro'],
+  'ferroviaria': ['santa-cruz-sp.webp', 'Santa Cruz (Ribeirão Preto)'],
+  'ferroviario': ['castelao.webp', 'Arena Castelão'],
+  'figueirense': ['ressacada.webp', 'Ressacada'],
+  'flamengo': ['maracana.webp', 'Maracanã'],
+  'floresta': ['castelao.webp', 'Arena Castelão'],
+  'fluminense': ['maracana.webp', 'Maracanã'],
+  'fortaleza': ['castelao.webp', 'Arena Castelão'],
+  'fortaleza ec': ['castelao.webp', 'Arena Castelão'],
+  'goianesia': ['antonio-accioly.webp', 'Antônio Accioly'],
+  'goias': ['serrinha.webp', 'Serrinha'],
+  'goias ec': ['serrinha.webp', 'Serrinha'],
+  'gremio': ['arena-do-gremio.webp', 'Arena do Grêmio'],
+  'gremio novorizontino': ['jorge-ismael.webp', 'Jorge Ismael de Biasi'],
+  'guarani': ['moises-lucarelli.webp', 'Moisés Lucarelli'],
+  'iguatu': ['castelao.webp', 'Arena Castelão'],
+  'independiente': ['libertadores-de-america.webp', 'Libertadores de América'],
+  'inter': ['san-siro.webp', 'San Siro'],
+  'inter de limeira': ['moises-lucarelli.webp', 'Moisés Lucarelli'],
+  'inter milan': ['san-siro.webp', 'San Siro'],
+  'internacional': ['beira-rio.webp', 'Beira-Rio'],
+  'internazionale': ['san-siro.webp', 'San Siro'],
+  'ituano': ['moises-lucarelli.webp', 'Moisés Lucarelli'],
+  'jacuipense': ['barradao.webp', 'Barradão'],
+  'joinville': ['ressacada.webp', 'Ressacada'],
+  'juazeirense': ['barradao.webp', 'Barradão'],
+  'junior': ['metropolitano-junior.webp', 'Metropolitano (Barranquilla)'],
+  'junior barranquilla': ['metropolitano-junior.webp', 'Metropolitano (Barranquilla)'],
+  'junior fc': ['metropolitano-junior.webp', 'Metropolitano (Barranquilla)'],
+  'juventude': ['alfredo-jaconi.webp', 'Alfredo Jaconi'],
+  'juventus': ['allianz-stadium-juventus.webp', 'Allianz Stadium (Turin)'],
+  'juventus fc': ['allianz-stadium-juventus.webp', 'Allianz Stadium (Turin)'],
+  'ldu': ['casa-blanca.webp', 'Casa Blanca'],
+  'ldu quito': ['casa-blanca.webp', 'Casa Blanca'],
+  'leverkusen': ['bayarena.webp', 'BayArena'],
+  'liga de quito': ['casa-blanca.webp', 'Casa Blanca'],
+  'liga deportiva universitaria': ['casa-blanca.webp', 'Casa Blanca'],
+  'liverpool': ['anfield.webp', 'Anfield'],
+  'liverpool fc': ['anfield.webp', 'Anfield'],
+  'londrina': ['estadio-do-cafe.webp', 'Estádio do Café'],
+  'londrina ec': ['estadio-do-cafe.webp', 'Estádio do Café'],
+  'madureira': ['nilton-santos.webp', 'Estádio Nilton Santos'],
+  'man city': ['etihad.webp', 'Etihad Stadium'],
+  'man united': ['old-trafford.webp', 'Old Trafford'],
+  'man utd': ['old-trafford.webp', 'Old Trafford'],
+  'manchester city': ['etihad.webp', 'Etihad Stadium'],
+  'manchester united': ['old-trafford.webp', 'Old Trafford'],
+  'maracana': ['castelao.webp', 'Arena Castelão'],
+  'maracana ce': ['castelao.webp', 'Arena Castelão'],
+  'marcilio dias': ['ressacada.webp', 'Ressacada'],
+  'maringa': ['estadio-do-cafe.webp', 'Estádio do Café'],
+  'milan': ['san-siro.webp', 'San Siro'],
+  'mirassol': ['maiao.webp', 'Maião'],
+  'murici': ['rei-pele.webp', 'Rei Pelé'],
+  'nacional': ['gran-parque-central.webp', 'Gran Parque Central'],
+  'nacional montevideo': ['gran-parque-central.webp', 'Gran Parque Central'],
+  'napoli': ['maradona.webp', 'Stadio Diego Armando Maradona'],
+  'nautico': ['aflitos.webp', 'Estádio dos Aflitos'],
+  'nova iguacu': ['maracana.webp', 'Maracanã'],
+  'novo hamburgo': ['arena-do-gremio.webp', 'Arena do Grêmio'],
+  'novorizontino': ['jorge-ismael.webp', 'Jorge Ismael de Biasi'],
+  'olimpia': ['defensores-del-chaco.webp', 'Defensores del Chaco'],
+  'operario': ['germano-kruger.webp', 'Germano Krüger'],
+  'operario ferroviario': ['germano-kruger.webp', 'Germano Krüger'],
+  'operario pr': ['germano-kruger.webp', 'Germano Krüger'],
+  'palmeiras': ['allianz-parque.webp', 'Allianz Parque'],
+  'paris saint germain': ['parc-des-princes.webp', 'Parc des Princes'],
+  'paris sg': ['parc-des-princes.webp', 'Parc des Princes'],
+  'patrocinense': ['mineirao.webp', 'Mineirão'],
+  'paysandu': ['baenao.webp', 'Baenão'],
+  'penarol': ['campeon-del-siglo.webp', 'Campeón del Siglo'],
+  'ponte preta': ['moises-lucarelli.webp', 'Moisés Lucarelli'],
+  'portuguesa': ['allianz-parque.webp', 'Allianz Parque'],
+  'portuguesa rj': ['sao-januario.jpg', 'São Januário'],
+  'psg': ['parc-des-princes.webp', 'Parc des Princes'],
+  'racing': ['cilindro.webp', 'El Cilindro'],
+  'racing club': ['cilindro.webp', 'El Cilindro'],
+  'racing club de avellaneda': ['cilindro.webp', 'El Cilindro'],
+  'rasenballsport leipzig': ['red-bull-arena.webp', 'Red Bull Arena (Leipzig)'],
+  'rb bragantino': ['nabi-abi-chedid.webp', 'Nabi Abi Chedid'],
+  'rb leipzig': ['red-bull-arena.webp', 'Red Bull Arena (Leipzig)'],
+  'real madrid': ['bernabeu.webp', 'Santiago Bernabéu'],
+  'real madrid cf': ['bernabeu.webp', 'Santiago Bernabéu'],
+  'red bull bragantino': ['nabi-abi-chedid.webp', 'Nabi Abi Chedid'],
+  'remo': ['baenao.webp', 'Baenão'],
+  'retro': ['ilha-do-retiro.webp', 'Ilha do Retiro'],
+  'river plate': ['monumental-river.webp', 'Monumental (Buenos Aires)'],
+  'roma': ['olimpico.webp', 'Stadio Olimpico'],
+  'salgueiro': ['aflitos.webp', 'Estádio dos Aflitos'],
+  'san lorenzo': ['nuevo-gasometro.webp', 'Nuevo Gasómetro'],
+  'san lorenzo de almagro': ['nuevo-gasometro.webp', 'Nuevo Gasómetro'],
+  'santa cruz': ['aflitos.webp', 'Estádio dos Aflitos'],
+  'santo andre': ['primeiro-de-maio.webp', 'Primeiro de Maio'],
+  'santos': ['vila-belmiro.webp', 'Vila Belmiro'],
+  'santos fc': ['vila-belmiro.webp', 'Vila Belmiro'],
+  'sao bernardo': ['primeiro-de-maio.webp', 'Primeiro de Maio'],
+  'sao bernardo fc': ['primeiro-de-maio.webp', 'Primeiro de Maio'],
+  'sao jose rs': ['arena-do-gremio.webp', 'Arena do Grêmio'],
+  'sao paulo': ['morumbis.webp', 'Morumbis'],
+  'sao paulo fc': ['morumbis.webp', 'Morumbis'],
+  'sevilla': ['sanchez-pizjuan.webp', 'Ramón Sánchez-Pizjuán'],
+  'sevilla fc': ['sanchez-pizjuan.webp', 'Ramón Sánchez-Pizjuán'],
+  'sport': ['ilha-do-retiro.webp', 'Ilha do Retiro'],
+  'sport club do recife': ['ilha-do-retiro.webp', 'Ilha do Retiro'],
+  'sport club internacional': ['beira-rio.webp', 'Beira-Rio'],
+  'sport recife': ['ilha-do-retiro.webp', 'Ilha do Retiro'],
+  'ssc napoli': ['maradona.webp', 'Stadio Diego Armando Maradona'],
+  'stuttgart': ['mhp-arena.webp', 'MHP Arena'],
+  'tombense': ['arena-sicredi.webp', 'Arena Sicredi'],
+  'tuna luso': ['baenao.webp', 'Baenão'],
+  'u de chile': ['nacional-u-chile.webp', 'Estadio Nacional (Santiago)'],
+  'universidad de chile': ['nacional-u-chile.webp', 'Estadio Nacional (Santiago)'],
+  'universitario': ['monumental-universitario.webp', 'Monumental (Lima)'],
+  'universitario de deportes': ['monumental-universitario.webp', 'Monumental (Lima)'],
+  'urt': ['mineirao.webp', 'Mineirão'],
+  'valencia': ['mestalla.webp', 'Mestalla'],
+  'valencia cf': ['mestalla.webp', 'Mestalla'],
+  'vasco': ['sao-januario.jpg', 'São Januário'],
+  'vasco da gama': ['sao-januario.jpg', 'São Januário'],
+  'velez': ['jose-amalfitani.webp', 'José Amalfitani'],
+  'velez sarsfield': ['jose-amalfitani.webp', 'José Amalfitani'],
+  'vfb stuttgart': ['mhp-arena.webp', 'MHP Arena'],
+  'vila nova': ['oba.webp', 'OBA'],
+  'vila nova fc': ['oba.webp', 'OBA'],
+  'villa nova': ['independencia.webp', 'Independência'],
+  'vitoria': ['barradao.webp', 'Barradão'],
+  'volta redonda': ['nilton-santos.webp', 'Estádio Nilton Santos'],
+  'ypiranga': ['arena-conda.webp', 'Arena Condá'],
+  'ypiranga erechim': ['arena-conda.webp', 'Arena Condá']
+};
+function stadNorm(s){ return ('' + (s || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function stadEntry(team){ return STAD_IMG[stadNorm(team)] || null; }
+function stadImgFor(team){ var e = stadEntry(team); return e ? ('stadiums/' + e[0]) : null; }
+function stadNameFor(team){ var e = stadEntry(team); return e ? e[1] : ''; }
+
 function setupField(g){
   stopField();
+  /* HOME STADIUM: clear any previous match's stadium art/caption first. */
+  var _sp0 = document.getElementById("sheetPitch");
+  if (_sp0) { _sp0.style.backgroundImage = ""; _sp0.classList.remove("stad-live"); }
+  var _sc0 = document.getElementById("sheetStadiumCap");
+  if (_sc0) { _sc0.style.display = "none"; }
   var e = fieldEls();
   if (isSoccerGame(g)) { setupSoccerField(g); return; }
   if (isSportGame(g)) { setupSportField(g); return; }
@@ -2299,6 +2565,16 @@ function setupSoccerField(g){
   var e=fieldEls();
   var pitchEl=document.getElementById("sheetPitch");
   if(pitchEl) pitchEl.className="pitch stad";
+  /* HOME STADIUM (ported from v15-8, 2026-12-14): if the home club has
+     real stadium art in STAD_IMG, show it on the pitch with the shared
+     motion treatment and name it in the caption; otherwise the default
+     stadium-wide-jv art stays. Geometry is unchanged — the n-series uses
+     the same 3:2 frame and 100% 100% treatment for this element, so this
+     is a photo swap only, exactly as in v15-8. */
+  var _stadF = (typeof stadImgFor === "function" && g.rows && g.rows[0]) ? stadImgFor(g.rows[0].name) : null;
+  if (pitchEl && _stadF) { pitchEl.classList.add("stad-live"); pitchEl.style.backgroundImage = "url('" + _stadF + "')"; }
+  var _stadCap = document.getElementById("sheetStadiumCap");
+  if (_stadCap && _stadF) { _stadCap.style.display = ""; _stadCap.textContent = "\uD83C\uDFDF " + stadNameFor(g.rows[0].name) + " \u2014 home of " + (g.rows[0].name || ""); }
   fieldGame=g;
   e.outer.style.display="";
   renderScorebug(g);
