@@ -1,10 +1,12 @@
 /* CP LIVE GAME service worker — free Web Push (same system as Coach Pro / EasyBeautyAI) */
-/* version: v15.6 — 2026-12-13 (no cache used; page is network-served).
+/* version: n1.1 — 2026-12-13 (no cache used; page is network-served).
    Bumping SW_VERSION (i.e. changing this file's bytes) is what makes the
    browser discover the new worker; it activates immediately
    (skipWaiting + clients.claim) and the page reloads itself once onto
-   the fresh build — see the SW watcher in index.html. */
-var SW_VERSION = 'v15.6';
+   the fresh build — see the SW watcher in index.html. Bumped for the
+   n1.1 index (monotonic clocks, light-theme stack, carrier rotation,
+   stadium art swap) so phones that loaded n1.0 pick it up. */
+var SW_VERSION = 'n1.5';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
