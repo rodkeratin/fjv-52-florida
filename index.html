@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n1.1";
+var BUILD = "n1.2";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -842,7 +842,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "n1.1";
+var BUILD = "n1.2";
 var I18N = {
 en: {
   sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
@@ -3855,6 +3855,7 @@ function checkPushState(){
     if (sub && Notification.permission === "granted") {
       pushState = "on";
       try { localStorage.setItem("cpw-push-sub", JSON.stringify(sub)); localStorage.setItem("cpw-push-on", "1"); } catch (e) {}
+      postPushSubscription(sub);
     } else {
       pushState = (Notification.permission === "denied") ? "denied" : "off";
     }
