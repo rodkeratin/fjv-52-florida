@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n1.5";
+var BUILD = "n1.6";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -59,6 +59,10 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
   .team{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:600;padding:2px 0;max-width:100%}
   .team .score{font-variant-numeric:tabular-nums;font-weight:800;flex:0 0 auto}
+  .cardbell{flex:0 0 auto;width:32px;height:32px;margin:-4px -4px -4px 0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--muted);opacity:.55;cursor:pointer}
+  .cardbell svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .cardbell.on{color:var(--red);opacity:1}
+  .cardbell.on svg{fill:currentColor;stroke:none}
   .title{font-size:16px;font-weight:700;line-height:1.35;padding:2px 0}
   .meta{color:var(--muted);font-size:13px;margin-top:7px}
   .meta b{color:#fecaca;font-weight:700}
@@ -850,7 +854,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "n1.5";
+var BUILD = "n1.6";
 var I18N = {
 en: {
   sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
@@ -1346,6 +1350,48 @@ function shieldEl(r, big){
   }
   return wrap;
 }
+/* Follow bell on every team row of a game card: toggles the team in the
+   SAME cpw-favs store the Alerts panel / My Teams sheet read (keyed by
+   team name, default alert set per sport, exactly like the star toggle
+   in teamRow). Bell state syncs across every card showing that team. */
+var BELL_SVG = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 22c1.3 0 2.4-1 2.4-2.4H9.6C9.6 21 10.7 22 12 22zm7-5.3v.8H5v-.8l1.9-1.9V9.4C5.9 6 7.6 3.6 10.6 2.9V2.4C10.6 1.6 11.2 1 12 1s1.4.6 1.4 1.4v.5c3 .7 4.7 3.1 4.7 6.5v5.4L19 16.7z\"/></svg>";
+function teamFollowed(name){
+  try { var f = favsLoad(); return !!(f && f[name]); } catch (e) { return false; }
+}
+function syncCardBells(name){
+  var on = teamFollowed(name);
+  var bells = document.querySelectorAll(".cardbell");
+  for (var i = 0; i < bells.length; i++) {
+    if (bells[i].getAttribute("data-team") === name) {
+      bells[i].classList.toggle("on", on);
+      bells[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+}
+function toggleCardBell(name, sport){
+  var f = favsLoad();
+  if (f[name]) delete f[name];
+  else f[name] = { sport: sport, alerts: (sport === "soccer" ? SOCCER_ALERTS : OTHER_ALERTS).slice() };
+  favsSave(f);
+  syncCardBells(name);
+  if (typeof renderFollowed === "function") renderFollowed();
+  if (typeof renderMyTeams === "function") renderMyTeams();
+  syncFollowsIfOn();
+}
+function cardBell(name, sport){
+  var on = teamFollowed(name);
+  var b = el("span", "cardbell" + (on ? " on" : ""));
+  b.setAttribute("role", "button");
+  b.setAttribute("data-team", name);
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.setAttribute("aria-label", name);
+  b.innerHTML = BELL_SVG;
+  b.addEventListener("click", function(e){
+    e.stopPropagation();
+    toggleCardBell(name, sport);
+  });
+  return b;
+}
 function buildCard(g){
   var card = el("button", "game"); card.type = "button";
   var lg = el("div", "league");
@@ -1360,6 +1406,7 @@ function buildCard(g){
       left.appendChild(el("span", null, r.name));
       row.appendChild(left);
       if (r.score != null && g.state !== "pre") row.appendChild(el("span", "score", r.score));
+      if (r.name) row.appendChild(cardBell(r.name, g.sport || "soccer"));
       card.appendChild(row);
     });
   } else {
