@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n1.2";
+var BUILD = "n1.3";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -541,6 +541,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   #panel-news .socialball{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(0,0,0,.4),inset 0 2px 5px rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.18)}
   #panel-news .socialball svg{width:28px;height:28px}
   #panel-news .socialdoor>span{font-size:.74rem;font-weight:600;text-align:center;line-height:1.2}
+  #panel-news .famcaption{font-size:.85rem;font-weight:600;letter-spacing:.05em;color:var(--ink-3);text-align:center;margin:8px 2px 0;line-height:1.4}
   #panel-news .sb-ig{background:radial-gradient(circle at 30% 110%,#FEDA75 0%,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5 100%)}
   #panel-news .sb-tt{background:#000}
   #panel-news .sb-fb{background:linear-gradient(180deg,#2D88FF,#0064D1)}
@@ -702,6 +703,11 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
     <a class="socialdoor" href="https://x.com/vascodagama" target="_blank" rel="noopener"><span class="socialball sb-x"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg></span><span>X</span></a>
     <a class="socialdoor" href="https://vasco.com.br" target="_blank" rel="noopener"><span class="socialball sb-of"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 6 H80 Q62 26 58 41 L59 42 Q74 36 94 20 V80 Q74 64 59 58 L58 59 Q63 74 80 94 H20 Q37 74 42 59 L41 58 Q26 64 6 80 V20 Q26 36 41 42 L42 41 Q38 26 20 6 Z" fill="#E0001E" stroke="rgba(0,0,0,.22)" stroke-width="1"/></svg></span><span>Vasco Oficial</span></a>
   </div>
+  <div class="socialrow">
+    <a class="socialdoor" href="https://www.instagram.com/fjv52usaflorida" target="_blank" rel="noopener"><span class="socialball sb-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.3" fill="#fff" stroke="none"/></svg></span><span>Instagram</span></a>
+    <a class="socialdoor" href="https://www.facebook.com/share/1FiuaUd3cL/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="socialball sb-fb"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M14 8h2.5V4.5H14A4.5 4.5 0 0 0 9.5 9v2.5H7V15h2.5v6H13v-6h2.6l.5-3.5H13V9c0-.6.4-1 1-1z"/></svg></span><span>Facebook</span></a>
+  </div>
+  <p class="famcaption">FJV 52 Florida USA</p>
   <div class="newssec" data-i18n="insiders">Vasco insiders</div>
   <div class="insidrow">
     <a class="insider" href="https://x.com/venecasagrande" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg>Venê Casagrande</a>
@@ -842,7 +848,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "n1.2";
+var BUILD = "n1.3";
 var I18N = {
 en: {
   sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
