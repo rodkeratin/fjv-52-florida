@@ -328,6 +328,14 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   /* HOME CALENDAR (2026-12-14) */
   #hcal{margin:16px 0 6px}
   #hcalTitle{font-size:1.12rem;margin:0 0 4px}
+  /* HOME CALENDAR ACCORDION (2026-12-14, Rodrigo): tap the Calendar
+     title to open/close the whole section; chevron flips with it.
+     The title text is (re)written by renderHcalStatic, so the
+     chevron lives in ::after, never in the text itself. */
+  #hcalTitle{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #hcalTitle::after{content:"▾";font-size:.95rem;color:var(--muted);flex:0 0 auto}
+  #hcal.closed #hcalTitle::after{content:"▸"}
+  #hcal.closed>*:not(#hcalTitle){display:none!important}
   .hcal-sub{font-size:.92rem;color:var(--muted);margin:10px 0 6px}
   .hcal-mhead{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
   .hcal-mhead span{font-weight:700;text-transform:capitalize}
@@ -4931,6 +4939,8 @@ renderList = function(cat, games, failed){
   var bg = document.getElementById("hcalDayBg"), cx = document.getElementById("hcalDayClose");
   if (bg) bg.addEventListener("click", hcalCloseDay);
   if (cx) cx.addEventListener("click", hcalCloseDay);
+  var ht = document.getElementById("hcalTitle"), hs = document.getElementById("hcal");
+  if (ht && hs) ht.addEventListener("click", function(){ hs.classList.toggle("closed"); });
   var langs = document.querySelectorAll(".lang");
   for (var i = 0; i < langs.length; i++) langs[i].addEventListener("click", function(){ setTimeout(function(){ renderHcalStatic(); renderHomeFeatured(); }, 0); });
   renderHcalStatic();
