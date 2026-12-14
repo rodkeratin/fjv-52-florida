@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n1.6";
+var BUILD = "n1.8";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -743,7 +743,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v15.4</p>
+<p class="verstamp" id="verStamp">n1.8</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -854,7 +854,9 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "n1.6";
+var BUILD = "n1.8";
+/* Footer version stamp always renders the live BUILD, so it can never drift. */
+try { var _vs = document.getElementById("verStamp"); if (_vs) _vs.textContent = BUILD; } catch (e) {}
 var I18N = {
 en: {
   sub: "Today’s games, live. Tap a game, pick your watch door. Nothing to set up.",
@@ -1167,7 +1169,7 @@ function espnFetchJson(url, directTimeoutMs){
   return timedFetchJson(ESPN_PROXY + encodeURIComponent(url), ESPN_PROXY_TIMEOUT)
     .catch(function(){ return timedFetchJson(url, directTimeoutMs || 8000); });
 }
-var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","uefa.champions","uefa.europa"];
+var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","mex.1","uefa.champions","uefa.europa"];
 var LEAGUE_LABELS = {
   "bra.1": "Campeonato Brasileiro",
   "eng.1": "Premier League",
@@ -1176,6 +1178,7 @@ var LEAGUE_LABELS = {
   "ger.1": "Bundesliga",
   "fra.1": "Ligue 1",
   "usa.1": "MLS",
+  "mex.1": "Liga MX",
   "uefa.champions": "Champions League",
   "uefa.europa": "Europa League"
 };
@@ -1393,6 +1396,7 @@ function cardBell(name, sport){
   return b;
 }
 function buildCard(g){
+  applyStaleFinal(g); /* render-time re-check: a cached "in" that has since run past its window/clock flips to FT even if no refetch has landed */
   var card = el("button", "game"); card.type = "button";
   var lg = el("div", "league");
   lg.appendChild(el("span", null, g.league));
@@ -1466,6 +1470,7 @@ function renderList(cat, games, failed){
     box.appendChild(el("div", "msg", T("loadError")));
     return;
   }
+  games.forEach(applyStaleFinal); /* render-time re-check before sorting/display */
   var display = games;
   if (cat === "soccer") {
     buildChips(games);
@@ -1498,7 +1503,10 @@ function loadCategory(cat){
   var paths = CATEGORIES[cat];
   var isMMA = (cat === "ufc");
   var jobs = paths.map(function(p){
-    return espnFetchJson(API + p + "/scoreboard?dates=" + todayParam())
+    /* NCAAB: ESPN's default scoreboard is a subset (Top-25 slate — 4 of
+       36 games on 2026-12-13); groups=50 asks for the full Division I
+       slate so a live game between unranked teams is never invisible. */
+    return espnFetchJson(API + p + "/scoreboard?dates=" + todayParam() + (cat === "ncaab" ? "&groups=50&limit=300" : ""))
       .then(function(d){
         var leagueName = (d.leagues && d.leagues[0] && d.leagues[0].name) || "";
         var slug = p.indexOf("soccer/") === 0 ? p.slice("soccer/".length) : "";
@@ -1525,21 +1533,36 @@ function loadAll(){
 /* ==================================================================
    LIVE-STATUS SAFEGUARDS — the same two Coach Pro shipped (Rodrigo,
    2026-12-13: "use this on both apps").
-   1) MAXIMUM-DURATION WINDOW: a game whose start is older than its
-      sport's maximum realistic duration (NBA 3.5h, soccer 4h, NFL and
-      college football 4.5h, NHL/college hockey 3.5h, MLB/college
-      baseball 5h, a full UFC card 7h) is FINAL even if the feed's
-      state string still says in-progress — a finished game must never
-      sit in the Live view on a lagging flag.
+   1) MAXIMUM-DURATION WINDOW + CLOCK OVERFLOW (Coach Pro pass-2
+      values, identical in both apps): a game whose start is older
+      than its sport's maximum realistic duration (soccer 2.75h,
+      NBA/NCAAB 3h, NFL/NCAAF 3.75h, NHL/college hockey 3h,
+      MLB/college baseball 4.5h, a full UFC card 7h) — or whose
+      implied game clock has run past the sport's plausible maximum
+      (soccer minute beyond 130'; NBA 165 elapsed minutes, NHL 165,
+      NCAAB/college hockey 150, NFL/NCAAF 210) — is FINAL even if
+      the feed's state string still says in-progress.
    2) REFETCH ON RESUME: visibilitychange→visible and pageshow fire an
       immediate refetch (self-throttled to 60s, like Coach Pro's
       fetchScores), so a phone that slept never sits on a stale render.
+   3) RENDER-TIME RE-CHECK (2026-12-13 late fix): the guard also runs
+      inside buildCard/renderList/renderCombined, not only when data
+      lands — a snapshot parsed as "in" hours ago flips to FT on the
+      spot even if every refetch since has failed or been suspended.
    ================================================================== */
-var MAX_DUR_H = { soccer:4, nba:3.5, ncaab:3.5, nfl:4.5, ncaaf:4.5, hockey:3.5, chockey:3.5, baseball:5, cbase:5, ufc:7 };
+var MAX_DUR_H = { soccer:2.75, nba:3, ncaab:3, nfl:3.75, ncaaf:3.75, hockey:3, chockey:3, baseball:4.5, cbase:4.5, ufc:7 };
+var MAX_CLK_MIN = { nba:165, ncaab:150, hockey:165, chockey:150, nfl:210, ncaaf:210 };
+function clockOverflowFJV(g){
+  var el = (Date.now() - g.date.getTime()) / 60000;
+  if (!(el > 0)) return false;
+  if (g.sport === "soccer") { var minute = el <= 55 ? el : el - 15; return minute > 130; }
+  var cap = MAX_CLK_MIN[g.sport];
+  return cap ? el > cap : false;
+}
 function applyStaleFinal(g){
   if (!g || g.state !== "in" || !g.date || isNaN(g.date.getTime())) return g;
-  var maxH = MAX_DUR_H[g.sport] || 4;
-  if (Date.now() - g.date.getTime() > maxH * 3600 * 1000) {
+  var maxH = MAX_DUR_H[g.sport] || 2.75;
+  if (Date.now() - g.date.getTime() > maxH * 3600 * 1000 || clockOverflowFJV(g)) {
     g.state = "post"; g.detail = "Final"; g.shortDetail = "FT"; g.staleFinal = true;
   }
   return g;
@@ -3383,6 +3406,7 @@ function renderCombined(boxId, liveOnly){
     if (!cache[cat]) return;
     if (cache[cat].failed) { anyFailed = true; return; }
     anyLoaded = true;
+    cache[cat].games.forEach(applyStaleFinal); /* guard before the LIVE filter, not only at fetch time */
     var gs = cache[cat].games.filter(function(g){ return !liveOnly || g.state === "in"; });
     if (gs.length) { groups.push({ cat: cat, games: gs }); total += gs.length; }
   });
