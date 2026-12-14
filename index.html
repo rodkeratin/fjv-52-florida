@@ -325,6 +325,27 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 .pitch.stad.stad-live { animation:stadPushIn 6s ease-out forwards, stadGlowPulse 7s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .pitch.stad.stad-live { animation:none; } }
   .stad-cap{font-size:12.5px;color:var(--muted);padding:6px 2px 0;text-align:center}
+  /* HOME CALENDAR (2026-12-14) */
+  #hcal{margin:16px 0 6px}
+  #hcalTitle{font-size:1.12rem;margin:0 0 4px}
+  .hcal-sub{font-size:.92rem;color:var(--muted);margin:10px 0 6px}
+  .hcal-mhead{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+  .hcal-mhead span{font-weight:700;text-transform:capitalize}
+  .hcal-nav{background:none;border:1px solid var(--line);color:inherit;width:32px;height:32px;border-radius:8px;font-size:1.05rem;cursor:pointer;line-height:1}
+  .hcal-nav:disabled{opacity:.3;cursor:default}
+  .hcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .hcal-wd{font-size:.6rem;letter-spacing:.08em;color:var(--muted);text-align:center;text-transform:uppercase;padding:2px 0}
+  .hcal-d{background:none;border:2px solid transparent;border-radius:10px;padding:7px 0;color:inherit;font:inherit;cursor:pointer}
+  .hcal-d.dim{opacity:.35}
+  .hcal-d.today{border-color:var(--red)}
+  .hcal-d:disabled{opacity:.22;cursor:default}
+  .hcal-tours-h{font-size:.8rem;color:var(--muted);margin:12px 0 6px;font-weight:700}
+  .hcal-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .hcal-chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.72rem}
+  .hcal-chip.wait{opacity:.55}
+  .hcal-gh{font-weight:800;margin:14px 0 6px}
+  .sheet.hcalday{z-index:39}
+  .sheet-bg.hcalday-bg{z-index:38}
   /* horizontal goals (left/right): the keeper bar stands VERTICAL in front
      of the goal — the base .pkeep skin (7x30) already is vertical. */
   .stad .pkeep{z-index:5}
@@ -680,6 +701,15 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 <p class="brave-mini" id="braveMini" hidden><a id="braveMiniLink" href="https://brave.com/download/" target="_blank" rel="noopener"></a></p>
 
+<section id="hcal">
+  <h2 id="hcalTitle">📅 Calendar</h2>
+  <h3 class="hcal-sub" id="hcalFeatTitle">Featured games today</h3>
+  <div id="hcalFeatured"><div class="msg">Loading today&rsquo;s games&hellip;</div></div>
+  <div class="hcal-mhead"><button type="button" class="hcal-nav" id="hcalPrev" aria-label="Previous month">&#8249;</button><span id="hcalMonth"></span><button type="button" class="hcal-nav" id="hcalNext" aria-label="Next month">&#8250;</button></div>
+  <div class="hcal-grid" id="hcalGrid"></div>
+  <div id="hcalTours"></div>
+</section>
+
 <nav class="tabs" id="tabs">
   <button type="button" class="tab" data-tab="all">All</button>
   <button type="button" class="tab" data-tab="live">Live</button>
@@ -808,6 +838,12 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <button type="button" class="actbtn big" id="alertsPickBtn"></button>
 </div>
 
+<div class="sheet-bg hcalday-bg" id="hcalDayBg"></div>
+<div class="sheet hcalday" id="hcalDay" role="dialog" aria-modal="true">
+  <button type="button" class="close" id="hcalDayClose" aria-label="Close">&times;</button>
+  <h3 id="hcalDayTitle"></h3>
+  <div id="hcalDayList"></div>
+</div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <button type="button" class="srefresh" id="sheetRefresh"><span class="sgi" aria-hidden="true">&#10227;</span><span id="sheetRefreshLabel">Refresh</span></button>
@@ -881,7 +917,7 @@ en: {
   footer: "Private page for your own use. Only watch content you have the right to watch.",
   watchOnMax: "Watch on FuteMAX", watchOnMais: "Watch on FuteMais",
   sheetPlain: "These sites don’t give a direct link per game — the site opens at its live page, tap the game there.",
-  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh", chipAll: "All",
+  updated: "Updated", starts: "Starts", final: "Final", liveWord: "Live", close: "Close", refresh: "Refresh", chipAll: "All", hcalTitle: "Calendar", hcalFeatured: "Featured games today", hcalNoGames: "No games listed for this day yet", hcalLoading: "Loading games\u2026", hcalAwait: "awaiting feed", hcalTours: "Tournaments in this calendar",
   liveNow: "Live Now", emptyLive: "No games live right now", dockNews: "NEWS",
   nextGame: "Next Game", upcoming: "Upcoming", recentResults: "Recent Results",
   vascoUnavailable: "Vasco schedule not available right now", vascoLoading: "Loading Vasco…",
@@ -971,7 +1007,7 @@ es: {
   footer: "Página privada para tu uso personal. Mira solo contenido que tengas derecho a ver.",
   watchOnMax: "Ver en FuteMAX", watchOnMais: "Ver en FuteMais",
   sheetPlain: "Estos sitios no dan un enlace directo por partido — el sitio se abre en su página en vivo, toca el partido allí.",
-  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar", chipAll: "Todos",
+  updated: "Actualizado", starts: "Empieza", final: "Final", liveWord: "En vivo", close: "Cerrar", refresh: "Actualizar", chipAll: "Todos", hcalTitle: "Calendario", hcalFeatured: "Partidos destacados de hoy", hcalNoGames: "A\u00fan no hay partidos para este d\u00eda", hcalLoading: "Cargando partidos\u2026", hcalAwait: "esperando datos", hcalTours: "Torneos en este calendario",
   liveNow: "En Vivo Ahora", emptyLive: "No hay partidos en vivo ahora", dockNews: "NOTICIAS",
   nextGame: "Próximo Partido", upcoming: "Próximos Partidos", recentResults: "Resultados Recientes",
   vascoUnavailable: "El calendario de Vasco no está disponible ahora", vascoLoading: "Cargando Vasco…",
@@ -1061,7 +1097,7 @@ pt: {
   footer: "Página privada para seu uso pessoal. Assista apenas ao conteúdo que você tem o direito de assistir.",
   watchOnMax: "Assistir no FuteMAX", watchOnMais: "Assistir no FuteMais",
   sheetPlain: "Esses sites não dão um link direto por jogo — o site abre na página ao vivo, toque no jogo lá.",
-  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar", chipAll: "Todos",
+  updated: "Atualizado", starts: "Começa", final: "Fim de jogo", liveWord: "Ao vivo", close: "Fechar", refresh: "Atualizar", chipAll: "Todos", hcalTitle: "Calend\u00e1rio", hcalFeatured: "Jogos em destaque de hoje", hcalNoGames: "Ainda n\u00e3o h\u00e1 jogos para este dia", hcalLoading: "Carregando jogos\u2026", hcalAwait: "aguardando dados", hcalTours: "Torneios neste calend\u00e1rio",
   liveNow: "Ao Vivo Agora", emptyLive: "Nenhum jogo ao vivo agora", dockNews: "NOTÍCIAS",
   nextGame: "Próximo Jogo", upcoming: "Próximos Jogos", recentResults: "Resultados Recentes",
   vascoUnavailable: "A agenda do Vasco não está disponível agora", vascoLoading: "Carregando o Vasco…",
@@ -4693,6 +4729,213 @@ if ("serviceWorker" in navigator) {
     setInterval(function(){ reg.update(); }, 60 * 60 * 1000);
   }).catch(function(){});
 }
+
+/* ==================================================================
+   HOME CALENDAR (2026-12-14, Rodrigo): featured games + a month
+   calendar ON HOME. Tap a day -> every game that day across all
+   tracked tournaments, grouped by tournament. Data is only ever
+   what the ESPN feeds return for that date (proxy-first route,
+   same as the lists) — no invented fixtures; far-future days
+   honestly show "no games listed yet" until federations publish.
+   Regionals: ESPN carries only Paulista/Carioca/Mineiro/Gaúcho;
+   the other eight are listed as awaiting a feed, never faked.
+   Calendar rows for teams in STAD_IMG show the home stadium
+   banner via the same stadImgFor/stadNameFor lookup the match
+   sheet uses — no second map, no placeholder for unmapped teams.
+   ================================================================== */
+var HCAL_REGIONALS = [
+  { slug: "bra.camp.paulista", name: "Campeonato Paulista", feed: true },
+  { slug: "bra.camp.carioca", name: "Campeonato Carioca", feed: true },
+  { slug: "bra.camp.mineiro", name: "Campeonato Mineiro", feed: true },
+  { slug: "bra.camp.gaucho", name: "Campeonato Gaúcho", feed: true },
+  { slug: "bra.camp.paranaense", name: "Campeonato Paranaense", feed: false },
+  { slug: "bra.camp.catarinense", name: "Campeonato Catarinense", feed: false },
+  { slug: "bra.camp.baiano", name: "Campeonato Baiano", feed: false },
+  { slug: "bra.camp.pernambucano", name: "Campeonato Pernambucano", feed: false },
+  { slug: "bra.camp.cearense", name: "Campeonato Cearense", feed: false },
+  { slug: "bra.camp.goiano", name: "Campeonato Goiano", feed: false },
+  { slug: "bra.camp.paraense", name: "Campeonato Paraense", feed: false },
+  { slug: "bra.camp.alagoano", name: "Campeonato Alagoano", feed: false }
+];
+var HCAL_LEAGUE_ORDER = ["uefa.champions","bra.1","bra.camp.paulista","bra.camp.carioca","bra.camp.mineiro","bra.camp.gaucho","eng.1","esp.1","ita.1","ger.1","fra.1","uefa.europa","usa.1","mex.1"];
+var HCAL_CAT_LABELS = { ufc: "UFC", nba: "NBA", ncaab: "College Basketball", nfl: "NFL", ncaaf: "College Football", baseball: "Baseball", cbase: "College Baseball", hockey: "Hockey", chockey: "College Hockey" };
+var HCAL_CAT_ORDER = ["ufc","nba","ncaab","nfl","ncaaf","baseball","cbase","hockey","chockey"];
+var hcalMonth = null;
+var hcalDayCache = {};
+var hcalDayReq = 0;
+function hcalD0(d){ var x = new Date(d.getTime()); x.setHours(0,0,0,0); return x; }
+function hcalKey(d){ function p(n){ return (n < 10 ? "0" : "") + n; } return "" + d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()); }
+function hcalStateRank(g){ return g.state === "in" ? 0 : (g.state === "post" ? 2 : 1); }
+function hcalLeagueRank(slug){ var i = HCAL_LEAGUE_ORDER.indexOf(slug || ""); return i < 0 ? 90 : i; }
+function hcalFeaturedPick(games){
+  return (games || []).slice().sort(function(a, b){
+    var d = (hcalStateRank(a) - hcalStateRank(b)) || (hcalLeagueRank(a.leagueSlug) - hcalLeagueRank(b.leagueSlug));
+    if (d) return d;
+    var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
+    return ta - tb;
+  }).slice(0, 5);
+}
+function hcalGroupGames(games){
+  var byKey = {}, order = [];
+  (games || []).forEach(function(g){
+    var k, gr;
+    if (g.sport === "soccer") {
+      k = "L:" + (g.leagueSlug || "");
+      gr = byKey[k];
+      if (!gr) { gr = byKey[k] = { label: g.league || g.leagueSlug || "Soccer", rank: hcalLeagueRank(g.leagueSlug), games: [] }; order.push(gr); }
+    } else {
+      k = "C:" + (g.sport || "");
+      gr = byKey[k];
+      if (!gr) { var ci = HCAL_CAT_ORDER.indexOf(g.sport); gr = byKey[k] = { label: HCAL_CAT_LABELS[g.sport] || g.sport || "", rank: 100 + (ci < 0 ? 90 : ci), games: [] }; order.push(gr); }
+    }
+    gr.games.push(g);
+  });
+  order.sort(function(a, b){ return a.rank - b.rank; });
+  order.forEach(function(gr){
+    gr.games.sort(function(a, b){
+      var d = hcalStateRank(a) - hcalStateRank(b);
+      if (d) return d;
+      var ta = a.date ? a.date.getTime() : 0, tb = b.date ? b.date.getTime() : 0;
+      return ta - tb;
+    });
+  });
+  return order;
+}
+function hcalCard(g){
+  var card = buildCard(g);
+  var home = (g.rows && g.rows[0]) ? g.rows[0].name : "";
+  var f = (typeof stadImgFor === "function") ? stadImgFor(home) : null;
+  if (f) {
+    var wrap = el("div", "hcal-stad");
+    var img = el("img", "stadbanner dt"); img.src = f; img.alt = ""; img.loading = "lazy";
+    wrap.appendChild(img);
+    var nm = (typeof stadNameFor === "function") ? stadNameFor(home) : "";
+    if (nm) wrap.appendChild(el("div", "stad-cap", "\uD83C\uDFDF " + nm));
+    card.insertBefore(wrap, card.firstChild);
+  }
+  return card;
+}
+function renderHomeFeatured(){
+  var box = document.getElementById("hcalFeatured");
+  if (!box) return;
+  var games = (cache.soccer && cache.soccer.games) || [];
+  box.innerHTML = "";
+  if (!games.length) { box.appendChild(el("div", "msg", T("emptyGeneric"))); return; }
+  hcalFeaturedPick(games).forEach(function(g){ box.appendChild(hcalCard(g)); });
+}
+function renderHcalTours(){
+  var box = document.getElementById("hcalTours");
+  if (!box) return;
+  box.innerHTML = "";
+  box.appendChild(el("div", "hcal-tours-h", T("hcalTours")));
+  var row = el("div", "hcal-chips");
+  HCAL_REGIONALS.forEach(function(r){
+    row.appendChild(el("span", "hcal-chip" + (r.feed ? "" : " wait"), r.name + (r.feed ? "" : " \u00B7 " + T("hcalAwait"))));
+  });
+  box.appendChild(row);
+}
+function renderHcalMonth(){
+  var grid = document.getElementById("hcalGrid");
+  var title = document.getElementById("hcalMonth");
+  if (!grid || !title) return;
+  if (!hcalMonth) { var n = new Date(); hcalMonth = new Date(n.getFullYear(), n.getMonth(), 1); }
+  try { title.textContent = new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric" }).format(hcalMonth); } catch (e) { title.textContent = ""; }
+  var prev = document.getElementById("hcalPrev"), next = document.getElementById("hcalNext");
+  var now = new Date();
+  var minM = new Date(now.getFullYear(), now.getMonth(), 1), maxM = new Date(2027, 11, 1);
+  if (prev) prev.disabled = hcalMonth <= minM;
+  if (next) next.disabled = hcalMonth >= maxM;
+  grid.innerHTML = "";
+  var wd = new Intl.DateTimeFormat(locale(), { weekday: "short" });
+  var first = new Date(hcalMonth.getFullYear(), hcalMonth.getMonth(), 1);
+  var start = new Date(first.getTime()); start.setDate(1 - first.getDay());
+  var i, d;
+  for (i = 0; i < 7; i++) {
+    d = new Date(start.getTime()); d.setDate(start.getDate() + i);
+    grid.appendChild(el("div", "hcal-wd", wd.format(d).replace(/\./g, "").toUpperCase()));
+  }
+  var todayK = hcalKey(new Date()), today0 = hcalD0(new Date()), lastD = new Date(2027, 11, 31);
+  for (i = 0; i < 42; i++) {
+    (function(idx){
+      var dd = new Date(start.getTime()); dd.setDate(start.getDate() + idx);
+      var b = el("button", "hcal-d" + (dd.getMonth() !== hcalMonth.getMonth() ? " dim" : "") + (hcalKey(dd) === todayK ? " today" : ""), "" + dd.getDate());
+      b.type = "button";
+      if (dd < today0 || dd > lastD) b.disabled = true;
+      else b.addEventListener("click", function(){ hcalOpenDay(dd); });
+      grid.appendChild(b);
+    })(i);
+  }
+}
+function hcalCloseDay(){
+  var bg = document.getElementById("hcalDayBg"), p = document.getElementById("hcalDay");
+  if (bg) bg.classList.remove("open");
+  if (p) p.classList.remove("open");
+}
+function hcalRenderDay(games){
+  var list = document.getElementById("hcalDayList");
+  if (!list) return;
+  list.innerHTML = "";
+  var groups = hcalGroupGames(games);
+  if (!groups.length) { list.appendChild(el("div", "msg", T("hcalNoGames"))); return; }
+  groups.forEach(function(gr){
+    list.appendChild(el("div", "hcal-gh", gr.label));
+    gr.games.forEach(function(g){ list.appendChild(hcalCard(g)); });
+  });
+}
+function hcalOpenDay(d){
+  var key = hcalKey(d);
+  var bg = document.getElementById("hcalDayBg"), p = document.getElementById("hcalDay");
+  var title = document.getElementById("hcalDayTitle");
+  if (title) { try { title.textContent = new Intl.DateTimeFormat(locale(), { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(d); } catch (e) { title.textContent = key; } }
+  if (bg) bg.classList.add("open");
+  if (p) p.classList.add("open");
+  if (hcalDayCache[key]) { hcalRenderDay(hcalDayCache[key]); return; }
+  var list = document.getElementById("hcalDayList");
+  if (list) { list.innerHTML = ""; list.appendChild(el("div", "msg", T("hcalLoading"))); }
+  var my = ++hcalDayReq;
+  var jobs = [];
+  Object.keys(CATEGORIES).forEach(function(cat){
+    CATEGORIES[cat].forEach(function(pth){ jobs.push({ cat: cat, path: pth }); });
+  });
+  var promises = jobs.map(function(j){
+    return espnFetchJson(API + j.path + "/scoreboard?dates=" + key + (j.cat === "ncaab" ? "&groups=50&limit=300" : ""))
+      .then(function(dd){
+        var leagueName = (dd.leagues && dd.leagues[0] && dd.leagues[0].name) || "";
+        var slug = j.path.indexOf("soccer/") === 0 ? j.path.slice("soccer/".length) : "";
+        return (dd.events || []).map(function(ev){ var g = parseEvent(ev, leagueName, j.cat === "ufc", slug); g.sport = j.cat; return g; });
+      })
+      .catch(function(){ return []; });
+  });
+  Promise.all(promises).then(function(parts){
+    var games = [];
+    parts.forEach(function(a){ games = games.concat(a); });
+    hcalDayCache[key] = games;
+    if (my === hcalDayReq) hcalRenderDay(games);
+  });
+}
+function renderHcalStatic(){
+  var t1 = document.getElementById("hcalTitle"); if (t1) t1.textContent = "\uD83D\uDCC5 " + T("hcalTitle");
+  var t2 = document.getElementById("hcalFeatTitle"); if (t2) t2.textContent = T("hcalFeatured");
+  renderHcalTours();
+  renderHcalMonth();
+}
+var _renderListHcal = renderList;
+renderList = function(cat, games, failed){
+  _renderListHcal(cat, games, failed);
+  if (cat === "soccer") renderHomeFeatured();
+};
+(function hcalInit(){
+  var prev = document.getElementById("hcalPrev"), next = document.getElementById("hcalNext");
+  if (prev) prev.addEventListener("click", function(){ hcalMonth = new Date(hcalMonth.getFullYear(), hcalMonth.getMonth() - 1, 1); renderHcalMonth(); });
+  if (next) next.addEventListener("click", function(){ hcalMonth = new Date(hcalMonth.getFullYear(), hcalMonth.getMonth() + 1, 1); renderHcalMonth(); });
+  var bg = document.getElementById("hcalDayBg"), cx = document.getElementById("hcalDayClose");
+  if (bg) bg.addEventListener("click", hcalCloseDay);
+  if (cx) cx.addEventListener("click", hcalCloseDay);
+  var langs = document.querySelectorAll(".lang");
+  for (var i = 0; i < langs.length; i++) langs[i].addEventListener("click", function(){ setTimeout(function(){ renderHcalStatic(); renderHomeFeatured(); }, 0); });
+  renderHcalStatic();
+  renderHomeFeatured();
+})();
 
 applyLanguage();
 gamesCacheHydrate();
