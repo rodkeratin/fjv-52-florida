@@ -1536,14 +1536,114 @@ function loadCategory(cat){
     loaded[cat] = true;
     cache[cat] = { games: games, failed: ok === 0 };
     renderList(cat, games, ok === 0);
-    renderAllTab();
-    renderLive();
+    scheduleCombinedRender();
+    scheduleGamesCacheSave();
     lastUpdated = new Date();
     renderUpdated();
   });
 }
+var _loadAllPromise = null;
 function loadAll(){
-  return Promise.all(Object.keys(CATEGORIES).map(function(cat){ return loadCategory(cat); }));
+  /* SPEED (2026-12-14): coalesce concurrent rounds. Boot, the 60s
+     interval, resume refetch, the manual Refresh button and the sheet
+     Refresh could each start their own full round (23 ESPN requests)
+     at the same moment, all fighting over the same proxy and making
+     every round slower. While one round is in flight, every caller
+     now shares that same round. */
+  if (_loadAllPromise) return _loadAllPromise;
+  var p = Promise.all(Object.keys(CATEGORIES).map(function(cat){ return loadCategory(cat); }));
+  _loadAllPromise = p;
+  function clear(){ if (_loadAllPromise === p) _loadAllPromise = null; }
+  p.then(clear, clear);
+  return p;
+}
+/* One loadAll round used to re-render the combined All/Live lists once
+   per category (10 full re-renders). Debounce them: the combined lists
+   repaint once, 150ms after the last category of the round lands. */
+var _combinedTimer = null;
+function scheduleCombinedRender(){
+  if (_combinedTimer) return;
+  _combinedTimer = setTimeout(function(){
+    _combinedTimer = null;
+    renderAllTab();
+    renderLive();
+  }, 150);
+}
+/* ==================================================================
+   GAMES CACHE — stale-while-revalidate (2026-12-14 speed fix).
+   The games lists used to live only in memory: every cold open and
+   every refresh painted "Loading today's games\u2026" and blocked on
+   the network (23 proxied requests; one request can burn 6s of proxy
+   timeout + 8s of direct fallback). The Vasco view already proved
+   the cure in this same file (cpw-vasco-cache): persist the last
+   good lists in localStorage, paint them INSTANTLY on open, and let
+   the background loadAll() round replace them when it lands. The
+   cache is day-gated (scoreboards are per-day) and every save is
+   best-effort — a full/blocked localStorage just skips the save.
+   ================================================================== */
+var GAMES_CACHE_KEY = "cpw-games-cache";
+function gameSerialize(g){
+  return {
+    id: g.id, title: g.title, league: g.league, leagueSlug: g.leagueSlug,
+    date: (g.date instanceof Date) ? g.date.toISOString() : (g.date || null),
+    state: g.state, detail: g.detail, shortDetail: g.shortDetail,
+    displayClock: g.displayClock || "",
+    period: (g.period == null ? null : g.period),
+    clockSec: (typeof g.clockSec === "number") ? g.clockSec : null,
+    sport: g.sport || "",
+    rows: (g.rows || []).map(function(r){
+      return { name: r.name, score: (r.score == null ? null : String(r.score)), logo: r.logo || "", color: r.color || "", abbr: r.abbr || "" };
+    }),
+    fights: g.fights || []
+  };
+}
+function gameDeserialize(o){
+  if (!o || !o.id) return null;
+  var g = gameSerialize(o); /* normalize through the same shape */
+  g.date = o.date ? new Date(o.date) : null;
+  return g;
+}
+var _gamesSaveTimer = null;
+function scheduleGamesCacheSave(){
+  if (_gamesSaveTimer) return;
+  _gamesSaveTimer = setTimeout(function(){ _gamesSaveTimer = null; gamesCacheSave(); }, 1000);
+}
+function gamesCacheSave(){
+  try {
+    var cats = {};
+    Object.keys(cache).forEach(function(cat){
+      if (cache[cat] && cache[cat].games) cats[cat] = { failed: !!cache[cat].failed, games: cache[cat].games.map(gameSerialize) };
+    });
+    if (!Object.keys(cats).length) return;
+    localStorage.setItem(GAMES_CACHE_KEY, JSON.stringify({ v: 1, day: todayParam(), savedAt: Date.now(), cats: cats }));
+  } catch (e) {}
+}
+function gamesCacheHydrate(){
+  try {
+    var raw = localStorage.getItem(GAMES_CACHE_KEY);
+    if (!raw) return;
+    var obj = JSON.parse(raw);
+    if (!obj || !obj.cats || obj.day !== todayParam()) return;
+    var any = false;
+    Object.keys(obj.cats).forEach(function(cat){
+      if (!CATEGORIES[cat]) return;
+      var entry = obj.cats[cat] || {};
+      var games = [];
+      (entry.games || []).forEach(function(o){
+        var g = gameDeserialize(o);
+        if (g) { applyStaleFinal(g); clkAnchorUpdate(g); games.push(g); }
+      });
+      cache[cat] = { games: games, failed: !!entry.failed };
+      loaded[cat] = true;
+      any = true;
+      renderList(cat, games, !!entry.failed);
+    });
+    if (any) {
+      renderAllTab();
+      renderLive();
+      if (obj.savedAt) { lastUpdated = new Date(obj.savedAt); renderUpdated(); }
+    }
+  } catch (e) {}
 }
 /* ==================================================================
    LIVE-STATUS SAFEGUARDS — the same two Coach Pro shipped (Rodrigo,
@@ -4595,6 +4695,7 @@ if ("serviceWorker" in navigator) {
 }
 
 applyLanguage();
+gamesCacheHydrate();
 loadAll();
 setInterval(function(){
   loadAll();
