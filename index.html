@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "v15.3";
+var BUILD = "v15.4";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -628,7 +628,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">v15.3</p>
+<p class="verstamp" id="verStamp">v15.4</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -731,7 +731,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "v15.3";
+var BUILD = "v15.4";
 /* ---------- i18n ---------- */
 var I18N = {
 en: {
@@ -1016,6 +1016,32 @@ function locale(){ return LOCALES[lang] || "en-US"; }
 
 /* ---------- data ---------- */
 var API = "https://site.api.espn.com/apis/site/v2/sports/";
+/* v15.4: ESPN data pipe — ESPN's API (Akamai) refuses direct requests
+   from some phones/networks (Rodrigo's iPhone got "Couldn't load
+   today's list" while Coach Pro, fed through a server, worked on the
+   same phone). Every site.api.espn.com request now goes FIRST through
+   our own Supabase Edge Function proxy, which returns the ESPN JSON
+   verbatim with open CORS. On ANY proxy failure (network error,
+   non-200, invalid JSON, or >6s timeout) we fall back to the direct
+   ESPN URL once; if that also fails, the existing honest error/empty
+   states apply. Non-ESPN requests (news feeds, push) never use it. */
+var ESPN_PROXY = "https://kwqtkzcmszpmjwphlwnt.supabase.co/functions/v1/espn-proxy?u=";
+var ESPN_PROXY_TIMEOUT = 6000;
+function timedFetchJson(url, ms){
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, ms) : null;
+  var opts = ctrl ? { signal: ctrl.signal } : {};
+  return fetch(url, opts).then(function(r){
+    if (timer) clearTimeout(timer);
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+}
+function espnFetchJson(url, directTimeoutMs){
+  if (url.indexOf("https://site.api.espn.com/") !== 0) return timedFetchJson(url, directTimeoutMs || 8000);
+  return timedFetchJson(ESPN_PROXY + encodeURIComponent(url), ESPN_PROXY_TIMEOUT)
+    .catch(function(){ return timedFetchJson(url, directTimeoutMs || 8000); });
+}
 var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","uefa.champions","uefa.europa"];
 var LEAGUE_LABELS = {
   "bra.1": "Campeonato Brasileiro",
@@ -1274,8 +1300,7 @@ function loadCategory(cat){
   var paths = CATEGORIES[cat];
   var isMMA = (cat === "ufc");
   var jobs = paths.map(function(p){
-    return fetch(API + p + "/scoreboard?dates=" + todayParam())
-      .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    return espnFetchJson(API + p + "/scoreboard?dates=" + todayParam())
       .then(function(d){
         var leagueName = (d.leagues && d.leagues[0] && d.leagues[0].name) || "";
         var slug = p.indexOf("soccer/") === 0 ? p.slice("soccer/".length) : "";
@@ -3259,7 +3284,7 @@ document.getElementById("newsBtn").addEventListener("click", function(){
   else showView("news");
 });
 function fetchJson(url){
-  return fetch(url).then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+  return espnFetchJson(url); /* v15.4: proxy-first, direct fallback (ESPN URLs) */
 }
 function vascoFallbackShield(){
   var sh = el("span", "shield vshield", "VAS");
@@ -3418,7 +3443,8 @@ function renderVasco(){
    never-loaded, empty and failed states alike. One transient failure
    blanked the view, and nothing in the session could recover it except
    a lucky manual retry. This loader removes that whole class:
-   - every Vasco request has an 8s AbortController timeout;
+   - every Vasco request is timeout-bounded (v15.4: proxy attempt 6s,
+     direct fallback keeps the 8s AbortController timeout);
    - a load retries up to 3 attempts (immediate, +2s, +5s) before the
      failure text may show;
    - requests are sequential and minimal: seasons [default, current
@@ -3430,14 +3456,9 @@ var VASCO_CACHE_KEY = "cpw-vasco-cache";
 var VASCO_REQ_TIMEOUT = 8000;
 var VASCO_RETRY_DELAYS = [0, 2000, 5000]; /* delay before attempts 1, 2, 3 */
 function vascoFetchJson(url){
-  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch (e) {} }, VASCO_REQ_TIMEOUT) : null;
-  var opts = ctrl ? { signal: ctrl.signal } : {};
-  return fetch(url, opts).then(function(r){
-    if (timer) clearTimeout(timer);
-    if (!r.ok) throw new Error("http " + r.status);
-    return r.json();
-  }).catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+  /* v15.4: same proxy-first pipe as every other ESPN request; the
+     direct fallback keeps this loader's 8s per-request timeout. */
+  return espnFetchJson(url, VASCO_REQ_TIMEOUT);
 }
 function fetchVascoSchedule(teamId, season){
   var url = API + "soccer/bra.1/teams/" + teamId + "/schedule" + (season ? "?season=" + season : "");
