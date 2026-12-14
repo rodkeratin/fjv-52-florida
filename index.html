@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n1.8";
+var BUILD = "n1.9";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -854,7 +854,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "n1.8";
+var BUILD = "n1.9";
 /* Footer version stamp always renders the live BUILD, so it can never drift. */
 try { var _vs = document.getElementById("verStamp"); if (_vs) _vs.textContent = BUILD; } catch (e) {}
 var I18N = {
@@ -1169,9 +1169,13 @@ function espnFetchJson(url, directTimeoutMs){
   return timedFetchJson(ESPN_PROXY + encodeURIComponent(url), ESPN_PROXY_TIMEOUT)
     .catch(function(){ return timedFetchJson(url, directTimeoutMs || 8000); });
 }
-var SOCCER_LEAGUES = ["bra.1","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","mex.1","uefa.champions","uefa.europa"];
+var SOCCER_LEAGUES = ["bra.1","bra.camp.paulista","bra.camp.carioca","bra.camp.mineiro","bra.camp.gaucho","eng.1","esp.1","ita.1","ger.1","fra.1","usa.1","mex.1","uefa.champions","uefa.europa"];
 var LEAGUE_LABELS = {
   "bra.1": "Campeonato Brasileiro",
+  "bra.camp.paulista": "Campeonato Paulista",
+  "bra.camp.carioca": "Campeonato Carioca",
+  "bra.camp.mineiro": "Campeonato Mineiro",
+  "bra.camp.gaucho": "Campeonato Gaúcho",
   "eng.1": "Premier League",
   "esp.1": "LaLiga",
   "ita.1": "Serie A",
@@ -1271,7 +1275,7 @@ function parseEvent(ev, leagueName, isMMA, leagueSlug){
     title: ev.name || "",
     rows: rows,
     fights: fights,
-    league: leagueSlug === "bra.1" ? "Campeonato Brasileiro" : (leagueName || ""),
+    league: leagueSlug === "bra.1" ? "Campeonato Brasileiro" : ((leagueSlug && leagueSlug.indexOf("bra.camp.") === 0 && LEAGUE_LABELS[leagueSlug]) ? LEAGUE_LABELS[leagueSlug] : (leagueName || "")),
     leagueSlug: leagueSlug || "",
     date: ev.date ? new Date(ev.date) : null,
     state: st.state || "pre",
