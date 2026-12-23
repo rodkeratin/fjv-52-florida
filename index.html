@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n1.9";
+var BUILD = "n2.0";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -663,6 +663,86 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   .gmini .tchip{pointer-events:none}
   .folrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14.5px}
   .folrow .ftypes{color:var(--muted);font-size:12.5px;text-align:right}
+  /* ================= FJV WORLD (n2.0) ================= */
+  .wsec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 12px}
+  .wsec h3{font-size:14px;letter-spacing:.6px;text-transform:uppercase;margin:0 0 8px}
+  .wsec .wnote{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 10px}
+  .wrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .wbtn{appearance:none;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:700;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+  .wbtn.on{background:#fff;color:#000;border-color:#fff}
+  .wbtn.red{background:var(--red);border-color:var(--red);color:#fff}
+  .wbtn:disabled{opacity:.5}
+  .wchip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;min-height:38px}
+  .wchip.on{background:#fff;color:#000;border-color:#fff}
+  .winput{flex:1 1 160px;min-width:0;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font-size:15px;min-height:44px}
+  .wteam{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+  .wteam .wn{font-weight:700;font-size:15px;min-width:0;overflow-wrap:break-word}
+  .wteam .wl{color:var(--muted);font-size:12px}
+  .wteam .wsp{margin-left:auto;display:flex;gap:6px;flex:none}
+  .wfix{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;color:var(--text);cursor:pointer;appearance:none}
+  .wfix .wf-l{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px}
+  .wfix .wf-t{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;padding:1px 0}
+  .wfix .wf-t .s{font-weight:800;font-variant-numeric:tabular-nums}
+  .wfix .wf-m{color:var(--muted);font-size:12.5px;margin-top:5px}
+  .wstage{display:flex;align-items:center;gap:0;margin:8px 0 2px;flex-wrap:nowrap;overflow-x:auto}
+  .wstg{flex:1;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.3px;color:var(--muted);position:relative;padding-top:14px;min-width:52px}
+  .wstg::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .wstg::after{content:"";position:absolute;top:8px;left:calc(-50% + 6px);width:calc(100% - 12px);height:2px;background:var(--line)}
+  .wstg:first-child::after{display:none}
+  .wstg.done{color:var(--text)} .wstg.done::before{background:#1E9E4A}
+  .wstg.now{color:#fff} .wstg.now::before{background:var(--red);box-shadow:0 0 0 4px rgba(227,6,19,.25)}
+  .wcred{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;padding:3px 8px;border-radius:999px;background:#2E7D32;color:#fff;vertical-align:2px}
+  .wcred.mid{background:#B8860B} .wcred.low{background:#616161}
+  .wtcard{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .wtcard h4{font-size:15px;line-height:1.4;margin:0 0 4px}
+  .wtcard .wm{color:var(--muted);font-size:12.5px}
+  .wform{display:inline-flex;gap:4px;vertical-align:middle}
+  .wform i{font-style:normal;width:21px;height:21px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+  .wform .fw{background:#1E9E4A}.wform .fd{background:#757575}.wform .fl{background:#C62828}
+  .wpts{font-size:26px;font-weight:800}
+  .wscore-in{width:52px;text-align:center;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 4px;font-size:16px;font-weight:700;min-height:44px}
+  .wbadge{display:inline-block;font-size:12px;font-weight:700;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;margin:0 6px 6px 0}
+  /* no-spoilers: blur every score until revealed */
+  body.w-nospoiler .team .score, body.w-nospoiler .sscore, body.w-nospoiler .sb-main, body.w-nospoiler .wfix .wf-t .s{filter:blur(9px)}
+  /* sheet world block */
+  #worldSheet{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+  #worldSheet .wsec{background:var(--card2)}
+  .wwatch{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:var(--text);text-decoration:none}
+  .wwatch b{display:block;font-size:15.5px}
+  .wwatch span{color:var(--muted);font-size:13px}
+  /* chat overlay */
+  .wchat-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:60;display:none}
+  .wchat{position:fixed;left:0;right:0;bottom:0;top:8vh;z-index:61;background:var(--bg);border-top:1px solid var(--line);border-radius:20px 20px 0 0;max-width:860px;margin:0 auto;display:none;flex-direction:column;padding:14px 14px calc(10px + env(safe-area-inset-bottom))}
+  .wchat.open,.wchat-bg.open{display:flex}
+  .wchat-bg.open{display:block}
+  .wchat h3{font-size:16px;margin:0 0 4px;padding-right:44px}
+  .wchat .wmsgs{flex:1;overflow-y:auto;padding:8px 2px;min-height:0}
+  .wmsg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px}
+  .wmsg .wm-h{display:flex;gap:8px;align-items:baseline}
+  .wmsg .wm-n{font-weight:800;font-size:13px}
+  .wmsg .wm-t{color:var(--muted);font-size:11.5px;margin-left:auto}
+  .wmsg .wm-b{font-size:14.5px;line-height:1.45;margin-top:2px;overflow-wrap:break-word}
+  .wmsg .wm-x{margin-top:6px;display:flex;gap:6px}
+  .wmsg .wm-x button{appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:30px}
+  .wchat .wbar{display:flex;gap:8px;padding-top:8px}
+  /* TV mode */
+  .wtv{position:fixed;inset:0;background:#000;color:#fff;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .wtv.open{display:flex}
+  .wtv .wtv-l{color:#bbb;font-size:clamp(14px,2.6vw,22px);letter-spacing:2px;text-transform:uppercase}
+  .wtv .wtv-t{font-size:clamp(30px,7vw,72px);font-weight:800;line-height:1.15;margin:10px 0}
+  .wtv .wtv-s{font-size:clamp(54px,13vw,130px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+  .wtv .wtv-c{color:#ff5560;font-size:clamp(18px,3.4vw,30px);font-weight:700;margin-top:10px}
+  .wtv .wtv-qr{margin-top:22px;background:#fff;padding:10px;border-radius:12px}
+  .wtv .wtv-qr img{display:block;width:150px;height:150px}
+  .wtv .wtv-u{color:#999;font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+  .wtv .wtv-x{position:absolute;top:14px;right:14px;background:#222;border:1px solid #444;color:#fff;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer}
+  /* news world bar (inside #panel-news, uses its own vars) */
+  #worldNewsBar .nchip{margin-bottom:2px}
+  #transferBlock .wtcard{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+  #transferBlock .wtcard .wm{color:var(--ink-3)}
+  #transferBlock .wstg{color:var(--ink-3)} #transferBlock .wstg.done{color:var(--ink)}
+  .wfonte{font-size:12px;color:var(--muted);margin-top:6px}
+  #panel-news .wfonte{color:var(--ink-3)}
 </style>
 <body>
 <img class="bgmark" src="logo-usa.png" alt="" aria-hidden="true">
@@ -773,8 +853,85 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   </div>
   <div class="newschips" id="newsChips" style="margin-top:16px"></div>
   <div class="newsmeta"><span class="nupd" id="newsUpd"></span><button class="newsrefresh" id="newsRefresh" data-i18n="newsRefresh">Refresh</button></div>
+  <div id="worldNewsBar">
+    <div class="newschips" id="worldTopicChips" style="margin-top:16px"></div>
+  </div>
   <div id="newsList"></div>
+  <div id="worldNewsList" hidden></div>
+  <div id="transferBlock" hidden></div>
+
   <div id="newsVideos"></div>
+  </section>
+  <section id="panel-world" hidden>
+    <h2 id="wTitle">FJV World</h2>
+    <div class="wsec" id="wOnboard">
+      <h3 id="wObT">Follow any team in the world</h3>
+      <p class="wnote" id="wObN">Search any club or national team — Latin America, Spain, Europe, Asia, anywhere. Every team you follow gets news, fixtures, live scores and alerts, right here. Vasco always stays first.</p>
+      <div class="wrow">
+        <input type="search" class="winput" id="wSearch" autocomplete="off" placeholder="Search a team…">
+        <button type="button" class="wbtn red" id="wSearchBtn">Search</button>
+      </div>
+      <div id="wSearchRes" style="margin-top:10px"></div>
+      <div class="tsec" id="wPopT" style="margin-top:6px">Popular</div>
+      <div class="wrow" id="wPop"></div>
+    </div>
+    <div class="wsec">
+      <h3 id="wMyT">My teams</h3>
+      <div id="wFollows"></div>
+      <div class="tsec" id="wFixT">Fixtures &amp; results</div>
+      <div id="wFix"></div>
+    </div>
+    <div class="wsec">
+      <h3 id="wBriefT">Morning brief</h3>
+      <p class="wnote" id="wBriefN">Your day in one minute: Vasco news, SAF, and today's games for your teams. Tap Listen and the phone reads it to you.</p>
+      <div id="wBriefBody" style="font-size:14.5px;line-height:1.6"></div>
+      <div class="wrow" style="margin-top:10px">
+        <button type="button" class="wbtn red" id="wListenBtn">🔊 Listen</button>
+        <button type="button" class="wbtn" id="wBriefRefresh">Refresh</button>
+      </div>
+    </div>
+    <div class="wsec">
+      <h3 id="wTrT">Transfer Centre</h3>
+      <p class="wnote" id="wTrN">Every move on the pipeline: rumour → talks → bid → agreed → medical → announced. The badge grades how much the source can be trusted.</p>
+      <div class="tsec">Vasco — in / out</div>
+      <div id="wTrVasco"></div>
+      <div class="tsec">World</div>
+      <div id="wTrWorld"></div>
+    </div>
+    <div class="wsec" id="wBolaoSec">
+      <h3>🏆 Bolão FJV52</h3>
+      <p class="wnote" id="wBolaoN">Predict the scores. Points only — no money, no prizes, just family bragging rights. Exact score = 10 pts · right winner = 3 pts · one team's goals right = +2.</p>
+      <div class="wrow" style="align-items:baseline">
+        <span class="wpts" id="wPts">0</span><span id="wPtsLbl" style="font-weight:700">points</span>
+        <span id="wStreak" style="color:var(--muted);font-size:13.5px"></span>
+      </div>
+      <div id="wBadges" style="margin-top:8px"></div>
+      <div class="tsec" id="wPickT">Make your picks</div>
+      <div id="wPicks"></div>
+      <div class="tsec" id="wBoardT">Leaderboard</div>
+      <div id="wBoard"></div>
+      <div class="tsec" id="wQuizT">Daily quiz</div>
+      <div id="wQuiz"></div>
+    </div>
+    <div class="wsec">
+      <h3 id="wAlT">Alerts &amp; no-spoilers</h3>
+      <p class="wnote" id="wAlN">Extra alert types for your followed teams, on top of the bell alerts. No-spoilers blurs every score until you reveal it.</p>
+      <div class="wrow" style="margin-bottom:10px">
+        <button type="button" class="wchip" id="wSpoilerBtn">👁 No-spoilers: OFF</button>
+        <button type="button" class="wchip" id="wTvBtn2">📺 TV Mode</button>
+        <button type="button" class="wchip" id="wShareDay">📤 Share today's card</button>
+      </div>
+      <div id="wAlertRows"></div>
+    </div>
+    <div class="wsec">
+      <h3 id="wComT">Community</h3>
+      <p class="wnote" id="wComN">Talk with the FJV 52 family. No private messages — everything is in the open rooms, with report and block on every message.</p>
+      <div class="wrow">
+        <button type="button" class="wbtn red" id="wChatVasco">💬 Vasco room</button>
+        <button type="button" class="wbtn" id="wChatName">Your name</button>
+      </div>
+      <div id="wPoll" style="margin-top:12px"></div>
+    </div>
   </section>
   <section id="panel-braziltv" hidden>
     <h2 id="h-braziltv">Brazil TV</h2>
@@ -791,7 +948,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">n1.8</p>
+<p class="verstamp" id="verStamp">n2.0</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -905,11 +1062,39 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   <a class="watch max" id="watchMax" href="https://futemax.diamonds" target="_blank" rel="noopener">Watch on FuteMAX</a>
   <a class="watch mais" id="watchMais" href="https://apk.futemais.net/app2/" target="_blank" rel="noopener">Watch on FuteMais</a>
   <p class="plain" id="sheetPlain">These sites don&rsquo;t give a direct link per game — the site opens at its live page, tap the game there.</p>
+  <div id="worldSheet">
+    <div class="wsec">
+      <h3 id="wsWatchT">Where to watch — official</h3>
+      <div id="wsWatch"></div>
+    </div>
+    <div class="wsec" id="wsFormSec" hidden>
+      <h3 id="wsFormT">Form &amp; head-to-head</h3>
+      <div id="wsForm"></div>
+    </div>
+    <div class="wsec" id="wsMotmSec" hidden>
+      <h3 id="wsMotmT">Man of the match — your vote</h3>
+      <div id="wsMotm"></div>
+    </div>
+    <div class="wsec" id="wsCallSec" hidden>
+      <h3 id="wsCallT">Live calls — points only</h3>
+      <p class="wnote" id="wsCallN">Call the next big moment. Right call = +5 Bolão points. No money, ever.</p>
+      <div id="wsCalls"></div>
+    </div>
+    <div class="wsec">
+      <h3 id="wsActT">This game</h3>
+      <div class="wrow">
+        <button type="button" class="wbtn" id="wsChatBtn">💬 Match chat</button>
+        <button type="button" class="wbtn" id="wsCalBtn">📅 Add to calendar</button>
+        <button type="button" class="wbtn" id="wsShareBtn">📤 Share card</button>
+      </div>
+      <div id="wsPoll" style="margin-top:10px"></div>
+    </div>
+  </div>
 </div>
 
 <script>
 "use strict";
-var BUILD = "n1.9";
+var BUILD = "n2.0";
 /* Footer version stamp always renders the live BUILD, so it can never drift. */
 try { var _vs = document.getElementById("verStamp"); if (_vs) _vs.textContent = BUILD; } catch (e) {}
 var I18N = {
@@ -1297,7 +1482,8 @@ function parseEvent(ev, leagueName, isMMA, leagueSlug){
         score: (c.score == null || c.score === "") ? null : String(c.score),
         logo: t.logo || "",
         color: t.color || "",
-        abbr: (t.abbreviation || "").toUpperCase()
+        abbr: (t.abbreviation || "").toUpperCase(),
+        teamId: t.id || ""
       });
     });
   }
@@ -3790,7 +3976,7 @@ window.addEventListener("resize", stickTop);
 /* ---------- LIVE view + VASCO view ---------- */
 var currentView = "soccer";
 var VASCO = { team: null, teamPromise: null, data: null, failed: false, loading: false, updatedAt: 0 };
-var VIEW_NAMES = ["all","soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco","news"];
+var VIEW_NAMES = ["all","soccer","ufc","nba","nfl","baseball","hockey","braziltv","live","vasco","news","world"];
 function showView(v){
   currentView = v;
   VIEW_NAMES.forEach(function(t){
@@ -4954,6 +5140,1241 @@ setInterval(function(){
   loadAll();
   if (currentView === "vasco") { loadVasco(); }
 }, 60000);
+</script>
+<div class="wchat-bg" id="wChatBg"></div>
+<div class="wchat" id="wChat" role="dialog" aria-modal="true">
+  <button type="button" class="xclose" id="wChatClose" aria-label="Close">&times;</button>
+  <h3 id="wChatTitle">Chat</h3>
+  <p class="wnote" id="wChatMode" style="color:var(--muted);font-size:12.5px;margin:0 0 6px"></p>
+  <div class="wmsgs" id="wChatMsgs"></div>
+  <div class="wbar">
+    <input type="text" class="winput" id="wChatInput" maxlength="300" placeholder="Message…">
+    <button type="button" class="wbtn red" id="wChatSend">Send</button>
+  </div>
+</div>
+<div class="wtv" id="wTv" aria-hidden="true">
+  <button type="button" class="wtv-x" id="wTvClose" aria-label="Close">&times;</button>
+  <div class="wtv-l" id="wTvLeague"></div>
+  <div class="wtv-t" id="wTvTeams"></div>
+  <div class="wtv-s" id="wTvScore"></div>
+  <div class="wtv-c" id="wTvClock"></div>
+  <div class="wtv-qr"><img id="wTvQr" alt="QR code to open FJV 52 Florida"></div>
+  <div class="wtv-u" id="wTvUrl"></div>
+  <p style="color:#888;font-size:13px;margin-top:14px" id="wTvNote">Scan with your phone — it becomes the companion: stats, chat and alerts in your hand.</p>
+</div>
+
+<script>
+/* ================= FJV WORLD (n2.0) =================
+   Extension module appended after the core app script. Everything new
+   lives here + the #panel-world view, the news topic bar, the sheet
+   world block, the chat overlay and TV mode. Core features (scores,
+   Vasco, news river, push, stadiums, ball) are untouched except:
+   parseEvent rows gained teamId, VIEW_NAMES gained "world", and
+   myTeamsPayload/renderList/openSheet are WRAPPED (not replaced). */
+"use strict";
+
+/* ---- Supabase community sync (OPTIONAL, $0) ----
+   The coach-push project already powers this app's push. Chat, polls
+   and the family Bolão board sync live as soon as (a) the tables in
+   fjv-world-supabase.sql are created in that project and (b) the
+   project's PUBLIC anon key is pasted below (Supabase dashboard →
+   Project Settings → API → anon public). Until then every community
+   feature runs fully on this phone and says so honestly. */
+var FJW_SB_URL = "https://kwqtkzcmszpmjwphlwnt.supabase.co";
+var FJW_SB_ANON = "";
+function fjwSbOn(){ return !!FJW_SB_ANON; }
+function fjwSb(path, opts){
+  opts = opts || {};
+  var h = { "apikey": FJW_SB_ANON, "Authorization": "Bearer " + FJW_SB_ANON, "Content-Type": "application/json" };
+  if (opts.prefer) h["Prefer"] = opts.prefer;
+  return fetch(FJW_SB_URL + "/rest/v1/" + path, { method: opts.method || "GET", headers: h, body: opts.body ? JSON.stringify(opts.body) : undefined })
+    .then(function(r){ if (!r.ok) throw new Error("sb " + r.status); return (opts.method && opts.method !== "GET") ? null : r.json(); });
+}
+
+/* ---- i18n for the world module ---- */
+var W18N = {
+en: { world:"World", bolao:"Bolão", tv:"TV Mode", followAny:"Follow any team in the world", myTeamsW:"My teams", fixtures:"Fixtures & results",
+  brief:"Morning brief", listen:"🔊 Listen", stop:"⏹ Stop", refresh:"Refresh", transfers:"Transfer Centre", alertsW:"Alerts & no-spoilers",
+  community:"Community", search:"Search", popular:"Popular", searching:"Searching the world…", searchFail:"Search didn't answer — try again in a moment.",
+  noResults:"No team found with that name.", follow:"Follow", following:"Following", unfollow:"Unfollow", vascoLocked:"Vasco is always followed",
+  noFollows:"You only follow Vasco so far. Search above and add your other teams.",
+  noFix:"No fixtures loaded yet — open the Soccer tab once, then come back.",
+  next:"Next", last:"Last", todayW:"Today", fonte:"Fonte", readAt:"Tap to read at the source",
+  topics:{ all:"All", vasco:"Vasco", saf:"SAF", transfers:"Transfers", myteams:"My Teams", world:"World" },
+  briefEmpty:"No news loaded yet — open the Vasco News tab once, then your brief builds itself.",
+  briefGames:"Today's games for your teams", briefNoGames:"No games for your teams today.",
+  stages:["Rumour","Talks","Bid","Agreed","Medical","Announced"], cred:"source trust",
+  trIn:"IN", trOut:"OUT", trTalk:"IN TALKS", trNone:"No transfer stories right now — the window is quiet.",
+  vascoBoard:"Vasco — in / out", worldBoard:"World",
+  points:"points", streak:"day streak", bestStreak:"best", pickSave:"Save pick", pickSaved:"Pick saved ✓", yourPick:"Your pick",
+  exact:"EXACT! +10", outcome:"Right winner +3", oneTeam:"+2 one team's goals", settled:"Final", pending:"Waiting for the game",
+  boardLocal:"Family board syncs when the free chat table is turned on (one paste in Supabase). Until then this board is yours on this phone.",
+  you:"You", quizDone:"Quiz done for today — come back tomorrow.", quizQ:"Daily quiz", correct:"Correct! +2", wrong:"Not this time",
+  spoilerOn:"👁 No-spoilers: ON", spoilerOff:"👁 No-spoilers: OFF",
+  alLineup:"Lineup ~1h before", alTransfer:"Transfers", alSaf:"SAF news", alFinal:"Final whistle",
+  chatVasco:"💬 Vasco room", chatMatch:"Match chat", yourName:"Your name", nameQ:"Your name in the chat?",
+  chatLocal:"On this phone for now — the live family room turns on when the free chat table is enabled (one paste in Supabase, see the build report).",
+  chatLive:"Live family room — be kind, no private messages exist here.",
+  msgPh:"Message…", send:"Send", report:"Report", block:"Block", reported:"Reported — thank you. A moderator sees it when sync is on; on this phone it is saved.",
+  blocked:"Blocked — you won't see this name again on this phone.", pollWho:"Who wins?", pollYour:"Your vote", votes:"votes on this phone",
+  motmNone:"Candidates appear once lineups / scorers are in the feed.",
+  calls:{ goal:"Next goal", card:"Next card", penalty:"Next penalty" }, callPick:"Your call", callWon:"CALL HIT! +5", callLost:"Call missed", callOpen:"Waiting…",
+  whereWatch:"Where to watch — official", freeDoor:"Free & official", tvNote:"Scan with your phone — it becomes the companion: stats, chat and alerts in your hand.",
+  shareDay:"📤 Share today's card", calAdded:"Calendar file downloaded — open it to add the game.",
+  formH2H:"Form & head-to-head", h2h:"Head-to-head", noH2H:"No past meetings in the feed.",
+  lineupWatch:"Lineup watch: {t} plays within ~75 min — lineups land about 1h before kickoff; open the game to see them the moment the feed has them.",
+  onboardDone:"", watchIn:"Official broadcaster", highlights:"Highlights & pressers (official YouTube)" },
+es: { world:"Mundo", bolao:"Bolão", tv:"Modo TV", followAny:"Sigue a cualquier equipo del mundo", myTeamsW:"Mis equipos", fixtures:"Partidos y resultados",
+  brief:"Resumen de la mañana", listen:"🔊 Escuchar", stop:"⏹ Parar", refresh:"Actualizar", transfers:"Mercado de fichajes", alertsW:"Alertas y sin spoilers",
+  community:"Comunidad", search:"Buscar", popular:"Populares", searching:"Buscando en el mundo…", searchFail:"La búsqueda no respondió — inténtalo en un momento.",
+  noResults:"Ningún equipo con ese nombre.", follow:"Seguir", following:"Siguiendo", unfollow:"Dejar de seguir", vascoLocked:"Vasco siempre se sigue",
+  noFollows:"Por ahora solo sigues a Vasco. Busca arriba y agrega tus otros equipos.",
+  noFix:"Aún no hay partidos cargados — abre la pestaña Fútbol una vez y vuelve.",
+  next:"Próximo", last:"Último", todayW:"Hoy", fonte:"Fuente", readAt:"Toca para leer en la fuente",
+  topics:{ all:"Todo", vasco:"Vasco", saf:"SAF", transfers:"Fichajes", myteams:"Mis equipos", world:"Mundo" },
+  briefEmpty:"Aún no hay noticias — abre la pestaña de Noticias de Vasco una vez y tu resumen se arma solo.",
+  briefGames:"Partidos de hoy de tus equipos", briefNoGames:"Hoy no juegan tus equipos.",
+  stages:["Rumor","Charlas","Oferta","Acuerdo","Revisión","Anunciado"], cred:"confianza de la fuente",
+  trIn:"ENTRA", trOut:"SALE", trTalk:"EN CHARLAS", trNone:"Sin fichajes por ahora — el mercado está tranquilo.",
+  vascoBoard:"Vasco — entradas / salidas", worldBoard:"Mundo",
+  points:"puntos", streak:"días seguidos", bestStreak:"récord", pickSave:"Guardar", pickSaved:"Guardado ✓", yourPick:"Tu pronóstico",
+  exact:"¡EXACTO! +10", outcome:"Ganador correcto +3", oneTeam:"+2 goles de un equipo", settled:"Final", pending:"Esperando el partido",
+  boardLocal:"El tablero familiar se sincroniza cuando se activa la tabla gratuita de chat (un pegado en Supabase). Hasta entonces es tuyo en este teléfono.",
+  you:"Tú", quizDone:"Quiz de hoy terminado — vuelve mañana.", quizQ:"Quiz diario", correct:"¡Correcto! +2", wrong:"Esta vez no",
+  spoilerOn:"👁 Sin spoilers: SÍ", spoilerOff:"👁 Sin spoilers: NO",
+  alLineup:"Alineación ~1h antes", alTransfer:"Fichajes", alSaf:"Noticias SAF", alFinal:"Silbatazo final",
+  chatVasco:"💬 Sala Vasco", chatMatch:"Chat del partido", yourName:"Tu nombre", nameQ:"¿Tu nombre en el chat?",
+  chatLocal:"En este teléfono por ahora — la sala familiar en vivo se activa cuando se habilita la tabla gratuita de chat (un pegado en Supabase, ver el informe).",
+  chatLive:"Sala familiar en vivo — sé amable, aquí no hay mensajes privados.",
+  msgPh:"Mensaje…", send:"Enviar", report:"Reportar", block:"Bloquear", reported:"Reportado — gracias. Un moderador lo ve cuando la sincronización está activa; en este teléfono queda guardado.",
+  blocked:"Bloqueado — no verás más este nombre en este teléfono.", pollWho:"¿Quién gana?", pollYour:"Tu voto", votes:"votos en este teléfono",
+  motmNone:"Los candidatos aparecen cuando la fuente trae alineaciones / goleadores.",
+  calls:{ goal:"Próximo gol", card:"Próxima tarjeta", penalty:"Próximo penal" }, callPick:"Tu llamada", callWon:"¡ACIERTO! +5", callLost:"Llamada fallida", callOpen:"Esperando…",
+  whereWatch:"Dónde ver — oficial", freeDoor:"Gratis y oficial", tvNote:"Escanea con tu teléfono — se vuelve el compañero: estadísticas, chat y alertas en tu mano.",
+  shareDay:"📤 Compartir tarjeta de hoy", calAdded:"Archivo de calendario descargado — ábrelo para agregar el partido.",
+  formH2H:"Forma y cara a cara", h2h:"Cara a cara", noH2H:"Sin encuentros pasados en la fuente.",
+  lineupWatch:"Ojo a la alineación: {t} juega en ~75 min — las alineaciones llegan ~1h antes; abre el partido para verlas en cuanto la fuente las tenga.",
+  onboardDone:"", watchIn:"Transmisión oficial", highlights:"Resúmenes y conferencias (YouTube oficial)" },
+pt: { world:"Mundo", bolao:"Bolão", tv:"Modo TV", followAny:"Siga qualquer time do mundo", myTeamsW:"Meus times", fixtures:"Jogos e resultados",
+  brief:"Resumo da manhã", listen:"🔊 Ouvir", stop:"⏹ Parar", refresh:"Atualizar", transfers:"Mercado da bola", alertsW:"Alertas e sem spoilers",
+  community:"Comunidade", search:"Buscar", popular:"Populares", searching:"Buscando no mundo…", searchFail:"A busca não respondeu — tente de novo em instantes.",
+  noResults:"Nenhum time com esse nome.", follow:"Seguir", following:"Seguindo", unfollow:"Deixar de seguir", vascoLocked:"O Vasco é sempre seguido",
+  noFollows:"Por enquanto você só segue o Vasco. Busque acima e adicione seus outros times.",
+  noFix:"Nenhum jogo carregado ainda — abra a aba Futebol uma vez e volte.",
+  next:"Próximo", last:"Último", todayW:"Hoje", fonte:"Fonte", readAt:"Toque para ler na fonte",
+  topics:{ all:"Tudo", vasco:"Vasco", saf:"SAF", transfers:"Mercado", myteams:"Meus times", world:"Mundo" },
+  briefEmpty:"Sem notícias ainda — abra a aba de Notícias do Vasco uma vez e seu resumo se monta sozinho.",
+  briefGames:"Jogos de hoje dos seus times", briefNoGames:"Seus times não jogam hoje.",
+  stages:["Rumor","Conversas","Proposta","Acordo","Exames","Anunciado"], cred:"confiança da fonte",
+  trIn:"CHEGA", trOut:"SAI", trTalk:"EM CONVERSA", trNone:"Sem notícias de mercado agora — a janela está quieta.",
+  vascoBoard:"Vasco — chegadas / saídas", worldBoard:"Mundo",
+  points:"pontos", streak:"dias seguidos", bestStreak:"recorde", pickSave:"Salvar palpite", pickSaved:"Palpite salvo ✓", yourPick:"Seu palpite",
+  exact:"NA MOSCA! +10", outcome:"Vencedor certo +3", oneTeam:"+2 gols de um time", settled:"Fim de jogo", pending:"Aguardando o jogo",
+  boardLocal:"O placar da família sincroniza quando a tabela gratuita do chat for ativada (um colar no Supabase). Até lá, este placar é seu neste telefone.",
+  you:"Você", quizDone:"Quiz de hoje feito — volte amanhã.", quizQ:"Quiz do dia", correct:"Certo! +2", wrong:"Não foi desta vez",
+  spoilerOn:"👁 Sem spoilers: LIGADO", spoilerOff:"👁 Sem spoilers: DESLIGADO",
+  alLineup:"Escalação ~1h antes", alTransfer:"Mercado", alSaf:"Notícias da SAF", alFinal:"Apito final",
+  chatVasco:"💬 Sala do Vasco", chatMatch:"Chat do jogo", yourName:"Seu nome", nameQ:"Seu nome no chat?",
+  chatLocal:"Neste telefone por enquanto — a sala da família ao vivo liga quando a tabela gratuita do chat for ativada (um colar no Supabase, veja o relatório).",
+  chatLive:"Sala da família ao vivo — seja gentil, aqui não existe mensagem privada.",
+  msgPh:"Mensagem…", send:"Enviar", report:"Denunciar", block:"Bloquear", reported:"Denunciado — obrigado. Um moderador vê quando a sincronização está ligada; neste telefone fica salvo.",
+  blocked:"Bloqueado — você não vê mais esse nome neste telefone.", pollWho:"Quem ganha?", pollYour:"Seu voto", votes:"votos neste telefone",
+  motmNone:"Os candidatos aparecem quando a fonte traz escalações / artilheiros.",
+  calls:{ goal:"Próximo gol", card:"Próximo cartão", penalty:"Próximo pênalti" }, callPick:"Seu palpite", callWon:"ACERTOU! +5", callLost:"Palpite errado", callOpen:"Aguardando…",
+  whereWatch:"Onde assistir — oficial", freeDoor:"Grátis e oficial", tvNote:"Escaneie com o telefone — ele vira o companheiro: estatísticas, chat e alertas na sua mão.",
+  shareDay:"📤 Compartilhar card de hoje", calAdded:"Arquivo de calendário baixado — abra para adicionar o jogo.",
+  formH2H:"Forma e confronto direto", h2h:"Confronto direto", noH2H:"Sem encontros passados na fonte.",
+  lineupWatch:"De olho na escalação: {t} joga em ~75 min — as escalações saem ~1h antes; abra o jogo para ver assim que a fonte tiver.",
+  onboardDone:"", watchIn:"Transmissão oficial", highlights:"Melhores momentos e coletivas (YouTube oficial)" }
+};
+function W(k){ var d = W18N[lang] || W18N.en; return (d && d[k] != null) ? d[k] : (W18N.en[k] || k); }
+function WT(k){ var d = W18N[lang] || W18N.en; return (d.topics && d.topics[k]) || W18N.en.topics[k] || k; }
+function wEsc(s){ return (s == null ? "" : String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function wStore(k, v){ try { if (v === undefined) { var r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function wNorm(s){ return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+
+/* ---- world follows ---- */
+var W_FOLLOWS_KEY = "cpw-world-follows";
+function wFollows(){
+  var f = wStore(W_FOLLOWS_KEY);
+  if (!Array.isArray(f)) f = [];
+  if (!f.some(function(t){ return wNorm(t.name) === wNorm("Vasco da Gama"); }))
+    f.unshift({ name: "Vasco da Gama", espnId: "", sportPath: "soccer/bra.1", league: "bra.1", sport: "soccer", locked: true });
+  return f;
+}
+function wSaveFollows(f){ wStore(W_FOLLOWS_KEY, f); }
+function wIsFollowed(name){ var n = wNorm(name); return wFollows().some(function(t){ return wNorm(t.name) === n; }); }
+function wFollowTeam(t){
+  var f = wFollows();
+  if (f.some(function(x){ return wNorm(x.name) === wNorm(t.name); })) return;
+  f.push({ name: t.name, espnId: t.espnId || "", sportPath: t.sportPath || "", league: t.league || "", sport: t.sport || "soccer" });
+  wSaveFollows(f);
+  /* also join the existing bell/push follow system */
+  try { var favs = favsLoad(); if (!favs[t.name]) { favs[t.name] = { sport: (t.sport === "soccer" ? "soccer" : t.sport) || "soccer", alerts: (t.sport === "soccer" ? SOCCER_ALERTS : OTHER_ALERTS).slice() }; favsSave(favs); syncFollowsIfOn(); } } catch (e) {}
+  wFixCache = {};
+  renderWorld();
+}
+function wUnfollowTeam(name){
+  if (wNorm(name) === wNorm("Vasco da Gama")) return;
+  wSaveFollows(wFollows().filter(function(t){ return wNorm(t.name) !== wNorm(name); }));
+  try { var favs = favsLoad(); if (favs[name]) { delete favs[name]; favsSave(favs); syncFollowsIfOn(); } } catch (e) {}
+  wFixCache = {};
+  renderWorld();
+}
+/* directory of teams seen in today's loaded games (name -> path/id) */
+function wDirectory(){
+  var dir = {};
+  try {
+    Object.keys(cache || {}).forEach(function(cat){
+      ((cache[cat] && cache[cat].games) || []).forEach(function(g){
+        var path = cat === "soccer" ? ("soccer/" + (g.leagueSlug || "")) : ((CATEGORIES[cat] || [])[0] || "");
+        (g.rows || []).forEach(function(r){
+          if (r.name && !dir[wNorm(r.name)]) dir[wNorm(r.name)] = { name: r.name, espnId: r.teamId || "", sportPath: path, league: g.leagueSlug || "", sport: cat };
+        });
+      });
+    });
+  } catch (e) {}
+  return dir;
+}
+/* ESPN global search — any team on Earth */
+function wSearchTeams(q){
+  var url = "https://site.api.espn.com/apis/search/v2?query=" + encodeURIComponent(q) + "&limit=14";
+  return espnFetchJson(url).then(function(d){
+    var out = [], seen = {};
+    function eat(item){
+      if (!item || typeof item !== "object") return;
+      var nm = item.displayName || item.name || "";
+      var tp = (item.type || item.subType || "").toLowerCase();
+      if (nm && (tp.indexOf("team") >= 0 || item.sport) && !seen[wNorm(nm)]) {
+        seen[wNorm(nm)] = 1;
+        var sport = (item.sport || "soccer").toLowerCase();
+        var league = item.league || item.defaultLeagueSlug || "";
+        var path = league ? (sport + "/" + league) : "";
+        out.push({ name: nm, espnId: item.id ? String(item.id) : "", sportPath: path, league: league, sport: sport });
+      }
+    }
+    function walk(node, depth){
+      if (!node || depth > 4) return;
+      if (Array.isArray(node)) { node.forEach(function(n){ walk(n, depth + 1); }); return; }
+      if (typeof node === "object") { eat(node); Object.keys(node).forEach(function(k){ if (k !== "links") walk(node[k], depth + 1); }); }
+    }
+    walk(d, 0);
+    /* merge with today's directory for instant id/path fill */
+    var dir = wDirectory();
+    out.forEach(function(t){ var d0 = dir[wNorm(t.name)]; if (d0) { if (!t.espnId) t.espnId = d0.espnId; if (!t.sportPath) t.sportPath = d0.sportPath; t.sport = d0.sport || t.sport; } });
+    return out.slice(0, 10);
+  });
+}
+
+/* ---- fixtures for followed teams ---- */
+var wFixCache = {}; /* normName -> {games:[], ts} */
+function wTeamFixtures(t){
+  var key = wNorm(t.name);
+  var c = wFixCache[key];
+  if (c && Date.now() - c.ts < 10 * 60 * 1000) return Promise.resolve(c.games);
+  var jobs = [];
+  if (t.espnId && t.sportPath) {
+    jobs.push(espnFetchJson(API + t.sportPath + "/teams/" + t.espnId + "/schedule").then(function(d){
+      return (d.events || []).map(function(ev){ try { var g = parseEvent(ev, (d.team && d.team.displayName) || "", false, t.league || ""); g.sport = (t.sportPath.indexOf("soccer/") === 0 ? "soccer" : t.sport); return g; } catch (e) { return null; } }).filter(Boolean);
+    }).catch(function(){ return []; }));
+  }
+  if (wNorm(t.name) === wNorm("Vasco da Gama") && typeof VASCO !== "undefined" && VASCO.data) jobs.push(Promise.resolve(VASCO.data.slice()));
+  return Promise.all(jobs).then(function(parts){
+    var games = [], seen = {};
+    parts.forEach(function(a){ (a || []).forEach(function(g){ if (g && g.id && !seen[g.id]) { seen[g.id] = 1; games.push(g); } }); });
+    /* name-only follows: pick today's loaded games for this team */
+    if (!games.length) {
+      try { Object.keys(cache || {}).forEach(function(cat){ ((cache[cat] && cache[cat].games) || []).forEach(function(g){ if ((g.rows || []).some(function(r){ return wNorm(r.name) === key; })) games.push(g); }); }); } catch (e) {}
+    }
+    games.sort(function(a, b){ return (a.date ? a.date.getTime() : 0) - (b.date ? b.date.getTime() : 0); });
+    wFixCache[key] = { games: games, ts: Date.now() };
+    return games;
+  });
+}
+function wGameKey(g){ return (g.sport || "") + ":" + (g.id || "") + ":" + (g.rows && g.rows[0] ? wNorm(g.rows[0].name) : ""); }
+function wFixRow(g, extra){
+  var r0 = (g.rows || [])[0] || {}, r1 = (g.rows || [])[1] || {};
+  var when = g.date ? g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) + " · " + kickoffText(g) : "";
+  var meta = [g.league || "", when, g.state === "in" ? (g.detail || "LIVE") : (g.state === "post" ? T("final") : "")].filter(Boolean).join(" · ");
+  var stad = (typeof stadNameFor === "function") ? (stadNameFor(r0.name) || stadNameFor(r1.name)) : "";
+  var h = '<button type="button" class="wfix" data-wfix="' + wEsc(wGameKey(g)) + '">'
+    + '<div class="wf-l">' + wEsc(meta) + '</div>'
+    + '<div class="wf-t"><span>' + wEsc(r0.name || "") + '</span><span class="s">' + (r0.score != null ? wEsc(r0.score) : "") + '</span></div>'
+    + '<div class="wf-t"><span>' + wEsc(r1.name || "") + '</span><span class="s">' + (r1.score != null ? wEsc(r1.score) : "") + '</span></div>'
+    + (stad ? '<div class="wf-m">🏟 ' + wEsc(stad) + '</div>' : '')
+    + (extra || "") + '</button>';
+  return h;
+}
+var wAllGames = {}; /* gameKey -> game, refreshed on renders */
+function wRegisterGames(games){ (games || []).forEach(function(g){ if (g) wAllGames[wGameKey(g)] = g; }); }
+function wCollectAllGames(){
+  var out = [];
+  try { Object.keys(cache || {}).forEach(function(cat){ out = out.concat((cache[cat] && cache[cat].games) || []); }); } catch (e) {}
+  if (typeof VASCO !== "undefined" && VASCO.data) out = out.concat(VASCO.data);
+  Object.keys(wFixCache).forEach(function(k){ out = out.concat(wFixCache[k].games || []); });
+  var seen = {}, res = [];
+  out.forEach(function(g){ var k = wGameKey(g); if (!seen[k]) { seen[k] = 1; res.push(g); } });
+  wRegisterGames(res);
+  return res;
+}
+function wFollowedGames(){
+  var fol = wFollows().map(function(t){ return wNorm(t.name); });
+  return wCollectAllGames().filter(function(g){ return (g.rows || []).some(function(r){ return fol.indexOf(wNorm(r.name)) >= 0; }); });
+}
+
+/* ---- world panel rendering ---- */
+var W_POPULAR = ["Real Madrid","FC Barcelona","Manchester City","Liverpool","Arsenal","Paris Saint-Germain","Bayern Munich","Inter Miami CF","Boca Juniors","River Plate","Flamengo","Palmeiras","São Paulo","Corinthians","Peñarol","Nacional","Al Hilal","Al Nassr","Urawa Red Diamonds","LA Galaxy"];
+function renderWorld(){
+  var panel = document.getElementById("panel-world");
+  if (!panel) return;
+  var fol = wFollows();
+  /* follows list */
+  var fl = document.getElementById("wFollows");
+  if (fl) {
+    fl.innerHTML = fol.map(function(t){
+      var locked = wNorm(t.name) === wNorm("Vasco da Gama");
+      return '<div class="wteam"><span class="wn">' + wEsc(t.name) + (t.league ? ' <span class="wl">' + wEsc(t.league) + '</span>' : '') + '</span>'
+        + '<span class="wsp">' + (locked ? '<span class="wl">' + wEsc(W("vascoLocked")) + '</span>'
+          : '<button type="button" class="wchip" data-wunf="' + wEsc(t.name) + '">' + wEsc(W("unfollow")) + '</button>') + '</span></div>';
+    }).join("") + (fol.length <= 1 ? '<p class="wnote">' + wEsc(W("noFollows")) + '</p>' : '');
+    fl.querySelectorAll("[data-wunf]").forEach(function(b){ b.addEventListener("click", function(){ wUnfollowTeam(b.getAttribute("data-wunf")); }); });
+  }
+  /* popular chips */
+  var pop = document.getElementById("wPop");
+  if (pop && !pop.children.length) {
+    pop.innerHTML = W_POPULAR.map(function(n){ return '<button type="button" class="wchip" data-wpop="' + wEsc(n) + '">' + wEsc(n) + '</button>'; }).join("");
+    pop.querySelectorAll("[data-wpop]").forEach(function(b){ b.addEventListener("click", function(){
+      b.textContent = "…";
+      wSearchTeams(b.getAttribute("data-wpop")).then(function(res){ if (res.length) wFollowTeam(res[0]); else b.textContent = b.getAttribute("data-wpop"); }).catch(function(){ b.textContent = b.getAttribute("data-wpop"); });
+    }); });
+  }
+  renderWorldFixtures();
+  renderBrief();
+  renderTransfers(document.getElementById("wTrVasco"), document.getElementById("wTrWorld"), false);
+  renderBolao();
+  renderAlertRows();
+  renderWorldPoll();
+}
+function renderWorldFixtures(){
+  var box = document.getElementById("wFix");
+  if (!box) return;
+  var fol = wFollows();
+  Promise.all(fol.map(function(t){ return wTeamFixtures(t).then(function(gs){ return { t: t, gs: gs }; }); })).then(function(parts){
+    if (!document.getElementById("wFix")) return;
+    var html = "", any = false;
+    parts.forEach(function(p){
+      var now = Date.now();
+      var next = p.gs.filter(function(g){ return g.state !== "post"; }).sort(function(a,b){ return (a.date?a.date.getTime():9e15)-(b.date?b.date.getTime():9e15); })[0];
+      var last = p.gs.filter(function(g){ return g.state === "post"; }).sort(function(a,b){ return (b.date?b.date.getTime():0)-(a.date?a.date.getTime():0); })[0];
+      if (!next && !last) return;
+      any = true;
+      html += '<div class="tsec">' + wEsc(p.t.name) + '</div>';
+      if (next) html += wFixRow(next, '<div class="wf-m">' + wEsc(W("next")) + ' · <span data-wcal="' + wEsc(wGameKey(next)) + '" style="text-decoration:underline">📅 ' + wEsc(T("hcalTitle")) + '</span></div>');
+      if (last) html += wFixRow(last, '<div class="wf-m">' + wEsc(W("last")) + '</div>');
+      /* lineup watch (in-app): followed team playing within ~75 min */
+      if (next && next.date && next.state === "pre") {
+        var mins = Math.round((next.date.getTime() - now) / 60000);
+        if (mins >= 0 && mins <= 75) html += '<p class="wnote">' + wEsc(W("lineupWatch").replace("{t}", p.t.name)) + '</p>';
+      }
+    });
+    box.innerHTML = any ? html : '<p class="wnote">' + wEsc(W("noFix")) + '</p>';
+    wBindFixRows(box);
+  });
+}
+function wBindFixRows(box){
+  if (!box) return;
+  box.querySelectorAll("[data-wfix]").forEach(function(b){
+    b.addEventListener("click", function(e){
+      var cal = e.target && e.target.closest ? e.target.closest("[data-wcal]") : null;
+      var g = wAllGames[b.getAttribute("data-wfix")];
+      if (cal) { e.stopPropagation(); if (g) wDownloadIcs(g); return; }
+      if (g && typeof openSheet === "function") openSheet(g);
+    });
+  });
+}
+/* search UI */
+(function(){
+  var btn = document.getElementById("wSearchBtn"), inp = document.getElementById("wSearch"), res = document.getElementById("wSearchRes");
+  if (!btn || !inp || !res) return;
+  function go(){
+    var q = (inp.value || "").trim();
+    if (!q) return;
+    res.innerHTML = '<p class="wnote">' + wEsc(W("searching")) + '</p>';
+    wSearchTeams(q).then(function(list){
+      if (!list.length) { res.innerHTML = '<p class="wnote">' + wEsc(W("noResults")) + '</p>'; return; }
+      res.innerHTML = list.map(function(t, i){
+        var on = wIsFollowed(t.name);
+        return '<div class="wteam"><span class="wn">' + wEsc(t.name) + (t.league ? ' <span class="wl">' + wEsc(t.league) + '</span>' : '') + '</span>'
+          + '<span class="wsp"><button type="button" class="wchip' + (on ? ' on' : '') + '" data-wsr="' + i + '">' + wEsc(on ? W("following") : W("follow")) + '</button></span></div>';
+      }).join("");
+      res.querySelectorAll("[data-wsr]").forEach(function(b){ b.addEventListener("click", function(){
+        var t = list[parseInt(b.getAttribute("data-wsr"), 10)];
+        if (wIsFollowed(t.name)) wUnfollowTeam(t.name); else wFollowTeam(t);
+        go2();
+        function go2(){ res.querySelectorAll("[data-wsr]").forEach(function(x, j){ var on2 = wIsFollowed(list[j].name); x.classList.toggle("on", on2); x.textContent = on2 ? W("following") : W("follow"); }); }
+      }); });
+    }).catch(function(){ res.innerHTML = '<p class="wnote">' + wEsc(W("searchFail")) + '</p>'; });
+  }
+  btn.addEventListener("click", go);
+  inp.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); go(); } });
+})();
+
+/* ---- ONE NEWS BODY: topic chips over the river ---- */
+var wTopic = "all";
+var wTopicCache = {}; /* topic -> {items, ts} */
+function wGNewsFeed(id, name, color, query){
+  var loc = lang === "pt" ? "hl=pt-BR&gl=BR&ceid=BR:pt-419" : (lang === "es" ? "hl=es&gl=US&ceid=US:es" : "hl=en-US&gl=US&ceid=US:en");
+  return { id: id, name: name, color: color, url: "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&" + loc };
+}
+var W_TOPIC_QUERIES = {
+  saf: { en: '"Vasco" SAF Almirante Lamacchia sale', es: '"Vasco" SAF venta Almirante Lamacchia', pt: '"Vasco" SAF Almirante Lamacchia venda' },
+  transfers: { en: 'Vasco da Gama transfers signing market', es: 'Vasco da Gama fichajes mercado', pt: 'Vasco contratações mercado da bola' },
+  world: { en: 'soccer football transfers results world', es: 'fútbol internacional fichajes resultados', pt: 'futebol internacional mercado resultados' }
+};
+function wTopicFeeds(topic){
+  if (topic === "saf") return [wGNewsFeed("gsaf", "SAF · GOOGLE NEWS", "#FFC107", W_TOPIC_QUERIES.saf[lang] || W_TOPIC_QUERIES.saf.en)];
+  if (topic === "transfers") return [wGNewsFeed("gtr", "MERCADO · GOOGLE NEWS", "#B8860B", W_TOPIC_QUERIES.transfers[lang] || W_TOPIC_QUERIES.transfers.en)];
+  if (topic === "world") return [wGNewsFeed("gworld", "WORLD · GOOGLE NEWS", "#4FC3F7", W_TOPIC_QUERIES.world[lang] || W_TOPIC_QUERIES.world.en)];
+  if (topic === "myteams") {
+    return wFollows().filter(function(t){ return wNorm(t.name) !== wNorm("Vasco da Gama"); }).slice(0, 4)
+      .map(function(t, i){ return wGNewsFeed("gt" + i, t.name.toUpperCase(), "#7BC47F", '"' + t.name + '"'); });
+  }
+  return [];
+}
+function wLoadTopic(topic){
+  var c = wTopicCache[topic];
+  if (c && Date.now() - c.ts < 10 * 60 * 1000) return Promise.resolve(c.items);
+  var feeds = wTopicFeeds(topic);
+  if (!feeds.length) return Promise.resolve([]);
+  return Promise.all(feeds.map(function(f){ return newsFetchItems(f); })).then(function(lists){
+    var items = (typeof mergeNewsItems === "function") ? mergeNewsItems(lists) : [].concat.apply([], lists);
+    wTopicCache[topic] = { items: items, ts: Date.now() };
+    return items;
+  }).catch(function(){ return []; });
+}
+function wNewsCard(it){
+  return '<article class="ncard" data-link="' + wEsc(it.link) + '">'
+    + '<div class="ncard-top"><span class="ncard-dot" style="background:' + wEsc(it.color || "#888") + '"></span><span class="ncard-src">' + wEsc(it.source || "") + '</span><span class="ncard-time">' + wEsc(newsRelTime(it.ts)) + '</span></div>'
+    + (it.tag ? '<span class="ntag ntag-' + wEsc(it.tag) + '">' + wEsc(T("tag_" + it.tag)) + '</span>' : '')
+    + '<h3>' + wEsc(it.title) + '</h3>'
+    + '<div class="wfonte">' + wEsc(W("fonte")) + ': ' + wEsc(it.source || "") + ' · ' + wEsc(W("readAt")) + '</div></article>';
+}
+function renderTopicChips(){
+  var box = document.getElementById("worldTopicChips");
+  if (!box) return;
+  var topics = ["all", "vasco", "saf", "transfers", "myteams", "world"];
+  box.innerHTML = topics.map(function(t){ return '<button type="button" class="nchip' + (wTopic === t ? " on" : "") + '" data-wtopic="' + t + '">' + wEsc(WT(t)) + '</button>'; }).join("");
+  box.querySelectorAll("[data-wtopic]").forEach(function(b){ b.addEventListener("click", function(){ setWorldTopic(b.getAttribute("data-wtopic")); }); });
+}
+function setWorldTopic(topic){
+  wTopic = topic;
+  renderTopicChips();
+  var orig = document.getElementById("newsList"), wl = document.getElementById("worldNewsList"), tb = document.getElementById("transferBlock");
+  if (topic === "all" || topic === "vasco") {
+    if (orig) orig.hidden = false;
+    if (wl) { wl.hidden = true; wl.innerHTML = ""; }
+    if (tb) { tb.hidden = true; tb.innerHTML = ""; }
+    return;
+  }
+  if (orig) orig.hidden = true;
+  if (wl) { wl.hidden = false; wl.innerHTML = '<div class="newsstatus">' + wEsc(T("newsLoading")) + '</div>'; }
+  if (tb) { tb.hidden = topic !== "transfers"; if (topic === "transfers") tb.innerHTML = ""; }
+  wLoadTopic(topic).then(function(items){
+    if (wTopic !== topic) return;
+    var box = document.getElementById("worldNewsList");
+    if (box) {
+      box.innerHTML = (items.length ? items.slice(0, 30).map(wNewsCard).join("") : '<div class="newsstatus">' + wEsc(T("newsNone")) + '</div>')
+        + '<p class="newstap">' + wEsc(T("newsTapHint")) + '</p>';
+      box.querySelectorAll(".ncard").forEach(function(c){ c.addEventListener("click", function(){ window.open(c.getAttribute("data-link"), "_blank"); }); });
+    }
+    if (topic === "transfers") renderTransfers(document.querySelector("#transferBlock .wTrV"), document.querySelector("#transferBlock .wTrW"), true);
+    if (topic === "transfers") prepTransferBlock(items);
+  });
+}
+/* transfer block inside the news view */
+function prepTransferBlock(items){
+  var tb = document.getElementById("transferBlock");
+  if (!tb) return;
+  tb.innerHTML = '<div class="newssec">' + wEsc(W("transfers")) + '</div><div class="wTrV"></div><div class="newssec">' + wEsc(W("worldBoard")) + '</div><div class="wTrW"></div>';
+  renderTransfers(tb.querySelector(".wTrV"), tb.querySelector(".wTrW"), true, items);
+}
+
+/* ---- TRANSFER CENTRE ---- */
+var W_CRED = [ [/romano/i, 95], [/ge globo|globo esporte|ge\./i, 88], [/bbc/i, 90], [/sky/i, 85], [/uol/i, 80], [/lance/i, 78], [/netvasco/i, 72], [/supervasco/i, 66], [/vasco notícias|vasconoticias/i, 62], [/marca/i, 70], [/\bas\b/i, 65], [/espn/i, 84], [/goal/i, 68], [/record/i, 60] ];
+function wCredFor(source){
+  for (var i = 0; i < W_CRED.length; i++) if (W_CRED[i][0].test(source || "")) return W_CRED[i][1];
+  return 50;
+}
+function wCredBadge(source){
+  var c = wCredFor(source);
+  var cls = c >= 80 ? "" : (c >= 65 ? " mid" : " low");
+  return '<span class="wcred' + cls + '">★ ' + c + '% ' + wEsc(W("cred")) + '</span>';
+}
+function wStageFor(title){
+  var t = " " + (title || "").toLowerCase() + " ";
+  if (/(anunci|oficializ|assina|assinou|signed|announced|here we go|oficial)/i.test(t)) return 5;
+  if (/(exames|médico|medico|medical)/i.test(t)) return 4;
+  if (/(acert|acordo|fechou|agreed|deal)/i.test(t)) return 3;
+  if (/(proposta|oferta|bid|offer|oferece)/i.test(t)) return 2;
+  if (/(negoci|conversa|talks|negotiat|reuni)/i.test(t)) return 1;
+  return 0;
+}
+function wStageHtml(stage){
+  var labels = W("stages");
+  return '<div class="wstage">' + labels.map(function(l, i){ return '<span class="wstg' + (i < stage ? " done" : (i === stage ? " now" : "")) + '">' + wEsc(l) + '</span>'; }).join("") + '</div>';
+}
+function wTransferItems(extra){
+  var pool = [];
+  var seen = {};
+  function add(it){ var k = wNorm(it.title); if (k && !seen[k]) { seen[k] = 1; pool.push(it); } }
+  (newsItems || []).forEach(function(it){ if (["market", "signing", "renewal", "exit"].indexOf(it.tag) >= 0) add(it); });
+  (extra || []).forEach(add);
+  var tc = wTopicCache.transfers; if (tc) tc.items.forEach(add);
+  return pool.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); }).slice(0, 24);
+}
+function wTransferCard(it){
+  var stage = wStageFor(it.title);
+  var isVasco = /vasco/i.test(it.title);
+  var dir = it.tag === "exit" ? W("trOut") : (it.tag === "signing" || stage >= 3 ? W("trIn") : W("trTalk"));
+  return '<div class="wtcard"><div class="wm">' + wEsc(it.source || "") + ' · ' + wEsc(newsRelTime(it.ts)) + ' ' + wCredBadge(it.source) + '</div>'
+    + '<h4>' + wEsc(it.title) + '</h4>'
+    + '<div class="wm">' + (isVasco ? "Vasco · " : "") + dir + '</div>'
+    + wStageHtml(stage)
+    + '<div class="wfonte">' + wEsc(W("fonte")) + ': ' + wEsc(it.source || "") + '</div></div>';
+}
+function renderTransfers(vBox, wBox, inNews, extra){
+  if (!vBox && !wBox) return;
+  var items = wTransferItems(extra);
+  var vasco = items.filter(function(it){ return /vasco/i.test(it.title); });
+  var world = items.filter(function(it){ return !/vasco/i.test(it.title); });
+  function fill(box, list){
+    if (!box) return;
+    box.innerHTML = list.length ? list.slice(0, 8).map(wTransferCard).join("") : '<p class="wnote">' + wEsc(W("trNone")) + '</p>';
+    box.querySelectorAll(".wtcard").forEach(function(c, i){ c.style.cursor = "pointer"; c.addEventListener("click", function(){ var it = list[i]; if (it && it.link) window.open(it.link, "_blank"); }); });
+  }
+  fill(vBox, vasco); fill(wBox, world);
+}
+
+/* ---- MORNING BRIEF ---- */
+function wBriefText(){
+  var lines = [];
+  var games = wFollowedGames().filter(function(g){ return g.date && g.date.toDateString() === new Date().toDateString(); });
+  var tops = (newsItems || []).slice(0, 3);
+  var saf = wTopicCache.saf ? wTopicCache.saf.items.slice(0, 2) : [];
+  if (!tops.length && !games.length) return "";
+  tops.forEach(function(it){ lines.push("📰 " + it.title + " (" + (it.source || "") + ")"); });
+  saf.forEach(function(it){ lines.push("🏛 SAF: " + it.title + " (" + (it.source || "") + ")"); });
+  lines.push("⚽ " + W("briefGames") + ":");
+  if (games.length) games.forEach(function(g){ var r = g.rows || []; lines.push("• " + ((r[0] || {}).name || "") + " x " + ((r[1] || {}).name || "") + " — " + (g.state === "pre" ? kickoffText(g) : (g.detail || g.state))); });
+  else lines.push("• " + W("briefNoGames"));
+  return lines.join("\n");
+}
+function renderBrief(){
+  var body = document.getElementById("wBriefBody");
+  if (!body) return;
+  var txt = wBriefText();
+  body.innerHTML = txt ? txt.split("\n").map(function(l){ return '<div>' + wEsc(l) + '</div>'; }).join("") : '<p class="wnote">' + wEsc(W("briefEmpty")) + '</p>';
+  if (!wTopicCache.saf) wLoadTopic("saf").then(function(){ if (document.getElementById("wBriefBody")) renderBrief(); });
+}
+var wSpeaking = false;
+function wListen(){
+  var btn = document.getElementById("wListenBtn");
+  if (wSpeaking) { try { speechSynthesis.cancel(); } catch (e) {} wSpeaking = false; if (btn) btn.textContent = W("listen"); return; }
+  var txt = wBriefText();
+  if (!txt || !("speechSynthesis" in window)) return;
+  var u = new SpeechSynthesisUtterance(txt.replace(/[📰🏛⚽•]/g, ""));
+  u.lang = lang === "pt" ? "pt-BR" : (lang === "es" ? "es-ES" : "en-US");
+  u.rate = 1;
+  u.onend = function(){ wSpeaking = false; if (btn) btn.textContent = W("listen"); };
+  wSpeaking = true;
+  if (btn) btn.textContent = W("stop");
+  speechSynthesis.speak(u);
+}
+
+/* ---- BOLÃO FJV52 (points only, no money) ---- */
+var W_BOLAO_KEY = "cpw-bolao";
+function wBolao(){
+  var b = wStore(W_BOLAO_KEY);
+  if (!b || typeof b !== "object") b = { name: "", points: 0, picks: {}, settled: {}, streak: 0, best: 0, lastDay: "", badges: [], quiz: {}, calls: {} };
+  b.picks = b.picks || {}; b.settled = b.settled || {}; b.badges = b.badges || []; b.quiz = b.quiz || {}; b.calls = b.calls || {};
+  return b;
+}
+function wSaveBolao(b){ wStore(W_BOLAO_KEY, b); }
+function wBadge(b, id, label){ if (b.badges.indexOf(id) < 0) { b.badges.push(id); } }
+var W_BADGE_LABELS = { streak3: "🔥 3 in a row", streak7: "🔥🔥 7 in a row", exact1: "🎯 First exact score", pts50: "⭐ 50 points", pts150: "🌟 150 points", quiz1: "🧠 Quiz master", call1: "📣 First live call hit" };
+function wScorePick(pick, g){
+  if (!g || g.state !== "post" || !g.rows || g.rows.length < 2) return null;
+  var hs = parseInt(g.rows[0].score, 10), as = parseInt(g.rows[1].score, 10);
+  if (isNaN(hs) || isNaN(as)) return null;
+  var pts = 0, tags = [];
+  if (pick.h === hs && pick.a === as) { pts = 10; tags.push(W("exact")); }
+  else {
+    var po = Math.sign(pick.h - pick.a), ao = Math.sign(hs - as);
+    if (po === ao) { pts += 3; tags.push(W("outcome")); }
+    if (pick.h === hs || pick.a === as) { pts += 2; tags.push(W("oneTeam")); }
+  }
+  return { pts: pts, tags: tags, h: hs, a: as };
+}
+function wSettleBolao(){
+  var b = wBolao();
+  var games = wCollectAllGames();
+  var changed = false;
+  Object.keys(b.picks).forEach(function(k){
+    if (b.settled[k]) return;
+    var g = games.filter(function(x){ return wGameKey(x) === k; })[0];
+    var r = wScorePick(b.picks[k], g);
+    if (r) {
+      b.settled[k] = r; b.points += r.pts; changed = true;
+      if (r.pts >= 10) wBadge(b, "exact1");
+      if (r.pts >= 3) { b.streak = (b.streak || 0) + 1; } else { b.streak = 0; }
+      b.best = Math.max(b.best || 0, b.streak || 0);
+      if (b.streak >= 3) wBadge(b, "streak3");
+      if (b.streak >= 7) wBadge(b, "streak7");
+    }
+  });
+  if (b.points >= 50) wBadge(b, "pts50");
+  if (b.points >= 150) wBadge(b, "pts150");
+  if (changed) { wSaveBolao(b); wPushBoard(); }
+  return b;
+}
+function wPushBoard(){
+  if (!fjwSbOn()) return;
+  var b = wBolao();
+  var name = b.name || wChatName();
+  fjwSb("fjv_bolao?on_conflict=name", { method: "POST", prefer: "resolution=merge-duplicates", body: { name: name, points: b.points, streak: b.best || 0, updated_at: new Date().toISOString() } }).catch(function(){});
+}
+function renderBolao(){
+  var sec = document.getElementById("wBolaoSec");
+  if (!sec) return;
+  var b = wSettleBolao();
+  var pts = document.getElementById("wPts"); if (pts) pts.textContent = b.points;
+  var pl = document.getElementById("wPtsLbl"); if (pl) pl.textContent = W("points");
+  var st = document.getElementById("wStreak"); if (st) st.textContent = "🔥 " + (b.streak || 0) + " · " + W("bestStreak") + " " + (b.best || 0);
+  var bg = document.getElementById("wBadges");
+  if (bg) bg.innerHTML = b.badges.map(function(id){ return '<span class="wbadge">' + wEsc(W_BADGE_LABELS[id] || id) + '</span>'; }).join("");
+  /* pickable games: next upcoming soccer games (followed teams first) */
+  var box = document.getElementById("wPicks");
+  if (box) {
+    var games = wCollectAllGames().filter(function(g){ return g.state === "pre" && g.rows && g.rows.length === 2 && g.date; })
+      .sort(function(a, c){ return a.date.getTime() - c.date.getTime(); });
+    var fol = wFollows().map(function(t){ return wNorm(t.name); });
+    games.sort(function(a, c){
+      var af = (a.rows || []).some(function(r){ return fol.indexOf(wNorm(r.name)) >= 0; }) ? 0 : 1;
+      var cf = (c.rows || []).some(function(r){ return fol.indexOf(wNorm(r.name)) >= 0; }) ? 0 : 1;
+      return af - cf;
+    });
+    games = games.slice(0, 12);
+    if (!games.length) box.innerHTML = '<p class="wnote">' + wEsc(W("noFix")) + '</p>';
+    else box.innerHTML = games.map(function(g){
+      var k = wGameKey(g), p = b.picks[k], s = b.settled[k];
+      var r = g.rows;
+      var line = '<div class="wtcard"><div class="wm">' + wEsc(g.league || "") + ' · ' + wEsc(g.date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" })) + ' ' + wEsc(kickoffText(g)) + '</div>'
+        + '<h4>' + wEsc(r[0].name) + ' x ' + wEsc(r[1].name) + '</h4>'
+        + '<div class="wrow"><input type="number" min="0" max="30" class="wscore-in" id="wp-h-' + wEsc(k) + '" value="' + (p ? p.h : "") + '" aria-label="' + wEsc(r[0].name) + '">'
+        + '<span style="font-weight:800">x</span>'
+        + '<input type="number" min="0" max="30" class="wscore-in" id="wp-a-' + wEsc(k) + '" value="' + (p ? p.a : "") + '" aria-label="' + wEsc(r[1].name) + '">'
+        + '<button type="button" class="wbtn" data-wpick="' + wEsc(k) + '">' + wEsc(W("pickSave")) + '</button>'
+        + (p ? '<span class="wm">' + wEsc(W("yourPick")) + ': ' + p.h + ' x ' + p.a + '</span>' : '')
+        + (s ? '<span class="wm">' + wEsc(W("settled")) + ' ' + s.h + ' x ' + s.a + ' — ' + wEsc(s.tags.join(" · ") || "0") + '</span>' : '')
+        + '</div></div>';
+      return line;
+    }).join("");
+    box.querySelectorAll("[data-wpick]").forEach(function(btn){ btn.addEventListener("click", function(){
+      var k = btn.getAttribute("data-wpick");
+      var h = parseInt((document.getElementById("wp-h-" + k) || {}).value, 10), a = parseInt((document.getElementById("wp-a-" + k) || {}).value, 10);
+      if (isNaN(h) || isNaN(a)) return;
+      var bb = wBolao(); bb.picks[k] = { h: h, a: a, ts: Date.now() }; wSaveBolao(bb);
+      btn.textContent = W("pickSaved");
+      setTimeout(renderBolao, 600);
+    }); });
+  }
+  renderBoard();
+  renderQuiz();
+}
+function renderBoard(){
+  var box = document.getElementById("wBoard");
+  if (!box) return;
+  var b = wBolao();
+  var mine = '<div class="wteam"><span class="wn">' + wEsc(W("you")) + (b.name ? " (" + wEsc(b.name) + ")" : "") + '</span><span class="wsp"><b>' + b.points + ' ' + wEsc(W("points")) + '</b></span></div>';
+  if (!fjwSbOn()) { box.innerHTML = mine + '<p class="wnote">' + wEsc(W("boardLocal")) + '</p>'; return; }
+  box.innerHTML = mine;
+  fjwSb("fjv_bolao?select=name,points,streak&order=points.desc&limit=20").then(function(rows){
+    if (!Array.isArray(rows) || !rows.length) return;
+    box.innerHTML = rows.map(function(r, i){ return '<div class="wteam"><span class="wn">' + (i + 1) + '. ' + wEsc(r.name) + '</span><span class="wsp"><b>' + (r.points || 0) + '</b></span></div>'; }).join("");
+  }).catch(function(){ box.innerHTML = mine + '<p class="wnote">' + wEsc(W("boardLocal")) + '</p>'; });
+}
+/* daily quiz — built from real loaded data + club trivia */
+var W_QUIZ_BANK = [
+  { q: { en: "In what year was Vasco da Gama founded?", es: "¿En qué año se fundó Vasco da Gama?", pt: "Em que ano o Vasco da Gama foi fundado?" }, opts: ["1898", "1902", "1911", "1923"], a: 0 },
+  { q: { en: "What is Vasco's home stadium?", es: "¿Cuál es el estadio de Vasco?", pt: "Qual é o estádio do Vasco?" }, opts: ["Maracanã", "São Januário", "Nilton Santos", "Morumbi"], a: 1 },
+  { q: { en: "Vasco's famous shirt stripe runs…", es: "La franja famosa de la camiseta de Vasco va…", pt: "A faixa famosa da camisa do Vasco é…" }, opts: ["Vertical", "Horizontal", "Diagonal", "In a circle"], a: 2 },
+  { q: { en: "Which cup did Vasco win in 1998?", es: "¿Qué copa ganó Vasco en 1998?", pt: "Qual copa o Vasco ganhou em 1998?" }, opts: ["Copa do Brasil", "Libertadores", "Sul-Americana", "Recopa"], a: 1 }
+];
+function wQuizQuestions(){
+  var qs = [], day = new Date().toDateString();
+  var seed = 0; for (var i = 0; i < day.length; i++) seed += day.charCodeAt(i);
+  var bank = W_QUIZ_BANK.slice();
+  for (var j = 0; j < 3 && bank.length; j++) { qs.push(bank.splice(seed % bank.length, 1)[0]); seed += 7; }
+  /* data questions from Vasco's loaded schedule */
+  try {
+    var vd = (typeof VASCO !== "undefined" && VASCO.data) || [];
+    var last = vd.filter(function(g){ return g.state === "post"; })[0];
+    if (last && last.rows && last.rows.length === 2) {
+      var winner = parseInt(last.rows[0].score, 10) > parseInt(last.rows[1].score, 10) ? last.rows[0].name : (parseInt(last.rows[0].score, 10) < parseInt(last.rows[1].score, 10) ? last.rows[1].name : "Draw");
+      var names = [last.rows[0].name, last.rows[1].name, "Draw"];
+      qs.push({ q: { en: "Who won: " + last.rows[0].name + " " + last.rows[0].score + " x " + last.rows[1].score + " " + last.rows[1].name + "?", es: "¿Quién ganó: " + last.rows[0].name + " " + last.rows[0].score + " x " + last.rows[1].score + " " + last.rows[1].name + "?", pt: "Quem venceu: " + last.rows[0].name + " " + last.rows[0].score + " x " + last.rows[1].score + " " + last.rows[1].name + "?" }, opts: names, a: names.indexOf(winner) });
+    }
+    var nx = vd.filter(function(g){ return g.state === "pre"; })[0];
+    if (nx && nx.rows) {
+      var opp = nx.rows.filter(function(r){ return wNorm(r.name) !== wNorm("Vasco da Gama"); })[0];
+      var stad = (typeof stadNameFor === "function") ? stadNameFor(nx.rows[0].name) : "";
+      if (opp && stad) qs.push({ q: { en: "Vasco's next game vs " + opp.name + " is at which stadium?", es: "¿En qué estadio es el próximo partido de Vasco vs " + opp.name + "?", pt: "O próximo jogo do Vasco contra " + opp.name + " é em qual estádio?" }, opts: [stad, "Maracanã", "Allianz Parque", "Mineirão"], a: 0 });
+    }
+  } catch (e) {}
+  return qs.slice(0, 5);
+}
+function renderQuiz(){
+  var box = document.getElementById("wQuiz");
+  if (!box) return;
+  var b = wBolao();
+  var today = new Date().toDateString();
+  if (b.quiz.day === today && b.quiz.done) { box.innerHTML = '<p class="wnote">' + wEsc(W("quizDone")) + ' (+ ' + (b.quiz.score || 0) + ')</p>'; return; }
+  var qs = wQuizQuestions();
+  if (b.quiz.day !== today) { b.quiz = { day: today, idx: 0, score: 0, done: false }; wSaveBolao(b); }
+  var idx = b.quiz.idx || 0;
+  if (idx >= qs.length) { b.quiz.done = true; wSaveBolao(b); box.innerHTML = '<p class="wnote">' + wEsc(W("quizDone")) + '</p>'; return; }
+  var item = qs[idx];
+  var qtext = item.q[lang] || item.q.en;
+  box.innerHTML = '<div class="wtcard"><div class="wm">' + wEsc(W("quizQ")) + ' · ' + (idx + 1) + '/' + qs.length + '</div><h4>' + wEsc(qtext) + '</h4>'
+    + '<div class="wrow">' + item.opts.map(function(o, i){ return '<button type="button" class="wchip" data-wq="' + i + '">' + wEsc(o) + '</button>'; }).join("") + '</div>'
+    + '<div class="wm" id="wQuizFb" style="margin-top:8px"></div></div>';
+  box.querySelectorAll("[data-wq]").forEach(function(btn){ btn.addEventListener("click", function(){
+    var pick = parseInt(btn.getAttribute("data-wq"), 10);
+    var bb = wBolao(), fb = document.getElementById("wQuizFb");
+    if (pick === item.a) { bb.points += 2; bb.quiz.score = (bb.quiz.score || 0) + 2; wBadge(bb, "quiz1"); if (fb) fb.textContent = W("correct"); }
+    else if (fb) fb.textContent = W("wrong");
+    bb.quiz.idx = (bb.quiz.idx || 0) + 1;
+    if (bb.quiz.idx >= qs.length) bb.quiz.done = true;
+    wSaveBolao(bb); wPushBoard();
+    setTimeout(renderBolao, 900);
+  }); });
+}
+
+/* ---- ALERTS v2 + no-spoilers ---- */
+var W_ALERTS_KEY = "cpw-world-alerts";
+var W_EXTRA_TYPES = ["lineup", "transfer", "saf", "final"];
+function wAlertPrefs(){ var p = wStore(W_ALERTS_KEY); return (p && typeof p === "object") ? p : {}; }
+function renderAlertRows(){
+  var box = document.getElementById("wAlertRows");
+  if (!box) return;
+  var prefs = wAlertPrefs();
+  var labels = { lineup: W("alLineup"), transfer: W("alTransfer"), saf: W("alSaf"), final: W("alFinal") };
+  box.innerHTML = wFollows().map(function(t){
+    var mine = prefs[t.name] || [];
+    var types = W_EXTRA_TYPES.filter(function(x){ return x !== "saf" || wNorm(t.name) === wNorm("Vasco da Gama"); });
+    return '<div class="wteam" style="display:block"><div class="wn" style="margin-bottom:7px">' + wEsc(t.name) + '</div><div class="wrow">'
+      + types.map(function(x){ return '<button type="button" class="wchip' + (mine.indexOf(x) >= 0 ? " on" : "") + '" data-wal="' + wEsc(t.name) + '|' + x + '">' + wEsc(labels[x]) + '</button>'; }).join("")
+      + '</div></div>';
+  }).join("");
+  box.querySelectorAll("[data-wal]").forEach(function(btn){ btn.addEventListener("click", function(){
+    var parts = btn.getAttribute("data-wal").split("|"), name = parts[0], type = parts[1];
+    var p = wAlertPrefs(); var arr = p[name] || [];
+    var ix = arr.indexOf(type); if (ix >= 0) arr.splice(ix, 1); else arr.push(type);
+    p[name] = arr; wStore(W_ALERTS_KEY, p);
+    try { syncFollowsIfOn(); } catch (e) {}
+    renderAlertRows();
+  }); });
+  var sp = document.getElementById("wSpoilerBtn");
+  if (sp) sp.textContent = wStore("cpw-nospoiler") === "1" ? W("spoilerOn") : W("spoilerOff");
+}
+function wApplySpoiler(){ document.body.classList.toggle("w-nospoiler", wStore("cpw-nospoiler") === "1"); }
+/* merge extra alert types into the existing push payload */
+(function(){
+  if (typeof myTeamsPayload !== "function") return;
+  var orig = myTeamsPayload;
+  myTeamsPayload = function(){
+    var p = orig();
+    var prefs = wAlertPrefs();
+    (p.followsDetail || []).forEach(function(d){
+      var extra = prefs[d.team] || [];
+      extra.forEach(function(x){ if (d.alerts.indexOf(x) < 0) d.alerts.push(x); });
+    });
+    return p;
+  };
+})();
+/* no-spoilers also re-applied after core list renders */
+(function(){
+  if (typeof renderList === "function") {
+    var orig = renderList;
+    renderList = function(cat, games, failed){ orig(cat, games, failed); wApplySpoiler(); try { wSettleBolao(); } catch (e) {} };
+  }
+})();
+
+/* ---- calendar (.ics) ---- */
+function wIcsDate(d){ function p(n){ return (n < 10 ? "0" : "") + n; } return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + "T" + p(d.getUTCHours()) + p(d.getUTCMinutes()) + "00Z"; }
+function wDownloadIcs(g){
+  if (!g || !g.date) return;
+  var r = g.rows || [];
+  var title = ((r[0] || {}).name || "") + " vs " + ((r[1] || {}).name || "");
+  var end = new Date(g.date.getTime() + 2 * 60 * 60 * 1000);
+  var stad = (typeof stadNameFor === "function") ? (stadNameFor((r[0] || {}).name) || "") : "";
+  var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FJV52Florida//World//EN", "BEGIN:VEVENT",
+    "UID:" + wGameKey(g) + "@fjv52florida", "DTSTAMP:" + wIcsDate(new Date()), "DTSTART:" + wIcsDate(g.date), "DTEND:" + wIcsDate(end),
+    "SUMMARY:" + title.replace(/,/g, "\\,"), "DESCRIPTION:" + (g.league || "").replace(/,/g, "\\,"), (stad ? "LOCATION:" + stad.replace(/,/g, "\\,") : ""), "END:VEVENT", "END:VCALENDAR"].filter(Boolean).join("\r\n");
+  var blob = new Blob([ics], { type: "text/calendar" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = title.replace(/[^a-z0-9]+/gi, "-") + ".ics";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+
+/* ---- shareable cards (canvas) ---- */
+function wShareCard(lines, big){
+  var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
+  var x = cv.getContext("2d");
+  x.fillStyle = "#111"; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = "#E0001E"; x.fillRect(0, 0, 1080, 26);
+  x.save(); x.translate(120, 60); x.rotate(Math.PI / 4); x.fillStyle = "#E0001E"; x.fillRect(-60, -14, 340, 28); x.restore();
+  x.fillStyle = "#fff"; x.font = "800 54px -apple-system, sans-serif"; x.fillText("FJV 52 FLORIDA", 90, 210);
+  x.fillStyle = "#bbb"; x.font = "600 30px -apple-system, sans-serif"; x.fillText("FORÇA JOVEM VASCO · USA", 90, 262);
+  x.fillStyle = "#fff"; x.font = "800 92px -apple-system, sans-serif";
+  var y = 480;
+  (big || "").split("\n").forEach(function(l){ x.fillText(l, 90, y); y += 118; });
+  x.font = "600 44px -apple-system, sans-serif"; x.fillStyle = "#e8e8e8";
+  (lines || []).forEach(function(l){ x.fillText(l, 90, y); y += 66; });
+  x.fillStyle = "#888"; x.font = "500 30px -apple-system, sans-serif";
+  x.fillText("rodkeratin.github.io/fjv-52-florida", 90, 1260);
+  function done(blob){
+    if (!blob) return;
+    var file = new File([blob], "fjv52-card.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file] }).catch(function(){});
+    else { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "fjv52-card.png"; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+  }
+  var img = new Image();
+  img.onload = function(){ try { x.drawImage(img, 880, 90, 120, 120); } catch (e) {} cv.toBlob(done, "image/png"); };
+  img.onerror = function(){ cv.toBlob(done, "image/png"); };
+  img.src = "logo-usa.png";
+}
+function wShareMatchCard(g){
+  var r = g.rows || [];
+  var score = (r[0] && r[0].score != null ? r[0].score : "") + "  x  " + (r[1] && r[1].score != null ? r[1].score : "");
+  wShareCard([g.league || "", (g.detail || g.state || "")], ((r[0] || {}).name || "") + "\n" + score + "\n" + ((r[1] || {}).name || ""));
+}
+function wShareDayCard(){
+  var games = wFollowedGames().filter(function(g){ return g.date && g.date.toDateString() === new Date().toDateString(); }).slice(0, 3);
+  var b = wBolao();
+  var lines = games.map(function(g){ var r = g.rows || []; return ((r[0] || {}).name || "") + " x " + ((r[1] || {}).name || ""); });
+  lines.push("🏆 Bolão: " + b.points + " " + W("points"));
+  wShareCard(lines, new Date().toLocaleDateString(locale(), { month: "short", day: "numeric" }).toUpperCase());
+}
+
+/* ---- TV MODE ---- */
+var wTvTimer = null, wTvIdx = 0;
+function wTvGames(){
+  var fol = wFollowedGames();
+  var live = fol.filter(function(g){ return g.state === "in"; });
+  var today = fol.filter(function(g){ return g.date && g.date.toDateString() === new Date().toDateString(); });
+  return (live.length ? live : today).length ? (live.length ? live : today) : wCollectAllGames().filter(function(g){ return g.state === "in"; });
+}
+function wTvShow(){
+  var box = document.getElementById("wTv");
+  if (!box) return;
+  var games = wTvGames();
+  if (!games.length) { document.getElementById("wTvTeams").textContent = "FJV 52 Florida"; document.getElementById("wTvScore").textContent = ""; document.getElementById("wTvClock").textContent = ""; document.getElementById("wTvLeague").textContent = ""; return; }
+  var g = games[wTvIdx % games.length];
+  var r = g.rows || [];
+  document.getElementById("wTvLeague").textContent = g.league || "";
+  document.getElementById("wTvTeams").textContent = ((r[0] || {}).name || "") + "  x  " + ((r[1] || {}).name || "");
+  document.getElementById("wTvScore").textContent = (r[0] && r[0].score != null ? r[0].score : "–") + " : " + (r[1] && r[1].score != null ? r[1].score : "–");
+  document.getElementById("wTvClock").textContent = g.state === "in" ? ("🔴 " + (g.displayClock || g.detail || "")) : (g.state === "post" ? T("final") : (g.date ? kickoffText(g) : ""));
+}
+function wTvOpen(){
+  var box = document.getElementById("wTv");
+  if (!box) return;
+  var url = location.href.split("?")[0].split("#")[0];
+  document.getElementById("wTvUrl").textContent = url;
+  document.getElementById("wTvQr").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&data=" + encodeURIComponent(url);
+  document.getElementById("wTvNote").textContent = W("tvNote");
+  box.classList.add("open"); box.setAttribute("aria-hidden", "false");
+  wTvIdx = 0; wTvShow();
+  clearInterval(wTvTimer);
+  wTvTimer = setInterval(function(){ wTvIdx++; wTvShow(); }, 12000);
+}
+function wTvClose(){
+  var box = document.getElementById("wTv");
+  if (box) { box.classList.remove("open"); box.setAttribute("aria-hidden", "true"); }
+  clearInterval(wTvTimer); wTvTimer = null;
+}
+
+/* ---- WHERE TO WATCH (legal, official) ---- */
+var W_WATCH_MAP = [
+  { re: /bra\.1|brasileir|copa do brasil|libertadores|sudamericana|conmebol/i, br: "Globo · SporTV · Premiere", us: "beIN Sports · Paramount+", yt: [["CazéTV (YouTube)", "https://www.youtube.com/@CazeTV"]] },
+  { re: /eng\.|premier league|fa cup|carabao/i, br: "ESPN Brasil · Disney+", us: "USA Network · Peacock · Telemundo", yt: [] },
+  { re: /esp\.|laliga|la liga|copa del rey/i, br: "ESPN Brasil · Disney+", us: "ESPN+ · ESPN Deportes", yt: [] },
+  { re: /ita\.|serie a italy|coppa/i, br: "ESPN Brasil · Disney+", us: "Paramount+ · CBS", yt: [] },
+  { re: /ger\.|bundesliga/i, br: "CazéTV · ESPN Brasil", us: "ESPN+", yt: [["CazéTV (YouTube)", "https://www.youtube.com/@CazeTV"]] },
+  { re: /fra\.|ligue 1/i, br: "CazéTV · ESPN Brasil", us: "beIN Sports", yt: [["CazéTV (YouTube)", "https://www.youtube.com/@CazeTV"]] },
+  { re: /uefa|champions|europa league|conference/i, br: "SBT · TNT Sports · HBO Max", us: "Paramount+ · CBS · TUDN", yt: [] },
+  { re: /mls|usa\.1/i, br: "Apple TV (MLS Season Pass)", us: "Apple TV · FOX", yt: [] },
+  { re: /mex\.|liga mx/i, br: "—", us: "TUDN · Univision · ViX", yt: [] },
+  { re: /arg\.|argentina/i, br: "ESPN Brasil · Disney+", us: "Paramount+ · TyC Sports", yt: [] },
+  { re: /nba|basketball/i, br: "ESPN Brasil · Prime Video · NBA League Pass", us: "ESPN · ABC · TNT · NBA TV", yt: [] },
+  { re: /nfl|football\/nfl/i, br: "ESPN Brasil · RedeTV!", us: "CBS · FOX · NBC · ESPN · Prime Video", yt: [] },
+  { re: /mlb|baseball/i, br: "ESPN Brasil", us: "FOX · ESPN · Apple TV+ · TBS", yt: [] },
+  { re: /nhl|hockey/i, br: "ESPN Brasil · Disney+", us: "ESPN · TNT · ABC", yt: [] },
+  { re: /ufc|mma/i, br: "UFC Fight Pass · Combate", us: "ESPN+ · ESPN", yt: [] }
+];
+function wWatchFor(g){
+  var key = (g.leagueSlug || "") + " " + (g.league || "") + " " + (g.sport || "");
+  for (var i = 0; i < W_WATCH_MAP.length; i++) if (W_WATCH_MAP[i].re.test(key)) return W_WATCH_MAP[i];
+  return null;
+}
+function wSummaryPath(g){
+  if (g.sport === "soccer") return g.leagueSlug ? ("soccer/" + g.leagueSlug) : null;
+  if (typeof SPORT_PATH !== "undefined" && SPORT_PATH[g.sport]) return SPORT_PATH[g.sport];
+  return null;
+}
+var wSummaryCache = {};
+function wFetchSummary(g){
+  var path = wSummaryPath(g);
+  if (!path || !g.id) return Promise.resolve(null);
+  var key = path + ":" + g.id;
+  if (wSummaryCache[key] && Date.now() - wSummaryCache[key].ts < 45000) return Promise.resolve(wSummaryCache[key].d);
+  return fetchJson(API + path + "/summary?event=" + encodeURIComponent(g.id)).then(function(d){ wSummaryCache[key] = { d: d, ts: Date.now() }; return d; }).catch(function(){ return null; });
+}
+/* form letters from an ESPN lastFiveGames entry list */
+function wFormChips(events){
+  if (!events || !events.length) return "";
+  return '<span class="wform">' + events.slice(0, 5).map(function(e){
+    var r = (e.gameResult || e.result || "").toUpperCase();
+    var cls = r === "W" ? "fw" : (r === "L" ? "fl" : "fd");
+    return '<i class="' + cls + '">' + (r || "–") + '</i>';
+  }).join("") + '</span>';
+}
+/* ---- MATCH CENTRE v2: sheet world block ---- */
+var wSheetGame = null;
+function wFillSheet(g){
+  wSheetGame = g;
+  /* where to watch */
+  var wbox = document.getElementById("wsWatch");
+  if (wbox) {
+    var w = wWatchFor(g);
+    var rows = g.rows || [];
+    var isVasco = rows.some(function(r){ return /vasco/i.test(r.name || ""); });
+    var h = "";
+    if (w) {
+      h += '<div class="wwatch"><b>🇧🇷 ' + wEsc(w.br) + '</b><span>' + wEsc(W("watchIn")) + ' · BR</span></div>';
+      h += '<div class="wwatch"><b>🇺🇸 ' + wEsc(w.us) + '</b><span>' + wEsc(W("watchIn")) + ' · USA</span></div>';
+      (w.yt || []).forEach(function(y){ h += '<a class="wwatch" href="' + wEsc(y[1]) + '" target="_blank" rel="noopener"><b>▶ ' + wEsc(y[0]) + '</b><span>' + wEsc(W("freeDoor")) + '</span></a>'; });
+    }
+    if (isVasco) h += '<a class="wwatch" href="https://www.youtube.com/@vascodagama2108" target="_blank" rel="noopener"><b>▶ VascoTV (YouTube)</b><span>' + wEsc(W("highlights")) + '</span></a>';
+    h += '<a class="wwatch" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(((rows[0] || {}).name || "") + " vs " + ((rows[1] || {}).name || "") + " highlights") + '" target="_blank" rel="noopener"><b>▶ YouTube</b><span>' + wEsc(W("highlights")) + '</span></a>';
+    wbox.innerHTML = h || '<p class="wnote">—</p>';
+  }
+  /* form + H2H + MOTM + calls come from the summary feed */
+  var fsec = document.getElementById("wsFormSec"), fm = document.getElementById("wsForm");
+  var msec = document.getElementById("wsMotmSec");
+  var csec = document.getElementById("wsCallSec");
+  if (csec) csec.hidden = !(g.sport === "soccer" && g.state === "in");
+  if (g.sport === "soccer" && g.state === "in") wRenderCalls(g);
+  wRenderSheetPoll(g);
+  wFetchSummary(g).then(function(d){
+    if (!d || wSheetGame !== g) return;
+    if (fsec && fm) {
+      var html = "";
+      var l5 = d.lastFiveGames || [];
+      l5.forEach(function(teamBlock){
+        var nm = (teamBlock.team && (teamBlock.team.displayName || teamBlock.team.name)) || "";
+        html += '<div class="wrow" style="margin-bottom:6px"><b style="min-width:110px">' + wEsc(nm) + '</b>' + wFormChips(teamBlock.events) + '</div>';
+      });
+      var h2h = d.headToHeadGames || [];
+      html += '<div class="tsec">' + wEsc(W("h2h")) + '</div>';
+      if (h2h.length) {
+        html += h2h.slice(0, 5).map(function(ev){
+          var gg = null; try { gg = parseEvent(ev, g.league, false, g.leagueSlug); } catch (e) {}
+          if (!gg) return "";
+          var rr = gg.rows || [];
+          return '<div class="wm">' + (gg.date ? gg.date.toLocaleDateString(locale(), { year: "numeric", month: "short", day: "numeric" }) : "") + ' · ' + wEsc((rr[0] || {}).name || "") + ' ' + wEsc((rr[0] || {}).score || "") + ' x ' + wEsc((rr[1] || {}).score || "") + ' ' + wEsc((rr[1] || {}).name || "") + '</div>';
+        }).join("");
+      } else html += '<p class="wnote">' + wEsc(W("noH2H")) + '</p>';
+      fm.innerHTML = html;
+      fsec.hidden = false;
+    }
+    if (msec) { wRenderMotm(g, d); msec.hidden = false; }
+  });
+}
+function wMotmCandidates(g, d){
+  var names = [], seen = {};
+  function add(n, team){ if (n && !seen[n]) { seen[n] = 1; names.push({ name: n, team: team || "" }); } }
+  var det = (d && d.header && d.header.competitions && d.header.competitions[0] && d.header.competitions[0].details) || (d && d.details) || [];
+  det.forEach(function(x){ ((x.athletesInvolved || [])).forEach(function(a){ add(a.displayName || a.name, ""); }); });
+  var rosters = (d && d.rosters) || [];
+  rosters.forEach(function(r){
+    var tn = (r.team && (r.team.displayName || r.team.name)) || "";
+    (r.roster || []).slice(0, 11).forEach(function(p){ add((p.athlete && (p.athlete.displayName || p.athlete.name)) || "", tn); });
+  });
+  return names.slice(0, 14);
+}
+function wRenderMotm(g, d){
+  var box = document.getElementById("wsMotm");
+  if (!box) return;
+  var cands = wMotmCandidates(g, d);
+  var votes = wStore("cpw-motm") || {};
+  var mine = votes[wGameKey(g)];
+  if (!cands.length) { box.innerHTML = '<p class="wnote">' + wEsc(W("motmNone")) + '</p>'; return; }
+  box.innerHTML = '<div class="wrow">' + cands.map(function(c){
+    return '<button type="button" class="wchip' + (mine === c.name ? " on" : "") + '" data-wmotm="' + wEsc(c.name) + '">' + wEsc(c.name) + '</button>';
+  }).join("") + '</div>' + (mine ? '<p class="wnote" style="margin-top:8px">' + wEsc(W("pollYour")) + ': ' + wEsc(mine) + '</p>' : '');
+  box.querySelectorAll("[data-wmotm]").forEach(function(b){ b.addEventListener("click", function(){
+    var v = wStore("cpw-motm") || {}; v[wGameKey(g)] = b.getAttribute("data-wmotm"); wStore("cpw-motm", v);
+    wRenderMotm(g, d);
+  }); });
+}
+/* who-wins poll (sheet + world panel share storage) */
+function wRenderPollInto(box, g){
+  if (!box || !g) return;
+  var polls = wStore("cpw-polls") || {};
+  var k = wGameKey(g);
+  var mine = polls[k] && polls[k].mine;
+  var counts = (polls[k] && polls[k].counts) || [0, 0, 0];
+  var r = g.rows || [];
+  var opts = [(r[0] || {}).name || "Home", "Draw", (r[1] || {}).name || "Away"];
+  if (g.sport !== "soccer") opts = [(r[0] || {}).name || "Home", (r[1] || {}).name || "Away"];
+  var total = counts.reduce(function(a, c){ return a + (c || 0); }, 0);
+  box.innerHTML = '<div class="wm" style="margin-bottom:6px">' + wEsc(W("pollWho")) + (total ? ' · ' + total + ' ' + wEsc(W("votes")) : '') + '</div>'
+    + '<div class="wrow">' + opts.map(function(o, i){
+      var pct = total ? Math.round((counts[i] || 0) / total * 100) : 0;
+      return '<button type="button" class="wchip' + (mine === i ? " on" : "") + '" data-wpoll="' + i + '">' + wEsc(o) + (total ? ' ' + pct + '%' : '') + '</button>';
+    }).join("") + '</div>';
+  box.querySelectorAll("[data-wpoll]").forEach(function(b){ b.addEventListener("click", function(){
+    var p = wStore("cpw-polls") || {};
+    var cur = p[k] || { counts: [0, 0, 0], mine: null };
+    if (cur.mine != null && cur.counts[cur.mine]) cur.counts[cur.mine]--;
+    cur.mine = parseInt(b.getAttribute("data-wpoll"), 10);
+    cur.counts[cur.mine] = (cur.counts[cur.mine] || 0) + 1;
+    p[k] = cur; wStore("cpw-polls", p);
+    wRenderPollInto(box, g);
+  }); });
+}
+function wRenderSheetPoll(g){ wRenderPollInto(document.getElementById("wsPoll"), g); }
+function renderWorldPoll(){
+  var box = document.getElementById("wPoll");
+  if (!box) return;
+  var games = wFollowedGames().filter(function(g){ return g.state !== "post"; }).sort(function(a, b){ return (a.date ? a.date.getTime() : 9e15) - (b.date ? b.date.getTime() : 9e15); });
+  if (!games.length) { box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="tsec">' + wEsc(games[0].rows && games[0].rows[0] ? games[0].rows[0].name + " x " + (games[0].rows[1] || {}).name : "") + '</div>';
+  var inner = document.createElement("div"); box.appendChild(inner);
+  wRenderPollInto(inner, games[0]);
+}
+/* ---- LIVE CALLS (points only) ---- */
+function wCallEvents(d){
+  var det = (d && d.header && d.header.competitions && d.header.competitions[0] && d.header.competitions[0].details) || (d && d.details) || [];
+  return det.map(function(x){
+    var tx = ((x.type && (x.type.text || x.type.type)) || "").toLowerCase();
+    var clock = parseFloat((x.clock && x.clock.displayValue) || "0") || 0;
+    var kind = /goal/.test(tx) ? "goal" : (/penalty/.test(tx) ? "penalty" : (/card/.test(tx) ? "card" : ""));
+    var team = (x.team && (x.team.displayName || x.team.id)) || "";
+    return { kind: kind, clock: clock, team: String(team) };
+  }).filter(function(e){ return e.kind; });
+}
+function wRenderCalls(g){
+  var box = document.getElementById("wsCalls");
+  if (!box) return;
+  var b = wBolao();
+  var k = wGameKey(g);
+  var rows = g.rows || [];
+  var html = "";
+  ["goal", "card", "penalty"].forEach(function(kind){
+    var call = b.calls[k + "|" + kind];
+    html += '<div class="wm" style="margin:8px 0 5px">' + wEsc(W("calls")[kind]) + '</div><div class="wrow">';
+    if (!call) {
+      html += [0, 1].map(function(i){ return '<button type="button" class="wchip" data-wcall="' + kind + '|' + i + '">' + wEsc((rows[i] || {}).name || "") + '</button>'; }).join("")
+        + '<button type="button" class="wchip" data-wcall="' + kind + '|-1">' + (lang === "pt" ? "Ninguém" : (lang === "es" ? "Nadie" : "Nobody")) + '</button>';
+    } else {
+      var st = call.status === "won" ? W("callWon") : (call.status === "lost" ? W("callLost") : W("callOpen"));
+      html += '<span class="wm">' + wEsc(W("callPick")) + ': ' + wEsc(call.label) + ' — ' + wEsc(st) + '</span>';
+    }
+    html += '</div>';
+  });
+  box.innerHTML = html;
+  box.querySelectorAll("[data-wcall]").forEach(function(btn){ btn.addEventListener("click", function(){
+    var parts = btn.getAttribute("data-wcall").split("|");
+    var kind = parts[0], pick = parseInt(parts[1], 10);
+    var bb = wBolao();
+    wFetchSummary(g).then(function(d){
+      var evs = wCallEvents(d);
+      var lastClock = evs.length ? Math.max.apply(null, evs.map(function(e){ return e.clock; })) : 0;
+      bb.calls[k + "|" + kind] = { pick: pick, label: pick < 0 ? (lang === "pt" ? "Ninguém" : (lang === "es" ? "Nadie" : "Nobody")) : ((rows[pick] || {}).name || ""), after: lastClock, at: Date.now(), status: "open" };
+      wSaveBolao(bb);
+      wRenderCalls(g);
+    });
+  }); });
+}
+function wSettleCalls(){
+  var b = wBolao();
+  var open = Object.keys(b.calls).filter(function(k){ return b.calls[k].status === "open"; });
+  if (!open.length) return;
+  var games = wCollectAllGames();
+  open.forEach(function(ck){
+    var gk = ck.split("|")[0], kind = ck.split("|")[1];
+    var g = games.filter(function(x){ return wGameKey(x) === gk; })[0];
+    if (!g) return;
+    wFetchSummary(g).then(function(d){
+      if (!d) return;
+      var call = (wBolao().calls || {})[ck];
+      if (!call || call.status !== "open") return;
+      var evs = wCallEvents(d).filter(function(e){ return e.kind === kind && e.clock > call.after; });
+      var bb = wBolao();
+      if (evs.length) {
+        var first = evs.sort(function(a, c){ return a.clock - c.clock; })[0];
+        var rows = g.rows || [];
+        var idx = rows.findIndex(function(r){ return wNorm(r.name) === wNorm(first.team) || String(r.teamId || "") === first.team; });
+        bb.calls[ck].status = (idx === call.pick) ? "won" : "lost";
+        if (bb.calls[ck].status === "won") { bb.points += 5; wBadge(bb, "call1"); }
+        wSaveBolao(bb);
+      } else if (g.state === "post") {
+        bb.calls[ck].status = call.pick === -1 ? "won" : "lost";
+        if (bb.calls[ck].status === "won") { bb.points += 5; wBadge(bb, "call1"); wSaveBolao(bb); } else wSaveBolao(bb);
+      }
+      if (wSheetGame && wGameKey(wSheetGame) === gk && wSheetGame.sport === "soccer" && wSheetGame.state === "in") wRenderCalls(wSheetGame);
+    });
+  });
+}
+setInterval(wSettleCalls, 60000);
+
+/* ---- COMMUNITY CHAT (Supabase live when enabled; on-phone until then) ---- */
+var wChatRoom = "vasco", wChatTimer = null;
+function wChatName(){ return wStore("cpw-chat-name") || ""; }
+function wAskName(){
+  var n = window.prompt(W("nameQ"), wChatName() || "");
+  if (n) { wStore("cpw-chat-name", n.slice(0, 30)); var b = wBolao(); b.name = n.slice(0, 30); wSaveBolao(b); wPushBoard(); }
+  return wChatName();
+}
+function wBlocked(){ return wStore("cpw-blocked") || []; }
+function wLocalMsgs(room){ return wStore("cpw-chat-" + room) || []; }
+function wSaveLocalMsgs(room, msgs){ wStore("cpw-chat-" + room, msgs.slice(-120)); }
+function wChatLoad(room){
+  if (fjwSbOn()) {
+    return fjwSb("fjv_chat?room=eq." + encodeURIComponent(room) + "&select=name,text,ts&order=ts.asc&limit=120")
+      .catch(function(){ return wLocalMsgs(room); });
+  }
+  return Promise.resolve(wLocalMsgs(room));
+}
+function wChatRender(msgs){
+  var box = document.getElementById("wChatMsgs");
+  if (!box) return;
+  var blocked = wBlocked().map(wNorm);
+  var vis = (msgs || []).filter(function(m){ return blocked.indexOf(wNorm(m.name)) < 0; });
+  box.innerHTML = vis.length ? vis.map(function(m, i){
+    return '<div class="wmsg"><div class="wm-h"><span class="wm-n">' + wEsc(m.name) + '</span><span class="wm-t">' + wEsc(m.ts ? new Date(m.ts).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" }) : "") + '</span></div>'
+      + '<div class="wm-b">' + wEsc(m.text) + '</div>'
+      + '<div class="wm-x"><button type="button" data-wrep="' + i + '">' + wEsc(W("report")) + '</button><button type="button" data-wblk="' + i + '">' + wEsc(W("block")) + '</button></div></div>';
+  }).join("") : '<p class="wnote">' + (lang === "pt" ? "Nenhuma mensagem ainda. Seja o primeiro!" : (lang === "es" ? "Sin mensajes aún. ¡Sé el primero!" : "No messages yet. Be the first!")) + '</p>';
+  box.querySelectorAll("[data-wrep]").forEach(function(b){ b.addEventListener("click", function(){
+    var m = vis[parseInt(b.getAttribute("data-wrep"), 10)]; if (!m) return;
+    if (fjwSbOn()) fjwSb("fjv_reports", { method: "POST", body: { room: wChatRoom, name: m.name, text: m.text, ts: new Date().toISOString() } }).catch(function(){});
+    var reps = wStore("cpw-reports") || []; reps.push({ room: wChatRoom, name: m.name, text: m.text, ts: Date.now() }); wStore("cpw-reports", reps);
+    b.textContent = "✓"; window.alert(W("reported"));
+  }); });
+  box.querySelectorAll("[data-wblk]").forEach(function(b){ b.addEventListener("click", function(){
+    var m = vis[parseInt(b.getAttribute("data-wblk"), 10)]; if (!m) return;
+    var bl = wBlocked(); if (bl.indexOf(m.name) < 0) bl.push(m.name); wStore("cpw-blocked", bl);
+    window.alert(W("blocked"));
+    wChatLoad(wChatRoom).then(wChatRender);
+  }); });
+  box.scrollTop = box.scrollHeight;
+}
+function wChatOpen(room, title){
+  wChatRoom = room;
+  var bg = document.getElementById("wChatBg"), ch = document.getElementById("wChat");
+  if (!bg || !ch) return;
+  document.getElementById("wChatTitle").textContent = title || W("chatVasco");
+  document.getElementById("wChatMode").textContent = fjwSbOn() ? W("chatLive") : W("chatLocal");
+  document.getElementById("wChatInput").setAttribute("placeholder", W("msgPh"));
+  document.getElementById("wChatSend").textContent = W("send");
+  bg.classList.add("open"); ch.classList.add("open");
+  wChatLoad(room).then(wChatRender);
+  clearInterval(wChatTimer);
+  wChatTimer = setInterval(function(){ wChatLoad(wChatRoom).then(wChatRender); }, fjwSbOn() ? 8000 : 60000);
+}
+function wChatCloseFn(){
+  var bg = document.getElementById("wChatBg"), ch = document.getElementById("wChat");
+  if (bg) bg.classList.remove("open");
+  if (ch) ch.classList.remove("open");
+  clearInterval(wChatTimer); wChatTimer = null;
+}
+function wChatSend(){
+  var inp = document.getElementById("wChatInput");
+  var text = (inp.value || "").trim();
+  if (!text) return;
+  var name = wChatName() || wAskName();
+  if (!name) return;
+  var msg = { room: wChatRoom, name: name, text: text.slice(0, 300), ts: new Date().toISOString() };
+  inp.value = "";
+  if (fjwSbOn()) {
+    fjwSb("fjv_chat", { method: "POST", prefer: "return=minimal", body: msg }).then(function(){ wChatLoad(wChatRoom).then(wChatRender); })
+      .catch(function(){ var ms = wLocalMsgs(wChatRoom); ms.push(msg); wSaveLocalMsgs(wChatRoom, ms); wChatRender(ms); });
+  } else {
+    var ms = wLocalMsgs(wChatRoom); ms.push(msg); wSaveLocalMsgs(wChatRoom, ms); wChatRender(ms);
+  }
+}
+
+/* ---- wiring ---- */
+(function wInit(){
+  /* view registration */
+  if (typeof VIEW_NAMES !== "undefined" && VIEW_NAMES.indexOf("world") < 0) VIEW_NAMES.push("world");
+  /* home action buttons */
+  var act = document.querySelector(".actrow");
+  if (act) {
+    var bw = document.createElement("button"); bw.type = "button"; bw.className = "actbtn"; bw.id = "worldBtn"; bw.textContent = "🌎 " + W("world");
+    var bb = document.createElement("button"); bb.type = "button"; bb.className = "actbtn"; bb.id = "bolaoBtn"; bb.textContent = "🏆 " + W("bolao");
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = "actbtn"; bt.id = "tvBtn"; bt.textContent = "📺 " + W("tv");
+    act.appendChild(bw); act.appendChild(bb); act.appendChild(bt);
+    bw.addEventListener("click", function(){ showView("world"); renderWorld(); window.scrollTo(0, 0); });
+    bb.addEventListener("click", function(){ showView("world"); renderWorld(); window.scrollTo(0, 0); setTimeout(function(){ var s = document.getElementById("wBolaoSec"); if (s) s.scrollIntoView({ behavior: "smooth" }); }, 60); });
+    bt.addEventListener("click", wTvOpen);
+  }
+  /* world panel buttons */
+  var lb = document.getElementById("wListenBtn"); if (lb) lb.addEventListener("click", wListen);
+  var br = document.getElementById("wBriefRefresh"); if (br) br.addEventListener("click", function(){ wTopicCache = {}; renderBrief(); });
+  var sp = document.getElementById("wSpoilerBtn"); if (sp) sp.addEventListener("click", function(){ wStore("cpw-nospoiler", wStore("cpw-nospoiler") === "1" ? "0" : "1"); wApplySpoiler(); renderAlertRows(); });
+  var tv2 = document.getElementById("wTvBtn2"); if (tv2) tv2.addEventListener("click", wTvOpen);
+  var sd = document.getElementById("wShareDay"); if (sd) sd.addEventListener("click", wShareDayCard);
+  var cv = document.getElementById("wChatVasco"); if (cv) cv.addEventListener("click", function(){ wChatOpen("vasco", W("chatVasco")); });
+  var cn = document.getElementById("wChatName"); if (cn) cn.addEventListener("click", function(){ wAskName(); cn.textContent = W("yourName") + (wChatName() ? ": " + wChatName() : ""); });
+  if (cn && wChatName()) cn.textContent = W("yourName") + ": " + wChatName();
+  /* chat overlay */
+  var cc = document.getElementById("wChatClose"); if (cc) cc.addEventListener("click", wChatCloseFn);
+  var bg = document.getElementById("wChatBg"); if (bg) bg.addEventListener("click", wChatCloseFn);
+  var cs = document.getElementById("wChatSend"); if (cs) cs.addEventListener("click", wChatSend);
+  var ci = document.getElementById("wChatInput"); if (ci) ci.addEventListener("keydown", function(e){ if (e.key === "Enter") wChatSend(); });
+  /* TV */
+  var tx = document.getElementById("wTvClose"); if (tx) tx.addEventListener("click", wTvClose);
+  /* sheet buttons */
+  var scb = document.getElementById("wsChatBtn"); if (scb) scb.addEventListener("click", function(){ if (wSheetGame) wChatOpen("match-" + wSheetGame.id, W("chatMatch")); });
+  var sc2 = document.getElementById("wsCalBtn"); if (sc2) sc2.addEventListener("click", function(){ if (wSheetGame) { wDownloadIcs(wSheetGame); sc2.textContent = "✓ " + W("calAdded"); setTimeout(function(){ sc2.textContent = "📅 " + (lang === "pt" ? "Adicionar ao calendário" : (lang === "es" ? "Agregar al calendario" : "Add to calendar")); }, 2500); } });
+  var sc3 = document.getElementById("wsShareBtn"); if (sc3) sc3.addEventListener("click", function(){ if (wSheetGame) wShareMatchCard(wSheetGame); });
+  /* openSheet wrap: fill the world block every time a game opens */
+  if (typeof openSheet === "function") {
+    var origOpen = openSheet;
+    openSheet = function(g){ origOpen(g); try { wFillSheet(g); } catch (e) {} };
+  }
+  /* language buttons: re-render world strings */
+  document.querySelectorAll(".lang").forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){
+    var bw2 = document.getElementById("worldBtn"); if (bw2) bw2.textContent = "🌎 " + W("world");
+    var bb2 = document.getElementById("bolaoBtn"); if (bb2) bb2.textContent = "🏆 " + W("bolao");
+    var bt2 = document.getElementById("tvBtn"); if (bt2) bt2.textContent = "📺 " + W("tv");
+    renderTopicChips();
+    if (wTopic !== "all" && wTopic !== "vasco") setWorldTopic(wTopic);
+    if (typeof currentView !== "undefined" && currentView === "world") renderWorld();
+    if (wSheetGame) { try { wFillSheet(wSheetGame); } catch (e) {} }
+  }, 30); }); });
+  renderTopicChips();
+  wApplySpoiler();
+  try { wSettleBolao(); } catch (e) {}
+  if (/[?&]tv=1/.test(location.search)) wTvOpen();
+})();
+
 </script>
 </body>
 </html>
