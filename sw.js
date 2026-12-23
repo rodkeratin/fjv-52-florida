@@ -6,7 +6,8 @@
    the fresh build — see the SW watcher in index.html. Bumped for the
    n1.1 index (monotonic clocks, light-theme stack, carrier rotation,
    stadium art swap) so phones that loaded n1.0 pick it up. */
-var SW_VERSION = 'n2.0';
+/* n2.1 — UNIVERSAL FIT LOCK pass (2026-12-23), bytes changed so phones pick up the new build. */
+var SW_VERSION = 'n2.1';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });

@@ -7,7 +7,7 @@
 /* v12 — saved theme applied before first paint (no flash of the wrong theme),
    plus a one-time update guard: a phone stuck on a cached older build reloads
    itself once when the stored version differs from BUILD. */
-var BUILD = "n2.0";
+var BUILD = "n2.1";
 try { var _th = localStorage.getItem("cpw-theme"); if (_th === "light" || _th === "dark") document.documentElement.setAttribute("data-theme", _th); } catch (e) {}
 try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localStorage.setItem("cpw-ver", BUILD); if (_ver !== null && !sessionStorage.getItem("cpw-reloaded")) { sessionStorage.setItem("cpw-reloaded", "1"); location.reload(); } } } catch (e) {}
 </script>
@@ -743,6 +743,31 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
   #transferBlock .wstg{color:var(--ink-3)} #transferBlock .wstg.done{color:var(--ink)}
   .wfonte{font-size:12px;color:var(--muted);margin-top:6px}
   #panel-news .wfonte{color:var(--ink-3)}
+/* ===== UNIVERSAL FIT LOCK — Rodrigo 2026-12-23 ===== */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-height:100dvh} /* margin: FJV body is a centered column (margin:0 auto in its own rule) — the lock's fit rules apply unchanged */
+img,video,canvas,svg{max-width:100%}
+.stage,.screen{width:100%;height:100dvh;overflow:hidden}
+/* sheets & modals: never wider/taller than the visible screen, scroll inside */
+.sheet{width:min(560px,100vw - 16px);max-height:calc(100dvh - 24px);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding-bottom:env(safe-area-inset-bottom)}
+input,select,textarea{max-width:100%;font-size:16px} /* 16px stops iOS zoom-jump */
+/* wide screens (Duo unfolded, tablet, desktop): side-panel layout, no stretch */
+@media (min-width:700px){
+  .sheet{width:min(520px,44vw)}
+}
+/* foldable posture: two panes when the system reports them */
+@media (horizontal-viewport-segments:2){
+  .app{display:grid;grid-template-columns:env(viewport-segment-width 0 0) 1fr}
+}
+/* FJV sheet family — same lock rules on the app's own sheet classes */
+.xsheet,.calsheet{max-width:100vw;max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+.wchat{max-height:calc(100dvh - 24px)}
+@media (min-width:700px){
+  .xsheet{width:min(520px,44vw)}
+}
 </style>
 <body>
 <img class="bgmark" src="logo-usa.png" alt="" aria-hidden="true">
@@ -948,7 +973,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 </div>
 
 <footer id="footer">Private page for your own use. Only watch content you have the right to watch.</footer>
-<p class="verstamp" id="verStamp">n2.0</p>
+<p class="verstamp" id="verStamp">n2.1</p>
 
 <nav class="dock" id="dock" aria-label="Main">
   <button type="button" class="dockbtn active" id="homeBtn"><span>HOME</span></button>
@@ -1094,7 +1119,7 @@ try { var _ver = localStorage.getItem("cpw-ver"); if (_ver !== BUILD) { localSto
 
 <script>
 "use strict";
-var BUILD = "n2.0";
+var BUILD = "n2.1";
 /* Footer version stamp always renders the live BUILD, so it can never drift. */
 try { var _vs = document.getElementById("verStamp"); if (_vs) _vs.textContent = BUILD; } catch (e) {}
 var I18N = {
